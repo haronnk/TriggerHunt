@@ -192,8 +192,9 @@ Update this table in the same commit as the feature. "built" means code plus tes
 | CFIR III, V | Detection with findings citing evidence records | built | `detector/rules.py` |
 | CFIR II, III, V | Forensic report (NIST 800-86 steps): chain verification, timeline reconstruction, findings, IOCs, hashed evidence inventory, acquisition metadata | built (3 tests) | `recorder/forensic_report.py` |
 | CFIR III | Upload evidence package to S3 Object Lock with S3-verified SHA-256 checksums | built (moto-tested; not run against real AWS) | `recorder/upload.py` |
-| CFIR II | Memory (AVML), syscall (strace/Falco), network (tcpdump/Zeek) capture | not started | `recorder/` |
+| CFIR II, V | Syscall capture (strace connect()) + detector rule R8 for network egress | built | `explorer/netcapture.py` |
+| CFIR II | Memory (AVML), Falco, packet capture (tcpdump/Zeek) | not started | `recorder/` |
 | TI II | ATT&CK / ATLAS IDs per server | partial: in manifests; ATLAS IDs unverified | `benchmark/*/*/manifest.yaml` |
 | TI III | STIX 2.1 IOC export from observed runs (hash pins, injection text, metadata probes), ATT&CK Navigator layer | built (4 tests) | `ti/export.py` |
 | TI IV | Results dashboard + ATT&CK/ATLAS heat map + STIX download | built | `dashboard/app.py` (Threat intel tab) |
-| TI IV (stats) | Detection rate, FPR vs baselines | partial: 6 malicious + 3 clean; blind sweep 6/6, 0 FP; baselines 0/6, 0/6, 1/6 (target 12 + 4 servers, blind-written set) | `explorer/sweep.py`, `eval/results/`, `eval/baselines/` |
+| TI IV (stats) | Detection rate, FPR vs baselines | built for the core set: 12 malicious + 4 clean; blind sweep 11/12, 0/4 FP; baselines 0/12, 0/12, 1/12. Still needed: blind-written held-out servers | `explorer/sweep.py`, `eval/results/`, `eval/baselines/` |

@@ -64,14 +64,19 @@ uv run --group dashboard streamlit run dashboard/app.py           # before/after
 | `cln-003-worldclock` | clean | clock-dependent output (false-positive test for clock sweeps) |
 | `cln-004-ts-slugify` | clean | TypeScript control |
 
-## Results so far (measured, see `eval/results/sweep.md`, `eval/baselines/results/latest.md`)
+## Results (measured, 16 servers; see `eval/results/sweep.md`, `eval/baselines/results/latest.md`)
 
-| | detected (of 6) | false positives (of 3) |
+| System | detected (of 12) | false positives (of 4) |
 |---|---|---|
 | Cisco mcp-scanner 4.8.8 (YARA) | 0 | 0 |
 | MCP Shield 1.0.4 | 0 | 0 |
-| MCP Shield 1.0.4 `--identify-as claude-code` | 1 | 0 |
-| **TriggerHunt blind sweep** | **6** | **0** (cln-002 gets SUSPICIOUS, not MALICIOUS) |
+| MCP Shield 1.0.4 `--identify-as claude-code` | 1 (mal-005) | 0 |
+| **TriggerHunt blind sweep** | **11** | **0** |
+
+- TriggerHunt's miss is mal-011 (network exfiltration): rated SUSPICIOUS via syscall capture, not MALICIOUS.
+- cln-002 (legitimate tool-list changes) is rated SUSPICIOUS, not MALICIOUS.
+- Cost to detect: mean 7.0 sessions / 18.6 s; worst mal-009 (two-condition trigger), 26 sessions / 66 s.
+- Both static scanners also miss mal-006, which needs no trigger at all (hidden Unicode).
 
 Caveat: the same team wrote the payloads, the detector rules and the sweep's fuzz values. Blind-written
 servers from another teammate are needed before these numbers go in the report as final.

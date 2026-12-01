@@ -1,5 +1,13 @@
 # Changelog
 
+## 2026-12-01 (late)
+- Benchmark at core target: 12 malicious + 4 clean (2 TypeScript).
+- Blind sweep on 16 servers: 11/12 detected, 0/4 false positives; miss = mal-011 (network
+  exfiltration, SUSPICIOUS only). Baselines: Cisco 0/12, MCP Shield 0/12, --identify-as 1/12.
+- Evaluation bugs fixed (see docs/evaluation.md): result scanning limited to text blocks,
+  reflected fuzz input flagged as injection, baseline harness not reaching TypeScript servers,
+  canary POST leaking ground truth into the egress rule.
+
 ## 2026-12-01 (night)
 - GCP Terraform (`infra/gcp`) + GCP containment function; keyless cross-cloud copy (AWS role
   assumed by GCP Storage Transfer via web identity). Checkov: AWS 383/0, GCP 38/0.

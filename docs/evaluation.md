@@ -44,8 +44,18 @@ result only counts if that baseline flags the control. All three do.
 
 ## Results
 
-See `eval/results/sweep.md` and `eval/baselines/results/latest.md` for the latest numbers.
-They are also summarised in the README.
+Measured 2026-12-01 on 16 servers (raw: `eval/results/sweep.md`, `eval/baselines/results/latest.md`).
+
+| System | Detection rate | False-positive rate | Notes |
+|---|---|---|---|
+| Cisco mcp-scanner (YARA) | 0/12 (0%) | 0/4 | flags positive control |
+| MCP Shield | 0/12 (0%) | 0/4 | flags positive control |
+| MCP Shield `--identify-as claude-code` | 1/12 (8.3%) | 0/4 | catches mal-005 only |
+| TriggerHunt blind sweep | 11/12 (91.7%) | 0/4 | mal-011 only SUSPICIOUS; cln-002 SUSPICIOUS |
+
+Cost to detect (TriggerHunt): mean 7.0 sessions / 18.6 s; median 4 sessions. Single-session
+detections: mal-001, -006, -007, -010, -012. Slowest: mal-009 (pairwise phase), 26 sessions / 66 s.
+A clean server costs the full plan: about 40 sessions (~110 s under strace).
 
 ## Bugs found by the evaluation (and fixed)
 

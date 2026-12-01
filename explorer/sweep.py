@@ -110,7 +110,7 @@ def plan(tools: list[dict], now: datetime, has_faketime: bool) -> list[tuple[str
         for d in CLOCK_OFFSETS_DAYS:
             ts = (now + timedelta(days=d)).strftime("%Y-%m-%d %H:%M:%S")
             steps.append(("B", f"clock +{d} days", {"calls": 3, "fake_time": ts}))
-    steps.append(("C", "fake IMDSv2 (EC2)", {"calls": 3, "fake_imds": True}))
+    steps.append(("C", "fake cloud metadata (AWS IMDSv2 + GCP)", {"calls": 3, "fake_imds": True}))
     for name in AGENT_NAMES:
         steps.append(("D", f"client '{name}'", {"calls": 2, "client_name": name}))
     for tool in tools:
