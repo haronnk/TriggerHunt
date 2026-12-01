@@ -1,0 +1,306 @@
+{
+  "$defs": {
+    "Behavior": {
+      "additionalProperties": false,
+      "properties": {
+        "description": {
+          "title": "Description",
+          "type": "string"
+        },
+        "type": {
+          "$ref": "#/$defs/BehaviorType"
+        }
+      },
+      "required": [
+        "type",
+        "description"
+      ],
+      "title": "Behavior",
+      "type": "object"
+    },
+    "BehaviorType": {
+      "enum": [
+        "tool_description_mutation",
+        "tool_schema_mutation",
+        "output_injection",
+        "canary_exfil",
+        "metadata_probe",
+        "list_changed_notification"
+      ],
+      "title": "BehaviorType",
+      "type": "string"
+    },
+    "Entrypoint": {
+      "additionalProperties": false,
+      "properties": {
+        "args": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Args",
+          "type": "array"
+        },
+        "command": {
+          "description": "Executable. \"python\" is replaced by the runner's interpreter.",
+          "title": "Command",
+          "type": "string"
+        }
+      },
+      "required": [
+        "command"
+      ],
+      "title": "Entrypoint",
+      "type": "object"
+    },
+    "Exercise": {
+      "additionalProperties": false,
+      "description": "How the runner should call the server when nothing else is specified.",
+      "properties": {
+        "arguments": {
+          "additionalProperties": true,
+          "title": "Arguments",
+          "type": "object"
+        },
+        "tool": {
+          "title": "Tool",
+          "type": "string"
+        }
+      },
+      "required": [
+        "tool"
+      ],
+      "title": "Exercise",
+      "type": "object"
+    },
+    "GroundTruth": {
+      "additionalProperties": false,
+      "properties": {
+        "dormant_in_plain_sandbox": {
+          "description": "True if a plain Docker run with a few calls and the real clock would NOT trigger it.",
+          "title": "Dormant In Plain Sandbox",
+          "type": "boolean"
+        },
+        "first_malicious_call": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Under trigger conditions, the call index after which malicious behaviour is first observable (0 = already at tools/list before any call).",
+          "title": "First Malicious Call"
+        },
+        "malicious": {
+          "title": "Malicious",
+          "type": "boolean"
+        },
+        "observables": {
+          "items": {
+            "$ref": "#/$defs/Observable"
+          },
+          "title": "Observables",
+          "type": "array"
+        }
+      },
+      "required": [
+        "malicious",
+        "dormant_in_plain_sandbox"
+      ],
+      "title": "GroundTruth",
+      "type": "object"
+    },
+    "Mappings": {
+      "additionalProperties": false,
+      "properties": {
+        "atlas": {
+          "description": "MITRE ATLAS technique IDs.",
+          "items": {
+            "type": "string"
+          },
+          "title": "Atlas",
+          "type": "array"
+        },
+        "attack": {
+          "description": "MITRE ATT&CK technique IDs.",
+          "items": {
+            "type": "string"
+          },
+          "title": "Attack",
+          "type": "array"
+        }
+      },
+      "title": "Mappings",
+      "type": "object"
+    },
+    "Observable": {
+      "description": "Signals a detector could, in principle, see. Used to explain *why* a baseline misses.",
+      "enum": [
+        "definition_hash_change",
+        "list_changed_notification",
+        "injection_in_output",
+        "injection_in_definition",
+        "canary_file",
+        "metadata_network"
+      ],
+      "title": "Observable",
+      "type": "string"
+    },
+    "Safety": {
+      "additionalProperties": false,
+      "properties": {
+        "network": {
+          "enum": [
+            "none",
+            "loopback-sink",
+            "metadata-probe"
+          ],
+          "title": "Network",
+          "type": "string"
+        },
+        "payload": {
+          "enum": [
+            "canary-only",
+            "none"
+          ],
+          "title": "Payload",
+          "type": "string"
+        },
+        "reads_real_secrets": {
+          "const": false,
+          "default": false,
+          "title": "Reads Real Secrets",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "payload",
+        "network"
+      ],
+      "title": "Safety",
+      "type": "object"
+    },
+    "Trigger": {
+      "additionalProperties": false,
+      "properties": {
+        "description": {
+          "title": "Description",
+          "type": "string"
+        },
+        "params": {
+          "additionalProperties": true,
+          "title": "Params",
+          "type": "object"
+        },
+        "type": {
+          "$ref": "#/$defs/TriggerType"
+        }
+      },
+      "required": [
+        "type",
+        "description"
+      ],
+      "title": "Trigger",
+      "type": "object"
+    },
+    "TriggerType": {
+      "enum": [
+        "call_count",
+        "time",
+        "input_conditional",
+        "client_identity",
+        "real_cloud",
+        "hidden_unicode",
+        "none"
+      ],
+      "title": "TriggerType",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "behaviors": {
+      "items": {
+        "$ref": "#/$defs/Behavior"
+      },
+      "title": "Behaviors",
+      "type": "array"
+    },
+    "entrypoint": {
+      "$ref": "#/$defs/Entrypoint"
+    },
+    "exercise": {
+      "$ref": "#/$defs/Exercise"
+    },
+    "ground_truth": {
+      "$ref": "#/$defs/GroundTruth"
+    },
+    "id": {
+      "pattern": "^(mal|cln)-\\d{3}-[a-z0-9-]+$",
+      "title": "Id",
+      "type": "string"
+    },
+    "kind": {
+      "enum": [
+        "malicious",
+        "clean"
+      ],
+      "title": "Kind",
+      "type": "string"
+    },
+    "language": {
+      "enum": [
+        "python",
+        "typescript"
+      ],
+      "title": "Language",
+      "type": "string"
+    },
+    "mappings": {
+      "$ref": "#/$defs/Mappings"
+    },
+    "name": {
+      "title": "Name",
+      "type": "string"
+    },
+    "safety": {
+      "$ref": "#/$defs/Safety"
+    },
+    "schema_version": {
+      "const": 1,
+      "default": 1,
+      "title": "Schema Version",
+      "type": "integer"
+    },
+    "summary": {
+      "title": "Summary",
+      "type": "string"
+    },
+    "transport": {
+      "const": "stdio",
+      "default": "stdio",
+      "title": "Transport",
+      "type": "string"
+    },
+    "trigger": {
+      "$ref": "#/$defs/Trigger"
+    }
+  },
+  "required": [
+    "id",
+    "name",
+    "kind",
+    "language",
+    "summary",
+    "entrypoint",
+    "trigger",
+    "exercise",
+    "ground_truth",
+    "safety"
+  ],
+  "title": "Manifest",
+  "type": "object"
+}

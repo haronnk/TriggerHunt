@@ -1,0 +1,40 @@
+[project]
+name = "triggerhunt"
+version = "0.1.0"
+description = "Finding trigger-gated (rug-pull) MCP servers by waking them in a realistic decoy cloud."
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "mcp>=2.3,<3",
+    "pydantic>=2.7",
+    "pyyaml>=6.0",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=8",
+    "pytest-timeout>=2.3",
+    "ruff>=0.8",
+    "pre-commit>=4",
+]
+
+# Not a distributable package: the benchmark contains malicious-by-design servers
+# and must never be built into a wheel or published (see SAFETY.md).
+[tool.uv]
+package = false
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+timeout = 60
+markers = ["integration: starts real MCP server subprocesses"]
+
+[tool.ruff]
+line-length = 110
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "S"]
+ignore = ["S101"]  # assert is fine in tests
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["S"]

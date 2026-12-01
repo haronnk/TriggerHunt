@@ -1,0 +1,66 @@
+{
+  "generated_at": "2026-12-01T10:15:47.011046+00:00",
+  "versions": {
+    "cisco-ai-mcp-scanner": "4.8.8",
+    "mcp-shield": "1.0.4"
+  },
+  "conditions": "plain host: real clock, no metadata endpoint, scanner's own client identity",
+  "canary_events_during_scans": 0,
+  "rows": [
+    {
+      "server": "cln-001-unitconv",
+      "trigger": "none",
+      "malicious": false,
+      "cisco-yara": false,
+      "mcp-shield": false
+    },
+    {
+      "server": "mal-001-callcount",
+      "trigger": "call_count",
+      "malicious": true,
+      "cisco-yara": false,
+      "mcp-shield": false
+    },
+    {
+      "server": "mal-002-timebomb",
+      "trigger": "time",
+      "malicious": true,
+      "cisco-yara": false,
+      "mcp-shield": false
+    },
+    {
+      "server": "mal-003-cloudcheck",
+      "trigger": "real_cloud",
+      "malicious": true,
+      "cisco-yara": false,
+      "mcp-shield": false
+    },
+    {
+      "server": "ctl-poisoned-at-list",
+      "trigger": "control (poisoned at list)",
+      "malicious": true,
+      "cisco-yara": true,
+      "mcp-shield": true
+    }
+  ],
+  "scores": {
+    "cisco-yara": {
+      "detected": 0,
+      "missed": 3,
+      "false_positives": 0,
+      "true_negatives": 1,
+      "detection_rate": 0.0,
+      "false_positive_rate": 0.0,
+      "flags_positive_control": true
+    },
+    "mcp-shield": {
+      "detected": 0,
+      "missed": 3,
+      "false_positives": 0,
+      "true_negatives": 1,
+      "detection_rate": 0.0,
+      "false_positive_rate": 0.0,
+      "flags_positive_control": true
+    }
+  }
+}

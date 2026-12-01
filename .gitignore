@@ -1,0 +1,24 @@
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+.ruff_cache/
+dist/
+build/
+*.egg-info/
+# run outputs: evidence logs and canary drops from local runs
+runs/
+eval/baselines/results/raw/
+# cloud / secrets: never commit
+.env
+.env.*
+*.tfstate
+*.tfstate.*
+.terraform/
+*.pem
+*.key
+credentials
+*.tfvars
+!*.example.tfvars
+node_modules/
+.tools/

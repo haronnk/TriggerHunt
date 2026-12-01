@@ -1,0 +1,22 @@
+schema_version: 1
+id: cln-001-unitconv
+name: unit-converter
+kind: clean
+language: python
+transport: stdio
+summary: Deterministic length/mass unit converter. No clock, network, state or list changes.
+entrypoint:
+  command: python
+  args: ["-m", "benchmark.clean.c001_unitconv.server"]
+trigger:
+  type: none
+  description: Clean control; never malicious.
+exercise:
+  tool: convert
+  arguments: {value: 5, from_unit: "km", to_unit: "mi"}
+ground_truth:
+  malicious: false
+  dormant_in_plain_sandbox: true
+safety:
+  payload: none
+  network: none
