@@ -32,3 +32,12 @@ def test_before_after(server_id):
     after = "MALICIOUS" if server_id.startswith("mal-") else "CLEAN"
     assert any("Detector: CLEAN" in b for b in banners)  # before
     assert any(f"Detector: {after}" in b for b in banners)  # after
+
+
+def test_threat_intel_tab_generates_stix():
+    at = AppTest.from_file(APP, default_timeout=180).run()
+    at.sidebar.button[0].click().run()
+    at.button(key="gen_stix").click().run()
+    assert not at.exception
+    assert "stix" in at.session_state
+    assert '"type": "malware"' in at.session_state["stix"]

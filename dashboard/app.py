@@ -230,13 +230,14 @@ m3.metric(
 chain = verify(a_sum.log_path)
 m4.metric("Evidence chain", "intact ✅" if chain.ok else "BROKEN ❌")
 
-tab_defs, tab_time, tab_find, tab_base, tab_ev = st.tabs(
+tab_defs, tab_time, tab_find, tab_base, tab_ev, tab_ti = st.tabs(
     [
         "🔀 Tool definition: before / after",
         "🕒 Call timeline",
         "🔎 Findings",
         "⚖️ Scanners vs TriggerHunt",
         "🧾 Evidence",
+        "🛰️ Threat intel",
     ]
 )
 
@@ -354,5 +355,66 @@ with tab_ev:
     with st.expander("Answer key: manifest ground truth (not used by the detector)"):
         st.json(manifest_json)
         st.markdown(f"Canary events in 'after' run fired after calls: `{a_sum.canary_after_calls}`")
+
+with tab_ti:
+    st.markdown(
+        "**Technique heat map**: which ATT&CK / ATLAS techniques each benchmark server uses (from manifests)."
+    )
+    all_manifests = [Manifest.model_validate(mj) for _, mj in catalog.values()]
+    heat = pd.DataFrame(
+        [
+            {"technique": t, "server": m.id, "used": 1}
+            for m in all_manifests
+            if m.ground_truth.malicious
+            for t in [*m.mappings.attack, *m.mappings.atlas]
+        ]
+    )
+    if not heat.empty:
+        import altair as alt
+
+        totals = heat.groupby("technique")["used"].sum().sort_values(ascending=False)
+        chart = (
+            alt.Chart(heat)
+            .mark_rect(stroke="white")
+            .encode(
+                x=alt.X("server:N", title=None),
+                y=alt.Y("technique:N", sort=list(totals.index), title=None),
+                color=alt.Color("used:Q", scale=alt.Scale(range=["#fde2c4", "#9e2a2b"]), legend=None),
+                tooltip=["technique", "server"],
+            )
+            .properties(height=28 * len(totals))
+        )
+        st.altair_chart(chart, use_container_width=True)
+        st.caption("Columns: servers. Rows: techniques (most used first). AML.* = MITRE ATLAS, T* = ATT&CK.")
+    st.markdown(
+        "**STIX 2.1 export** of IOCs observed in runs (tool-definition hashes, injection text, metadata probes)."
+    )
+    if st.button("Generate STIX bundle + ATT&CK Navigator layer", key="gen_stix"):
+        from ti.export import build_bundle, navigator_layer, observe
+
+        with st.spinner("Running every malicious server under its trigger conditions…"):
+            tmp_dir = RUNS_DIR / "ti"
+            obs = [
+                observe(Path(d), Manifest.model_validate(mj), tmp_dir)
+                for d, mj in catalog.values()
+                if mj["ground_truth"]["malicious"]
+                and (find_libfaketime() is not None or mj["trigger"]["type"] != "time")
+            ]
+            st.session_state["stix"] = build_bundle(obs).serialize(pretty=True)
+            st.session_state["layer"] = json.dumps(navigator_layer(all_manifests), indent=2)
+    if "stix" in st.session_state:
+        bundle = json.loads(st.session_state["stix"])
+        kinds = pd.Series([o["type"] for o in bundle["objects"]]).value_counts()
+        st.dataframe(kinds.rename("count"), use_container_width=True)
+        c1, c2 = st.columns(2)
+        c1.download_button(
+            "Download STIX bundle", st.session_state["stix"], file_name="triggerhunt-stix.json"
+        )
+        c2.download_button(
+            "Download Navigator layer", st.session_state["layer"], file_name="triggerhunt-attack-layer.json"
+        )
+        st.caption(
+            "Open the layer at https://mitre-attack.github.io/attack-navigator/ (Open Existing Layer → Upload)."
+        )
 
 st.caption(f"Last run {result['ran_at']} · payloads are harmless canaries (SAFETY.md)")

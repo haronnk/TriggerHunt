@@ -192,6 +192,6 @@ Update this table in the same commit as the feature. "built" means code plus tes
 | CFIR III, V | Detection with findings citing evidence records | built | `detector/rules.py` |
 | CFIR II, V | Memory/syscall/network capture, forensic report | not started | `recorder/` |
 | TI II | ATT&CK / ATLAS IDs per server | partial: in manifests; ATLAS IDs unverified | `benchmark/*/*/manifest.yaml` |
-| TI III | STIX 2.1 IOC export | not started | `ti/` |
-| TI IV | Results dashboard | built (before/after demo; ATT&CK heat map: not started) | `dashboard/app.py` |
+| TI III | STIX 2.1 IOC export from observed runs (hash pins, injection text, metadata probes), ATT&CK Navigator layer | built (4 tests) | `ti/export.py` |
+| TI IV | Results dashboard + ATT&CK/ATLAS heat map + STIX download | built | `dashboard/app.py` (Threat intel tab) |
 | TI IV (stats) | Detection rate, FPR vs baselines | partial: 3 malicious + 1 clean, 2 static baselines | `eval/baselines/` |
