@@ -183,7 +183,9 @@ Update this table in the same commit as the feature. "built" means code plus tes
 | CS lab Part B (GCP) | Second cloud: KMS, retention-locked backup bucket, canary SA + audit logs, alert policy, log sink -> Pub/Sub -> Cloud Function containment, keyless cross-cloud copy from AWS, budget | written + validated + Checkov clean; **not applied** (no account yet). Function logic tested | `infra/gcp/`, `playbooks/gcp_containment/` |
 | CS IV, V | Restore drill (RTO/RPO), Prowler CIS scan, Wazuh | not started (needs account) | |
 | CS lab Part B | Architecture diagram | AWS diagram done (Mermaid) | `infra/aws/README.md` |
-| CS lab Part B | STRIDE, compliance notes | not started | `docs/` |
+| CS lab Part B | System architecture (both clouds), STRIDE threat model, compliance mapping | written | `docs/architecture.md`, `docs/threat-model-stride.md`, `docs/compliance.md` |
+| CS IV, CFIR III | IR runbook (NIST 800-61), custody log template | written | `docs/runbooks/` |
+| CS V | Restore drill procedure | written; drill not run (needs account) | `docs/runbooks/restore-drill.md` |
 | CFIR II | Tool-definition versions acquired per call | built | `explorer/runner.py` |
 | CFIR II | Hidden-Unicode (text steganography) detection | built (detector rule R6; no benchmark server yet) | `detector/rules.py` |
 | CFIR III | SHA-256 hash chain + tamper demo | built (S3 Object Lock + custody log: not started) | `recorder/chain.py`, dashboard Evidence tab |

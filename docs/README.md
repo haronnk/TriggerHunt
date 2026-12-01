@@ -1,3 +1,11 @@
 # docs
 
-Architecture diagram, STRIDE threat model, lab report. Not started.
+| Document | For |
+|---|---|
+| [SYLLABUS.md](SYLLABUS.md) | Course mapping and coverage status (read first) |
+| [architecture.md](architecture.md) | Lab Part B architecture diagram, security layers, trust boundaries |
+| [threat-model-stride.md](threat-model-stride.md) | Lab Part B STRIDE threat model; TI Unit I |
+| [compliance.md](compliance.md) | Lab Part B compliance considerations (ISO 27001/27017, NIST CSF, CIS, DPDP); CFIR Unit I |
+| [runbooks/incident-response.md](runbooks/incident-response.md) | NIST SP 800-61 runbook for canary use; CS Unit IV, CFIR Unit III |
+| [runbooks/restore-drill.md](runbooks/restore-drill.md) | Backup restore with measured RTO/RPO; CS Unit V |
+| [runbooks/custody-log-template.md](runbooks/custody-log-template.md) | Chain-of-custody log; CFIR Unit III |
