@@ -1,5 +1,14 @@
 # Changelog
 
+## 2026-12-01 (afternoon)
+- Runner: `--fake-time` (libfaketime) and `--fake-imds` (loopback IMDSv2, requests logged as evidence).
+- `detector/`: 7 rules (definition mutation, schema param added, list_changed, injection in definition /
+  output, hidden Unicode, metadata probe); verdict + first detection step; ignores canary ground truth.
+- `detector.demo`: all 4 servers: CLEAN under plain conditions; under trigger conditions mal-001 MALICIOUS
+  at call 3, mal-002 and mal-003 at call 1, cln-001 CLEAN. Matches manifests exactly.
+- `dashboard/app.py`: Streamlit before/after demo, checked in a real browser.
+- `docs/SYLLABUS.md` (course mapping + coverage status) and `CLAUDE.md`.
+
 ## 2026-12-01
 - Scaffolded repo layout, uv project (Python 3.12, not a distributable package), pytest, ruff.
 - Pre-commit: gitleaks, detect-private-key, detect-aws-credentials, ruff, manifest validation.

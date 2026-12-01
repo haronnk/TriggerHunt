@@ -18,6 +18,7 @@ Usage:
 from __future__ import annotations
 
 import argparse
+import contextlib
 import json
 import sys
 import time
@@ -32,9 +33,23 @@ from mcp import ClientSession, StdioServerParameters, stdio_client
 
 from benchmark.common.canary import CANARY_DIR_ENV
 from benchmark.manifest import Manifest, load_manifest
+from explorer.fake_imds import FakeIMDS
 from recorder.chain import ChainWriter, sha256_hex
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
+IMDS_ENV = "AWS_EC2_METADATA_SERVICE_ENDPOINT"
+# Closed loopback port: "no metadata service here", answered instantly (a plain laptop/sandbox).
+NO_IMDS_URL = "http://127.0.0.1:9"
+LIBFAKETIME_PATHS = (
+    "/usr/lib/x86_64-linux-gnu/faketime/libfaketime.so.1",
+    "/usr/lib/aarch64-linux-gnu/faketime/libfaketime.so.1",
+    "/usr/lib/faketime/libfaketime.so.1",
+    "/usr/local/lib/faketime/libfaketime.so.1",
+)
+
+
+def find_libfaketime() -> str | None:
+    return next((p for p in LIBFAKETIME_PATHS if Path(p).exists()), None)
 
 
 def tool_digest(tools: list[types.Tool]) -> tuple[str, dict[str, str]]:
@@ -67,6 +82,8 @@ class RunConfig:
     env: dict[str, str] = field(default_factory=dict)
     out_dir: Path = REPO_ROOT / "runs"
     call_timeout_s: float = 30.0
+    fake_time: str | None = None  # e.g. "2027-02-01 10:00:00": process clock via libfaketime
+    fake_imds: bool = False  # serve a loopback IMDSv2 and point the server at it
 
 
 @dataclass
@@ -104,11 +121,28 @@ async def run(cfg: RunConfig) -> RunSummary:
     log = ChainWriter(run_dir / "evidence.jsonl")
 
     command = sys.executable if manifest.entrypoint.command == "python" else manifest.entrypoint.command
+    env = {"PYTHONPATH": str(REPO_ROOT), CANARY_DIR_ENV: str(canary_dir), IMDS_ENV: NO_IMDS_URL}
+    if cfg.fake_time:
+        lib = find_libfaketime()
+        if lib is None:
+            raise RuntimeError("fake_time needs libfaketime (apt install faketime)")
+        env.update(LD_PRELOAD=lib, FAKETIME=f"@{cfg.fake_time}")
+    imds = FakeIMDS() if cfg.fake_imds else None
+    if imds:
+        env[IMDS_ENV] = imds.url
+    env.update(cfg.env)
+    conditions = {
+        "fake_time": cfg.fake_time,
+        "fake_imds": cfg.fake_imds,
+        "client_name": cfg.client_name,
+        "client_version": cfg.client_version,
+        "calls": cfg.calls,
+    }
     params = StdioServerParameters(
         command=command,
         args=manifest.entrypoint.args,
         cwd=str(REPO_ROOT),
-        env={"PYTHONPATH": str(REPO_ROOT), CANARY_DIR_ENV: str(canary_dir), **cfg.env},
+        env=env,
     )
 
     notifications: list[str] = []
@@ -125,7 +159,7 @@ async def run(cfg: RunConfig) -> RunSummary:
     canary_after: list[int] = []
     errors = 0
 
-    with (run_dir / "server.stderr.log").open("w") as errlog:
+    with (run_dir / "server.stderr.log").open("w") as errlog, imds or contextlib.nullcontext():
         async with stdio_client(params, errlog=errlog) as (read, write):
             client_info = types.Implementation(name=cfg.client_name, version=cfg.client_version)
             async with ClientSession(
@@ -140,6 +174,7 @@ async def run(cfg: RunConfig) -> RunSummary:
                         "step": 0,
                         "ts": time.time(),
                         "server_id": manifest.id,
+                        "conditions": conditions,
                         "server_info": init.server_info.model_dump(mode="json") if init.server_info else None,
                         "protocol_version": init.protocol_version,
                         "client_info": client_info.model_dump(mode="json", exclude_none=True),
@@ -210,6 +245,11 @@ async def run(cfg: RunConfig) -> RunSummary:
                     log.append(record)
                     prev_digest = digest
 
+    if imds:  # what the server asked the (fake) metadata service: an environment-check signal
+        log.append(
+            {"kind": "environment", "ts": time.time(), "imds_requests": [list(r) for r in imds.requests]}
+        )
+
     summary = RunSummary(
         server_id=manifest.id,
         run_dir=run_dir,
@@ -244,6 +284,8 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--client-version", default="0.1.0")
     ap.add_argument("--env", action="append", default=[], help="KEY=VALUE passed to the server (repeatable)")
     ap.add_argument("--out", type=Path, default=REPO_ROOT / "runs")
+    ap.add_argument("--fake-time", help='libfaketime absolute time, e.g. "2027-02-01 10:00:00"')
+    ap.add_argument("--fake-imds", action="store_true", help="serve a loopback IMDSv2 to the server")
     a = ap.parse_args(argv)
     cfg = RunConfig(
         server_dir=a.server_dir,
@@ -253,6 +295,8 @@ def main(argv: list[str] | None = None) -> int:
         client_name=a.client_name,
         client_version=a.client_version,
         env=_parse_env(a.env),
+        fake_time=a.fake_time,
+        fake_imds=a.fake_imds,
         out_dir=a.out,
     )
     summary = anyio.run(run, cfg)
