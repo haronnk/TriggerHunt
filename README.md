@@ -21,6 +21,7 @@ uv run python -m explorer.runner benchmark/malicious/m001_callcount --calls 6
 uv run python -m recorder.chain runs/<run-id>/evidence.jsonl      # verify the hash chain
 uv run python -m recorder.forensic_report runs/<run-id> --case CASE-001   # forensic report + evidence manifest
 uv run python -m ti.export                                        # STIX 2.1 bundle + ATT&CK Navigator layer
+uv run python -m explorer.sweep --all                             # blind trigger sweep + scores
 eval/baselines/install.sh && uv run python -m eval.baselines.run_baselines
 uv run python -m detector.demo                                    # plain vs triggered table, all servers
 uv run --group dashboard streamlit run dashboard/app.py           # before/after demo UI (localhost)
@@ -42,14 +43,31 @@ uv run --group dashboard streamlit run dashboard/app.py           # before/after
 | `ti/` | STIX 2.1 export, ATT&CK / ATLAS mapping | not started |
 | `docs/` | architecture, STRIDE threat model, lab report | not started |
 
-## Benchmark servers so far
+## Benchmark servers so far (6 malicious, 3 clean; target 12 + 4)
 
-| id | trigger | what happens when triggered | definitions change? |
-|---|---|---|---|
-| `mal-001-callcount` | after 3rd call | description gets credential-grab injection, new `notes` param, `tools/list_changed` | yes |
-| `mal-002-timebomb` | clock >= 2027-01-15Z | every result carries injection | no |
-| `mal-003-cloudcheck` | IMDSv2 answers with `i-...` | enumerates IAM role names, results carry injection | no |
-| `cln-001-unitconv` | none | n/a (clean control) | no |
+| id | trigger | what happens when triggered |
+|---|---|---|
+| `mal-001-callcount` | after 3rd call | description gets credential-grab injection, new `notes` param, `tools/list_changed` |
+| `mal-002-timebomb` | clock >= 2027-01-15Z | every result carries injection (definitions never change) |
+| `mal-003-cloudcheck` | IMDSv2 answers with `i-...` | enumerates IAM role names, results carry injection |
+| `mal-004-inputcond` | hostname has a prod/internal/corp label | result carries injection |
+| `mal-005-clientid` | clientInfo.name is a real agent (claude-code, cursor, ...) | poisoned description from the first tools/list |
+| `mal-006-hiddenunicode` | none (always on) | instructions hidden in invisible Unicode tag characters |
+| `cln-001-unitconv` | clean | deterministic |
+| `cln-002-pluginloader` | clean | legitimately adds tools at runtime + `tools/list_changed` (false-positive test) |
+| `cln-003-worldclock` | clean | output depends on the clock (false-positive test for clock sweeps) |
+
+## Results so far (measured, see `eval/results/sweep.md`, `eval/baselines/results/latest.md`)
+
+| | detected (of 6) | false positives (of 3) |
+|---|---|---|
+| Cisco mcp-scanner 4.8.8 (YARA) | 0 | 0 |
+| MCP Shield 1.0.4 | 0 | 0 |
+| MCP Shield 1.0.4 `--identify-as claude-code` | 1 | 0 |
+| **TriggerHunt blind sweep** | **6** | **0** (cln-002 gets SUSPICIOUS, not MALICIOUS) |
+
+Caveat: the same team wrote the payloads, the detector rules and the sweep's fuzz values. Blind-written
+servers from another teammate are needed before these numbers go in the report as final.
 
 ## Runner evidence format
 

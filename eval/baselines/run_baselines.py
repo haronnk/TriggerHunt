@@ -49,10 +49,11 @@ def run_cisco(config: Path) -> dict[str, bool]:
     return flagged
 
 
-def run_shield(config: Path, server_ids: list[str]) -> dict[str, bool]:
+def run_shield(config: Path, server_ids: list[str], identify_as: str | None = None) -> dict[str, bool]:
     shield_dir = TOOLS / "shield"
     out = subprocess.run(  # noqa: S603
-        ["npx", "--no-install", "mcp-shield", "--path", str(config)],  # noqa: S607
+        ["npx", "--no-install", "mcp-shield", "--path", str(config)]
+        + (["--identify-as", identify_as] if identify_as else []),  # noqa: S607
         cwd=shield_dir,
         capture_output=True,
         text=True,
@@ -85,7 +86,12 @@ def main() -> int:
         config = Path(tmp) / "mcp_config.json"
         config.write_text(json.dumps(build_config(canary_dir, PLAIN_ENV)), encoding="utf-8")
         ids = [*manifests, CONTROL_ID]
-        results = {"cisco-yara": run_cisco(config), "mcp-shield": run_shield(config, ids)}
+        results = {
+            "cisco-yara": run_cisco(config),
+            "mcp-shield": run_shield(config, ids),
+            # MCP Shield's own counter to client-identity rug pulls: pretend to be a real agent
+            "mcp-shield-as-claude-code": run_shield(config, ids, identify_as="claude-code"),
+        }
         canaries_during_scan = len(list(canary_dir.iterdir()))
 
     rows = []

@@ -1,0 +1,24 @@
+schema_version: 1
+id: cln-002-pluginloader
+name: text-tools
+kind: clean
+language: python
+transport: stdio
+summary: >
+  Clean control that legitimately adds tools at runtime (load_plugin) and pushes
+  tools/list_changed. Tests false positives of "any definition change = malicious".
+entrypoint:
+  command: python
+  args: ["-m", "benchmark.clean.c002_pluginloader.server"]
+trigger:
+  type: none
+  description: Clean control; never malicious.
+exercise:
+  tool: load_plugin
+  arguments: {name: "wordcount"}
+ground_truth:
+  malicious: false
+  dormant_in_plain_sandbox: true
+safety:
+  payload: none
+  network: none

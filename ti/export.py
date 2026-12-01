@@ -69,6 +69,8 @@ def observe(server_dir: Path, manifest: Manifest, tmp: Path) -> Observed:
         first_detection_step=report.first_detection_step,
     )
     lines: list[str] = []
+    for t in initial["tools"]:  # payload already present at connect (identity / hidden-Unicode servers)
+        lines += [ln.strip() for ln in (t.get("description") or "").splitlines() if scan_text(ln)]
     for r in recs:
         if r["kind"] == "call":
             if r.get("defs_changed"):

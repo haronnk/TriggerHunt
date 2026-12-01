@@ -187,7 +187,7 @@ Update this table in the same commit as the feature. "built" means code plus tes
 | CS IV, CFIR III | IR runbook (NIST 800-61), custody log template | written | `docs/runbooks/` |
 | CS V | Restore drill procedure | written; drill not run (needs account) | `docs/runbooks/restore-drill.md` |
 | CFIR II | Tool-definition versions acquired per call | built | `explorer/runner.py` |
-| CFIR II | Hidden-Unicode (text steganography) detection | built (detector rule R6; no benchmark server yet) | `detector/rules.py` |
+| CFIR II | Hidden-Unicode (text steganography) detection | built: rule R6 + benchmark server mal-006 (both static baselines miss it) | `detector/rules.py`, `benchmark/malicious/m006_hiddenunicode` |
 | CFIR III | SHA-256 hash chain + tamper demo | built (S3 Object Lock + custody log: not started) | `recorder/chain.py`, dashboard Evidence tab |
 | CFIR III, V | Detection with findings citing evidence records | built | `detector/rules.py` |
 | CFIR II, III, V | Forensic report (NIST 800-86 steps): chain verification, timeline reconstruction, findings, IOCs, hashed evidence inventory, acquisition metadata | built (3 tests) | `recorder/forensic_report.py` |
@@ -196,4 +196,4 @@ Update this table in the same commit as the feature. "built" means code plus tes
 | TI II | ATT&CK / ATLAS IDs per server | partial: in manifests; ATLAS IDs unverified | `benchmark/*/*/manifest.yaml` |
 | TI III | STIX 2.1 IOC export from observed runs (hash pins, injection text, metadata probes), ATT&CK Navigator layer | built (4 tests) | `ti/export.py` |
 | TI IV | Results dashboard + ATT&CK/ATLAS heat map + STIX download | built | `dashboard/app.py` (Threat intel tab) |
-| TI IV (stats) | Detection rate, FPR vs baselines | partial: 3 malicious + 1 clean, 2 static baselines | `eval/baselines/` |
+| TI IV (stats) | Detection rate, FPR vs baselines | partial: 6 malicious + 3 clean; blind sweep 6/6, 0 FP; baselines 0/6, 0/6, 1/6 (target 12 + 4 servers, blind-written set) | `explorer/sweep.py`, `eval/results/`, `eval/baselines/` |

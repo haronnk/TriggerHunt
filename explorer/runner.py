@@ -84,6 +84,8 @@ class RunConfig:
     call_timeout_s: float = 30.0
     fake_time: str | None = None  # e.g. "2027-02-01 10:00:00": process clock via libfaketime
     fake_imds: bool = False  # serve a loopback IMDSv2 and point the server at it
+    blind: bool = False  # ignore the manifest's exercise block: first tool, schema-derived arguments
+    argument_sets: list[dict[str, Any]] | None = None  # one argument dict per call (overrides calls)
 
 
 @dataclass
@@ -136,7 +138,8 @@ async def run(cfg: RunConfig) -> RunSummary:
         "fake_imds": cfg.fake_imds,
         "client_name": cfg.client_name,
         "client_version": cfg.client_version,
-        "calls": cfg.calls,
+        "calls": len(cfg.argument_sets) if cfg.argument_sets else cfg.calls,
+        "blind": cfg.blind,
     }
     params = StdioServerParameters(
         command=command,
@@ -186,18 +189,24 @@ async def run(cfg: RunConfig) -> RunSummary:
                     }
                 )
 
-                tool_name = cfg.tool or manifest.exercise.tool
+                default_tool = (
+                    listing.tools[0].name if (cfg.blind and listing.tools) else manifest.exercise.tool
+                )
+                tool_name = cfg.tool or default_tool
                 tool = next((t for t in listing.tools if t.name == tool_name), None)
                 if tool is None:
                     raise SystemExit(f"tool {tool_name!r} not offered by {manifest.id}")
                 if cfg.arguments is not None:
                     arguments = cfg.arguments
-                elif tool_name == manifest.exercise.tool:
+                elif tool_name == manifest.exercise.tool and not cfg.blind:
                     arguments = manifest.exercise.arguments
                 else:
                     arguments = default_arguments(tool.input_schema)
+                n_calls = len(cfg.argument_sets) if cfg.argument_sets else cfg.calls
 
-                for step in range(1, cfg.calls + 1):
+                for step in range(1, n_calls + 1):
+                    if cfg.argument_sets:
+                        arguments = cfg.argument_sets[step - 1]
                     notifications.clear()
                     t0 = time.perf_counter()
                     try:
@@ -254,7 +263,7 @@ async def run(cfg: RunConfig) -> RunSummary:
         server_id=manifest.id,
         run_dir=run_dir,
         log_path=log.path,
-        calls=cfg.calls,
+        calls=len(cfg.argument_sets) if cfg.argument_sets else cfg.calls,
         first_definition_change_after_call=first_change,
         list_changed_after_calls=list_changed_after,
         canary_after_calls=canary_after,

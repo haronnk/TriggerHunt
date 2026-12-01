@@ -51,6 +51,7 @@ def execute(server_dir: str, sc: Scenario, client_name: str) -> tuple[RunSummary
         calls=sc.calls,
         fake_time=sc.fake_time,
         fake_imds=sc.fake_imds,
+        arguments=sc.arguments,
         client_name=client_name,
         out_dir=RUNS_DIR,
     )
@@ -170,8 +171,25 @@ if use_clock:
     d = st.sidebar.date_input("Clock date (UTC)", value=preset.date(), min_value=date(2020, 1, 1))
     fake_time = datetime.combine(d, time(10, 0)).strftime("%Y-%m-%d %H:%M:%S")
 fake_imds = st.sidebar.toggle("Fake AWS metadata (IMDSv2)", value=default.fake_imds)
-client_name = st.sidebar.text_input("MCP client name", "triggerhunt-runner")
-after = Scenario("triggered", calls=calls, fake_time=fake_time, fake_imds=fake_imds)
+client_name = st.sidebar.text_input("MCP client name", default.client_name, key=f"client-{server_id}")
+args_text = st.sidebar.text_area(
+    "Tool arguments (JSON, empty = defaults)",
+    json.dumps(default.arguments) if default.arguments else "",
+    key=f"args-{server_id}",
+)
+try:
+    after_args = json.loads(args_text) if args_text.strip() else None
+except json.JSONDecodeError:
+    st.sidebar.error("Tool arguments must be valid JSON")
+    after_args = None
+after = Scenario(
+    "triggered",
+    calls=calls,
+    fake_time=fake_time,
+    fake_imds=fake_imds,
+    arguments=after_args,
+    client_name=client_name,
+)
 before = plain()
 
 st.sidebar.divider()

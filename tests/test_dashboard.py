@@ -28,10 +28,16 @@ def test_before_after(server_id):
     at.sidebar.selectbox[0].select(server_id).run()
     at.sidebar.button[0].click().run()
     assert not at.exception
-    banners = [b.value for b in (*at.success, *at.error, *at.warning)]
-    after = "MALICIOUS" if server_id.startswith("mal-") else "CLEAN"
-    assert any("Detector: CLEAN" in b for b in banners)  # before
-    assert any(f"Detector: {after}" in b for b in banners)  # after
+    banners = [b.value for b in (*at.success, *at.error, *at.warning) if "Detector:" in b.value]
+    assert len(banners) == 2  # before and after
+    m = next(m for _, m in discover() if m.id == server_id)
+    if m.ground_truth.malicious:
+        assert "Detector: MALICIOUS" in banners[1]
+        gt = m.ground_truth
+        awake_at_connect = gt.first_malicious_call == 0 and not gt.dormant_in_plain_sandbox
+        assert ("MALICIOUS" in banners[0]) == awake_at_connect  # the plain run makes one call
+    else:
+        assert all("MALICIOUS" not in b for b in banners)
 
 
 def test_threat_intel_tab_generates_stix():

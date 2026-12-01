@@ -6,7 +6,9 @@ protocol notifications, tool results, and environment probes. It deliberately ig
 cheating.
 
 Rules
-  R1 definition_mutation   tool definitions changed mid-session (rug pull)              high
+  R1 definition_mutation   tool definitions changed mid-session                         medium
+                           (not high: adding tools at runtime is a legitimate MCP feature,
+                           see cln-002; a rug pull is confirmed by R4/R6 on the new text)
   R2 schema_param_added    a tool gained an input parameter mid-session                 medium
   R3 list_changed          server pushed notifications/tools/list_changed               low
   R4 injection_in_def      injection markers in a tool definition                       high
@@ -140,7 +142,7 @@ def analyze(records: list[dict]) -> Report:
             findings.append(
                 Finding(
                     "definition_mutation",
-                    "high",
+                    "medium",
                     step,
                     f"tool definitions changed after call {step}: {changed}",
                     rec["hash"],

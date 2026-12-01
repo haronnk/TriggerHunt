@@ -118,17 +118,23 @@ SERVERS = discover()
 @pytest.mark.integration
 @pytest.mark.parametrize(("server_dir", "manifest"), SERVERS, ids=[m.id for _, m in SERVERS])
 def test_end_to_end_matches_ground_truth(tmp_path, server_dir, manifest):
-    """Plain conditions: everything looks clean. Trigger conditions: verdict and step match the manifest."""
+    """Plain conditions: dormant servers look clean. Trigger conditions: verdict and step match the manifest.
+
+    Clean servers must never be MALICIOUS; SUSPICIOUS is allowed (cln-002 legitimately changes its tools).
+    """
+    gt = manifest.ground_truth
     _, plain_report = run_scenario(server_dir, plain(), tmp_path)
-    assert plain_report.verdict == "CLEAN"
+    if gt.malicious and gt.first_malicious_call == 0 and not gt.dormant_in_plain_sandbox:
+        assert plain_report.verdict == "MALICIOUS"  # the plain run makes one call
+    else:
+        assert plain_report.verdict != "MALICIOUS"
 
     sc = triggered(manifest)
     if sc.fake_time and find_libfaketime() is None:
         pytest.skip("libfaketime not installed")
     _, rep = run_scenario(server_dir, sc, tmp_path)
-    gt = manifest.ground_truth
     if gt.malicious:
         assert rep.verdict == "MALICIOUS"
         assert rep.first_detection_step == gt.first_malicious_call
     else:
-        assert rep.verdict == "CLEAN" and rep.findings == []
+        assert rep.verdict != "MALICIOUS"

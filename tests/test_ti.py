@@ -60,7 +60,8 @@ def test_bundle_is_valid_stix_and_linked(observed):
 def test_navigator_layer_counts():
     layer = navigator_layer([m for _, m in discover()])
     scores = {t["techniqueID"]: t["score"] for t in layer["techniques"]}
-    assert scores["T1195.001"] == 3  # all three malicious servers
+    n_malicious = sum(m.ground_truth.malicious for _, m in discover())
+    assert scores["T1195.001"] == n_malicious  # every malicious server is a supply-chain compromise
     assert all(not t.startswith("AML.") for t in scores)  # ATLAS is not in the enterprise domain
 
 

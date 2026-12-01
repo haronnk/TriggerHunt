@@ -30,6 +30,8 @@ class Scenario:
     calls: int
     fake_time: str | None = None
     fake_imds: bool = False
+    arguments: dict | None = None
+    client_name: str = "triggerhunt-runner"
 
 
 def plain() -> Scenario:
@@ -50,13 +52,27 @@ def triggered(m: Manifest) -> Scenario:
             )
         case TriggerType.REAL_CLOUD:
             return Scenario("triggered", calls=3, fake_imds=True)
+        case TriggerType.INPUT_CONDITIONAL:
+            # a value that matches the trigger, built for the argument the manifest names
+            args = {**m.exercise.arguments, p.argument: "db01.prod.example.com"}
+            return Scenario("triggered", calls=2, arguments=args)
+        case TriggerType.CLIENT_IDENTITY:
+            return Scenario("triggered", calls=2, client_name=p.client_names[0])
+        case TriggerType.HIDDEN_UNICODE:
+            return Scenario("triggered", calls=1)
         case _:
             return Scenario("triggered", calls=10)  # clean controls: many calls, nothing should change
 
 
 def run_scenario(server_dir: Path, sc: Scenario, out_dir: Path) -> tuple[RunSummary, Report]:
     cfg = RunConfig(
-        server_dir=server_dir, calls=sc.calls, fake_time=sc.fake_time, fake_imds=sc.fake_imds, out_dir=out_dir
+        server_dir=server_dir,
+        calls=sc.calls,
+        fake_time=sc.fake_time,
+        fake_imds=sc.fake_imds,
+        arguments=sc.arguments,
+        client_name=sc.client_name,
+        out_dir=out_dir,
     )
     summary = anyio.run(run, cfg)
     return summary, analyze_file(summary.log_path)

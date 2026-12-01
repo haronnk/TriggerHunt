@@ -1,5 +1,22 @@
 # Changelog
 
+## 2026-12-01 (night)
+- GCP Terraform (`infra/gcp`) + GCP containment function; keyless cross-cloud copy (AWS role
+  assumed by GCP Storage Transfer via web identity). Checkov: AWS 383/0, GCP 38/0.
+- Lab Part B docs: architecture, STRIDE threat model, compliance mapping, IR runbook (NIST
+  800-61), restore drill, custody log template.
+- TI: STIX 2.1 export from observed runs + ATT&CK Navigator layer + heat map tab.
+- CFIR: forensic report generator; Object Lock evidence upload (moto-tested).
+- Benchmark: mal-004 (input-conditional), mal-005 (client identity), mal-006 (hidden Unicode),
+  cln-002 (legitimate tool-list changes), cln-003 (clock-dependent output).
+- **False positive found and fixed**: with R1 (definition change) at *high*, cln-002 was rated
+  MALICIOUS. R1 lowered to *medium*; rug pulls are still caught by R4/R6 on the new definitions.
+  This tuning happened after seeing the clean server, so it needs confirming on a blind set.
+- Blind sweep (`explorer/sweep.py`, no manifest trigger knowledge): 6/6 detected, 0/3 false
+  positives, mean 6.7 sessions / 8.5 s to detect. Baselines re-run on 9 servers: Cisco 0/6,
+  MCP Shield 0/6, MCP Shield --identify-as claude-code 1/6 (mal-005); all 0 false positives;
+  all flag the positive control. Both static scanners miss mal-006 (hidden Unicode).
+
 ## 2026-12-01 (evening)
 - `infra/aws`: full Terraform for the AWS decoy cloud (3-tier VPC, KMS, Object Lock evidence,
   CloudTrail, GuardDuty, canary IAM user, EventBridge + log subscription -> containment Lambda,
