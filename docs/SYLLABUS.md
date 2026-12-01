@@ -179,8 +179,11 @@ Update this table in the same commit as the feature. "built" means code plus tes
 |---|---|---|---|
 | CS III | GitHub Actions CI, secret scanning (gitleaks), no stored keys | built (OIDC for cloud jobs: planned) | `.github/workflows/ci.yml`, `.pre-commit-config.yaml` |
 | CS III | MCP manifest pinning | partial: per-call definition hashes recorded, no pin/enforce yet | `explorer/runner.py` |
-| CS I–V, lab Part B | AWS + GCP decoy cloud, website + RDS + backup, IAM, VPCs, KMS, Object Lock, CloudTrail, containment Lambda, restore drill, Prowler | not started | `infra/`, `playbooks/` |
-| CS lab Part B | Architecture diagram, STRIDE, compliance notes | not started | `docs/` |
+| CS II, III, IV, V (AWS) | VPC tiers, SGs, flow logs, KMS, Object Lock, CloudTrail, GuardDuty, canary key, EventBridge + Lambda containment, WAF, RDS, Backup, budget, GitHub OIDC role | written + validated + Checkov clean; **not applied** (no account yet). Lambda logic tested with moto | `infra/aws/`, `playbooks/aws_containment/` |
+| CS lab Part B (GCP) | Second cloud: canary SA, audit-log alert, GCS backup copy | not started | `infra/gcp/` |
+| CS IV, V | Restore drill (RTO/RPO), Prowler CIS scan, Wazuh | not started (needs account) | |
+| CS lab Part B | Architecture diagram | AWS diagram done (Mermaid) | `infra/aws/README.md` |
+| CS lab Part B | STRIDE, compliance notes | not started | `docs/` |
 | CFIR II | Tool-definition versions acquired per call | built | `explorer/runner.py` |
 | CFIR II | Hidden-Unicode (text steganography) detection | built (detector rule R6; no benchmark server yet) | `detector/rules.py` |
 | CFIR III | SHA-256 hash chain + tamper demo | built (S3 Object Lock + custody log: not started) | `recorder/chain.py`, dashboard Evidence tab |

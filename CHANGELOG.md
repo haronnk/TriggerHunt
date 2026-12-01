@@ -1,5 +1,13 @@
 # Changelog
 
+## 2026-12-01 (evening)
+- `infra/aws`: full Terraform for the AWS decoy cloud (3-tier VPC, KMS, Object Lock evidence,
+  CloudTrail, GuardDuty, canary IAM user, EventBridge + log subscription -> containment Lambda,
+  ALB + WAF, EC2 (IMDSv2, SSM), RDS, AWS Backup, budget, GitHub OIDC). `terraform validate` OK;
+  Checkov 354 passed / 0 failed / 39 documented skips. Not applied: no AWS account yet.
+- `playbooks/aws_containment`: Lambda (disable key, revoke sessions, quarantine SG, EBS snapshot,
+  Object Lock incident record, SNS) with 6 moto tests.
+
 ## 2026-12-01 (afternoon)
 - Runner: `--fake-time` (libfaketime) and `--fake-imds` (loopback IMDSv2, requests logged as evidence).
 - `detector/`: 7 rules (definition mutation, schema param added, list_changed, injection in definition /

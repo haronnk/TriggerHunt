@@ -18,6 +18,8 @@ dev = [
     "pytest-timeout>=2.3",
     "ruff>=0.8",
     "pre-commit>=4",
+    "boto3>=1.35",
+    "moto[ec2,iam,s3,sns]>=5.0",
 ]
 
 # Not a distributable package: the benchmark contains malicious-by-design servers

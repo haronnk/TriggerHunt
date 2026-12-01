@@ -34,8 +34,9 @@ uv run --group dashboard streamlit run dashboard/app.py           # before/after
 | `dashboard/` | Streamlit before/after demo: definitions diff, timeline, findings, scanners vs us, tamper demo | done |
 | `recorder/` | SHA-256 hash-chained JSONL evidence log; later: strace/Falco, network, S3 Object Lock | chain done |
 | `eval/` | baseline runners, metrics, report | 2 baselines run |
-| `infra/aws`, `infra/gcp` | Terraform decoy cloud | not started |
-| `playbooks/` | containment Lambda / Cloud Function | not started |
+| `infra/aws` | Terraform decoy cloud + detection + containment (see its README) | written, validated, not applied |
+| `infra/gcp` | Terraform: canary SA, audit-log alert, backup copy | not started |
+| `playbooks/` | containment Lambda (moto-tested); Cloud Function later | AWS done |
 | `ti/` | STIX 2.1 export, ATT&CK / ATLAS mapping | not started |
 | `docs/` | architecture, STRIDE threat model, lab report | not started |
 
