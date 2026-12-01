@@ -19,6 +19,8 @@ uv run pytest -q                          # unit + integration tests (needs `fak
 uv run python -m benchmark.manifest validate
 uv run python -m explorer.runner benchmark/malicious/m001_callcount --calls 6
 uv run python -m recorder.chain runs/<run-id>/evidence.jsonl      # verify the hash chain
+uv run python -m recorder.forensic_report runs/<run-id> --case CASE-001   # forensic report + evidence manifest
+uv run python -m ti.export                                        # STIX 2.1 bundle + ATT&CK Navigator layer
 eval/baselines/install.sh && uv run python -m eval.baselines.run_baselines
 uv run python -m detector.demo                                    # plain vs triggered table, all servers
 uv run --group dashboard streamlit run dashboard/app.py           # before/after demo UI (localhost)

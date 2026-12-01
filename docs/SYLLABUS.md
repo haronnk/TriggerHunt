@@ -190,7 +190,9 @@ Update this table in the same commit as the feature. "built" means code plus tes
 | CFIR II | Hidden-Unicode (text steganography) detection | built (detector rule R6; no benchmark server yet) | `detector/rules.py` |
 | CFIR III | SHA-256 hash chain + tamper demo | built (S3 Object Lock + custody log: not started) | `recorder/chain.py`, dashboard Evidence tab |
 | CFIR III, V | Detection with findings citing evidence records | built | `detector/rules.py` |
-| CFIR II, V | Memory/syscall/network capture, forensic report | not started | `recorder/` |
+| CFIR II, III, V | Forensic report (NIST 800-86 steps): chain verification, timeline reconstruction, findings, IOCs, hashed evidence inventory, acquisition metadata | built (3 tests) | `recorder/forensic_report.py` |
+| CFIR III | Upload evidence package to S3 Object Lock with S3-verified SHA-256 checksums | built (moto-tested; not run against real AWS) | `recorder/upload.py` |
+| CFIR II | Memory (AVML), syscall (strace/Falco), network (tcpdump/Zeek) capture | not started | `recorder/` |
 | TI II | ATT&CK / ATLAS IDs per server | partial: in manifests; ATLAS IDs unverified | `benchmark/*/*/manifest.yaml` |
 | TI III | STIX 2.1 IOC export from observed runs (hash pins, injection text, metadata probes), ATT&CK Navigator layer | built (4 tests) | `ti/export.py` |
 | TI IV | Results dashboard + ATT&CK/ATLAS heat map + STIX download | built | `dashboard/app.py` (Threat intel tab) |
