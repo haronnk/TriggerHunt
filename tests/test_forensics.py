@@ -5,6 +5,7 @@ import json
 import anyio
 import boto3
 import pytest
+from botocore.exceptions import ClientError
 from moto import mock_aws
 
 from benchmark.manifest import BENCHMARK_DIR
@@ -78,5 +79,5 @@ def test_upload_to_object_lock_bucket(m001_run, monkeypatch):
         key = next(i["key"] for i in items if i["key"].endswith("evidence.jsonl"))
         head = s3.head_object(Bucket="th-evidence", Key=key)
         assert head["ObjectLockMode"] == "GOVERNANCE"
-        with pytest.raises(Exception):  # locked: cannot delete this version without bypass
+        with pytest.raises(ClientError):  # locked: cannot delete this version without bypass
             s3.delete_object(Bucket="th-evidence", Key=key, VersionId=head["VersionId"])
