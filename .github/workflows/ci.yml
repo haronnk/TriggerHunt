@@ -26,9 +26,12 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
   terraform:
     runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        dir: [infra/aws, infra/gcp]
     defaults:
       run:
-        working-directory: infra/aws
+        working-directory: ${{ matrix.dir }}
     steps:
       - uses: actions/checkout@v4
       - uses: hashicorp/setup-terraform@v3

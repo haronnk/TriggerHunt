@@ -69,3 +69,9 @@ variable "github_repository" {
   type        = string
   default     = "haronnk/TriggerHunt"
 }
+
+variable "gcp_transfer_subject" {
+  description = "Subject ID of GCP's Storage Transfer service account (infra/gcp output storage_transfer_sa_subject). Empty disables the cross-cloud copy role."
+  type        = string
+  default     = ""
+}

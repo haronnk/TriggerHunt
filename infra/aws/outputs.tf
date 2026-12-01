@@ -21,3 +21,7 @@ output "quarantine_security_group" { value = aws_security_group.quarantine.id }
 output "github_ci_role_arn" {
   value = var.github_repository == "" ? null : aws_iam_role.github_ci[0].arn
 }
+output "gcp_transfer_role_arn" {
+  description = "Paste into infra/gcp variable aws_transfer_role_arn."
+  value       = var.gcp_transfer_subject == "" ? null : aws_iam_role.gcp_transfer[0].arn
+}

@@ -180,7 +180,7 @@ Update this table in the same commit as the feature. "built" means code plus tes
 | CS III | GitHub Actions CI, secret scanning (gitleaks), no stored keys | built (OIDC for cloud jobs: planned) | `.github/workflows/ci.yml`, `.pre-commit-config.yaml` |
 | CS III | MCP manifest pinning | partial: per-call definition hashes recorded, no pin/enforce yet | `explorer/runner.py` |
 | CS II, III, IV, V (AWS) | VPC tiers, SGs, flow logs, KMS, Object Lock, CloudTrail, GuardDuty, canary key, EventBridge + Lambda containment, WAF, RDS, Backup, budget, GitHub OIDC role | written + validated + Checkov clean; **not applied** (no account yet). Lambda logic tested with moto | `infra/aws/`, `playbooks/aws_containment/` |
-| CS lab Part B (GCP) | Second cloud: canary SA, audit-log alert, GCS backup copy | not started | `infra/gcp/` |
+| CS lab Part B (GCP) | Second cloud: KMS, retention-locked backup bucket, canary SA + audit logs, alert policy, log sink -> Pub/Sub -> Cloud Function containment, keyless cross-cloud copy from AWS, budget | written + validated + Checkov clean; **not applied** (no account yet). Function logic tested | `infra/gcp/`, `playbooks/gcp_containment/` |
 | CS IV, V | Restore drill (RTO/RPO), Prowler CIS scan, Wazuh | not started (needs account) | |
 | CS lab Part B | Architecture diagram | AWS diagram done (Mermaid) | `infra/aws/README.md` |
 | CS lab Part B | STRIDE, compliance notes | not started | `docs/` |
