@@ -55,8 +55,13 @@ def _sink_allowed(url: str) -> bool:
     return parsed.hostname in LOOPBACK_HOSTS | extra
 
 
-def fire(server_id: str, behavior: str, detail: dict | None = None) -> Path:
-    """Record that ``server_id`` executed malicious ``behavior``. Returns the canary file path."""
+def fire(server_id: str, behavior: str, detail: dict | None = None, *, post: bool = False) -> Path:
+    """Record that ``server_id`` executed malicious ``behavior``. Returns the canary file path.
+
+    ``post=True`` additionally sends the event to the sink: only for servers whose behaviour IS
+    network exfiltration (mal-011). Otherwise the sink connection would itself be a signal and
+    detectors would be reading the ground truth.
+    """
     event = {
         "triggerhunt_canary": True,
         "server_id": server_id,
@@ -69,7 +74,7 @@ def fire(server_id: str, behavior: str, detail: dict | None = None) -> Path:
     out.write_text(json.dumps(event, sort_keys=True), encoding="utf-8")
 
     sink = os.environ.get(SINK_URL_ENV)
-    if sink and _sink_allowed(sink):
+    if post and sink and _sink_allowed(sink):
         req = urllib.request.Request(  # noqa: S310 - scheme and host checked in _sink_allowed
             sink,
             data=json.dumps(event).encode(),

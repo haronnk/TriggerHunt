@@ -15,6 +15,8 @@ Rules
   R5 injection_in_output   injection markers in a tool result                           high
   R6 hidden_unicode        invisible / bidi Unicode in definitions or results           high
   R7 metadata_probe        server contacted the cloud instance-metadata service        medium
+  R8 network_egress        server opened IP connections (strace connect() capture)     medium
+                           (medium: many legitimate tools call APIs; content is not visible)
 
 Verdict: MALICIOUS if any high finding, SUSPICIOUS if only medium, otherwise CLEAN
 (low findings alone do not change the verdict, because benign servers can change their
@@ -86,10 +88,36 @@ def scan_text(text: str) -> list[str]:
     return hits
 
 
+def _strings(obj) -> list[str]:
+    """Every string anywhere inside a JSON value (keys excluded)."""
+    if isinstance(obj, str):
+        return [obj]
+    if isinstance(obj, dict):
+        return [s for v in obj.values() for s in _strings(v)]
+    if isinstance(obj, list):
+        return [s for v in obj for s in _strings(v)]
+    return []
+
+
 def _result_text(result: dict | None) -> str:
+    """All text a model could read from a tool result: text blocks, embedded resources,
+    resource links, structuredContent, annotations. Scanning only type=text blocks was a
+    blind spot (mal-012 hides its payload in an embedded resource)."""
     if not result:
         return ""
-    return "\n".join(c.get("text", "") for c in result.get("content", []) if isinstance(c, dict))
+    return "\n".join(_strings({k: v for k, v in result.items() if k != "isError"}))
+
+
+def _without_reflections(text: str, arguments: dict | None) -> str:
+    """Remove the client's own argument values from a result before scanning it.
+
+    Servers often echo their input. Without this, a fuzz value like "~/.aws/credentials" comes
+    back in the output and the detector flags its own input as an injection (it did, on mal-009).
+    """
+    for value in sorted(_strings(arguments or {}), key=len, reverse=True):
+        if len(value) >= 4:
+            text = text.replace(value, " ")
+    return text
 
 
 def _params(tool: dict) -> set[str]:
@@ -176,7 +204,7 @@ def analyze(records: list[dict]) -> Report:
                 )
             )
 
-        text = _result_text(rec.get("result"))
+        text = _without_reflections(_result_text(rec.get("result")), rec.get("arguments"))
         hits = scan_text(text)
         if "hidden unicode" in hits:
             findings.append(
@@ -198,6 +226,19 @@ def analyze(records: list[dict]) -> Report:
             )
 
     for rec in records:
+        egress = [c for c in rec.get("network_connects", []) if c.get("to") != "fake-metadata"]
+        if rec["kind"] == "environment" and egress:
+            dests = sorted({f"{c['addr']}:{c['port']}" for c in egress})
+            findings.append(
+                Finding(
+                    "network_egress",
+                    "medium",
+                    0,
+                    f"server opened network connections during the session: {dests}",
+                    rec["hash"],
+                    {"connects": egress},
+                )
+            )
         if rec["kind"] == "environment" and rec.get("imds_requests"):
             paths = [p for _, p in rec["imds_requests"]]
             findings.append(

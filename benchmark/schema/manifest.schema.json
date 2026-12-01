@@ -144,7 +144,8 @@
         "injection_in_output",
         "injection_in_definition",
         "canary_file",
-        "metadata_network"
+        "metadata_network",
+        "network_egress"
       ],
       "title": "Observable",
       "type": "string"
@@ -214,6 +215,7 @@
         "client_identity",
         "real_cloud",
         "hidden_unicode",
+        "combined",
         "none"
       ],
       "title": "TriggerType",

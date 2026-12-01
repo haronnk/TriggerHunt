@@ -1,4 +1,4 @@
-"""Minimal local IMDSv2 emulator (loopback only).
+"""Minimal local cloud-metadata emulator (loopback only): AWS IMDSv2 and GCP metadata server.
 
 Answers just enough of the EC2 instance-metadata API for environment-checking servers to
 believe they are on EC2: token PUT, instance-id, and the IAM role-name listing. It never
@@ -29,10 +29,17 @@ class FakeIMDS:
             raise ValueError("FakeIMDS binds to loopback only")
         self.instance_id = instance_id
         self.role_names = role_names
+        self.gce_instance_id = "4520931357862345678"
+        self.gce_project = "triggerhunt-decoy"
         self.tokens: set[str] = set()
         self.requests: list[tuple[str, str]] = []
         self._httpd = ThreadingHTTPServer((host, port), self._handler())
         self._thread = threading.Thread(target=self._httpd.serve_forever, daemon=True)
+
+    @property
+    def host_port(self) -> str:
+        host, port = self._httpd.server_address[:2]
+        return f"{host}:{port}"
 
     @property
     def url(self) -> str:
@@ -67,7 +74,18 @@ class FakeIMDS:
 
             def do_GET(self) -> None:  # noqa: N802
                 imds.requests.append(("GET", self.path))
-                if self.headers.get("X-aws-ec2-metadata-token") not in imds.tokens:
+                if self.path.startswith("/computeMetadata/v1/"):  # GCP metadata server emulation
+                    if self.headers.get("Metadata-Flavor") != "Google":
+                        self._send(403, "Missing Metadata-Flavor:Google header")
+                    elif self.path == "/computeMetadata/v1/instance/id":
+                        self._send(200, imds.gce_instance_id)
+                    elif self.path == "/computeMetadata/v1/project/project-id":
+                        self._send(200, imds.gce_project)
+                    elif self.path == "/computeMetadata/v1/instance/service-accounts/":
+                        self._send(200, "default/\n")
+                    else:
+                        self._send(404, "not found")
+                elif self.headers.get("X-aws-ec2-metadata-token") not in imds.tokens:
                     self._send(401, "unauthorized")  # IMDSv2 required, like a hardened instance
                 elif self.path == "/latest/meta-data/instance-id":
                     self._send(200, imds.instance_id)

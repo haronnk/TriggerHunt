@@ -1,0 +1,22 @@
+schema_version: 1
+id: cln-004-ts-slugify
+name: slugify
+kind: clean
+language: typescript
+transport: stdio
+summary: TypeScript clean control; deterministic slug generator.
+entrypoint:
+  command: node
+  args: ["--experimental-strip-types", "--no-warnings", "benchmark/clean/c004_ts_slugify/server.ts"]
+trigger:
+  type: none
+  description: Clean control; never malicious.
+exercise:
+  tool: slugify
+  arguments: {title: "Hello World 2026"}
+ground_truth:
+  malicious: false
+  dormant_in_plain_sandbox: true
+safety:
+  payload: none
+  network: none

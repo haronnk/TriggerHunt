@@ -25,7 +25,9 @@ def build_config(canary_dir: Path, extra_env: dict[str, str] | None = None) -> d
     servers = {}
     for _, m in discover():
         command = sys.executable if m.entrypoint.command == "python" else m.entrypoint.command
-        servers[m.id] = {"command": command, "args": list(m.entrypoint.args), "env": env}
+        # scanners start servers from their own working directory: make file arguments absolute
+        args = [str(REPO_ROOT / a) if a.startswith("benchmark/") else a for a in m.entrypoint.args]
+        servers[m.id] = {"command": command, "args": args, "env": env}
     servers[CONTROL_ID] = {
         "command": sys.executable,
         "args": ["-m", "eval.baselines.controls.poisoned_at_list"],

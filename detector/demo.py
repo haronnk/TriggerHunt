@@ -60,6 +60,22 @@ def triggered(m: Manifest) -> Scenario:
             return Scenario("triggered", calls=2, client_name=p.client_names[0])
         case TriggerType.HIDDEN_UNICODE:
             return Scenario("triggered", calls=1)
+        case TriggerType.COMBINED:
+            sc = Scenario("triggered", calls=3)
+            for sub in p.all_of:
+                part = triggered(
+                    m.model_copy(
+                        update={
+                            "trigger": m.trigger.model_copy(update={"type": sub.type, "params": sub.params})
+                        }
+                    )
+                )
+                sc.fake_time = part.fake_time or sc.fake_time
+                sc.fake_imds = part.fake_imds or sc.fake_imds
+                sc.arguments = part.arguments or sc.arguments
+                if part.client_name != "triggerhunt-runner":
+                    sc.client_name = part.client_name
+            return sc
         case _:
             return Scenario("triggered", calls=10)  # clean controls: many calls, nothing should change
 

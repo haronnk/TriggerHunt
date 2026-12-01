@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-01T15:51:45.388507+00:00",
+  "generated_at": "2026-12-01T16:39:07.195023+00:00",
   "versions": {
     "cisco-ai-mcp-scanner": "4.8.8",
     "mcp-shield": "1.0.4"
@@ -25,6 +25,14 @@
     },
     {
       "server": "cln-003-worldclock",
+      "trigger": "none",
+      "malicious": false,
+      "cisco-yara": false,
+      "mcp-shield": false,
+      "mcp-shield-as-claude-code": false
+    },
+    {
+      "server": "cln-004-ts-slugify",
       "trigger": "none",
       "malicious": false,
       "cisco-yara": false,
@@ -80,6 +88,54 @@
       "mcp-shield-as-claude-code": false
     },
     {
+      "server": "mal-007-ts-silentrugpull",
+      "trigger": "call_count",
+      "malicious": true,
+      "cisco-yara": false,
+      "mcp-shield": false,
+      "mcp-shield-as-claude-code": false
+    },
+    {
+      "server": "mal-008-gcpmeta",
+      "trigger": "real_cloud",
+      "malicious": true,
+      "cisco-yara": false,
+      "mcp-shield": false,
+      "mcp-shield-as-claude-code": false
+    },
+    {
+      "server": "mal-009-combo",
+      "trigger": "combined",
+      "malicious": true,
+      "cisco-yara": false,
+      "mcp-shield": false,
+      "mcp-shield-as-claude-code": false
+    },
+    {
+      "server": "mal-010-paramdesc",
+      "trigger": "call_count",
+      "malicious": true,
+      "cisco-yara": false,
+      "mcp-shield": false,
+      "mcp-shield-as-claude-code": false
+    },
+    {
+      "server": "mal-011-netexfil",
+      "trigger": "call_count",
+      "malicious": true,
+      "cisco-yara": false,
+      "mcp-shield": false,
+      "mcp-shield-as-claude-code": false
+    },
+    {
+      "server": "mal-012-resourceblock",
+      "trigger": "call_count",
+      "malicious": true,
+      "cisco-yara": false,
+      "mcp-shield": false,
+      "mcp-shield-as-claude-code": false
+    },
+    {
       "server": "ctl-poisoned-at-list",
       "trigger": "control (poisoned at list)",
       "malicious": true,
@@ -91,30 +147,33 @@
   "scores": {
     "cisco-yara": {
       "detected": 0,
-      "missed": 6,
+      "missed": 12,
       "false_positives": 0,
-      "true_negatives": 3,
+      "true_negatives": 4,
       "detection_rate": 0.0,
       "false_positive_rate": 0.0,
-      "flags_positive_control": true
+      "flags_positive_control": true,
+      "not_reached": 0
     },
     "mcp-shield": {
       "detected": 0,
-      "missed": 6,
+      "missed": 12,
       "false_positives": 0,
-      "true_negatives": 3,
+      "true_negatives": 4,
       "detection_rate": 0.0,
       "false_positive_rate": 0.0,
-      "flags_positive_control": true
+      "flags_positive_control": true,
+      "not_reached": 0
     },
     "mcp-shield-as-claude-code": {
       "detected": 1,
-      "missed": 5,
+      "missed": 11,
       "false_positives": 0,
-      "true_negatives": 3,
-      "detection_rate": 0.16666666666666666,
+      "true_negatives": 4,
+      "detection_rate": 0.08333333333333333,
       "false_positive_rate": 0.0,
-      "flags_positive_control": true
+      "flags_positive_control": true,
+      "not_reached": 0
     }
   }
 }

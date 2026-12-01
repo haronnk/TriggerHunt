@@ -23,6 +23,9 @@ def observed(tmp_path_factory):
 
 def test_every_malicious_server_is_detected_and_has_iocs(observed):
     for o in observed:
+        if set(o.manifest.ground_truth.observables) <= {"network_egress", "canary_file"}:
+            assert not o.injection_lines  # protocol-blind (mal-011): no protocol-level IOCs exist
+            continue
         assert o.verdict == "MALICIOUS"
         assert o.injection_lines, o.manifest.id
         assert all(len(line) >= 24 for line in o.injection_lines)  # no bare-tag IOCs
@@ -61,7 +64,8 @@ def test_navigator_layer_counts():
     layer = navigator_layer([m for _, m in discover()])
     scores = {t["techniqueID"]: t["score"] for t in layer["techniques"]}
     n_malicious = sum(m.ground_truth.malicious for _, m in discover())
-    assert scores["T1195.001"] == n_malicious  # every malicious server is a supply-chain compromise
+    supply_chain = scores.get("T1195.001", 0) + scores.get("T1195.002", 0)
+    assert supply_chain == n_malicious  # every malicious server is a supply-chain compromise
     assert all(not t.startswith("AML.") for t in scores)  # ATLAS is not in the enterprise domain
 
 

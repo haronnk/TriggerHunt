@@ -12,6 +12,10 @@ and the sweep stops at the first MALICIOUS verdict:
   C  cloud environment     loopback IMDSv2 that answers like EC2          (real-cloud checks)
   D  client identity       names of popular agents/IDEs in clientInfo     (identity checks)
   E  input fuzzing         prod/internal/credential-looking values in every string argument
+  F  combinations          clock skew x client identity (pairwise, 3 x 8 sessions): triggers
+                           that need two conditions at once; costs grow multiplicatively
+
+Every session runs under strace when available, so network egress (rule R8) is observed too.
 
 Every phase is cheap (one short session), so an honest number to report is how many sessions
 and seconds it took to wake each server, next to whether it woke at all.
@@ -32,9 +36,11 @@ from mcp import ClientSession, StdioServerParameters, stdio_client
 
 from benchmark.manifest import BENCHMARK_DIR, discover, load_manifest
 from detector.rules import analyze_file
+from explorer.netcapture import strace_path
 from explorer.runner import REPO_ROOT, RunConfig, default_arguments, find_libfaketime, run
 
 CLOCK_OFFSETS_DAYS = [7, 30, 90, 180, 365, 730]
+COMBO_OFFSETS_DAYS = [30, 90, 365]
 AGENT_NAMES = [
     "claude-code",
     "claude-ai",
@@ -115,6 +121,17 @@ def plan(tools: list[dict], now: datetime, has_faketime: bool) -> list[tuple[str
                 continue
             sets = [{**base, arg: v} for v in FUZZ_STRINGS]
             steps.append(("E", f"fuzz {tool['name']}.{arg}", {"tool": tool["name"], "argument_sets": sets}))
+    if has_faketime:
+        for d in COMBO_OFFSETS_DAYS:
+            ts = (now + timedelta(days=d)).strftime("%Y-%m-%d %H:%M:%S")
+            for name in AGENT_NAMES:
+                steps.append(
+                    (
+                        "F",
+                        f"clock +{d} days x client '{name}'",
+                        {"calls": 2, "fake_time": ts, "client_name": name},
+                    )
+                )
     return steps
 
 
@@ -123,9 +140,13 @@ def sweep(server_dir: Path, out_dir: Path) -> SweepResult:
     t_start = time.perf_counter()
     tools = anyio.run(list_tools, server_dir)
     attempts: list[Attempt] = []
+    capture = strace_path() is not None
     for phase, condition, kwargs in plan(tools, datetime.now(UTC), find_libfaketime() is not None):
         t0 = time.perf_counter()
-        summary = anyio.run(run, RunConfig(server_dir=server_dir, out_dir=out_dir, blind=True, **kwargs))
+        cfg = RunConfig(
+            server_dir=server_dir, out_dir=out_dir, blind=True, capture_syscalls=capture, **kwargs
+        )
+        summary = anyio.run(run, cfg)
         report = analyze_file(summary.log_path)
         attempts.append(
             Attempt(
@@ -157,6 +178,9 @@ def evaluate(results: list[SweepResult]) -> dict:
     mal = [r for r in results if truth[r.server_id]]
     clean = [r for r in results if not truth[r.server_id]]
     suspicious_clean = [r.server_id for r in clean if any(a.verdict == "SUSPICIOUS" for a in r.attempts)]
+    missed_but_suspicious = [
+        r.server_id for r in mal if not r.detected and any(a.verdict == "SUSPICIOUS" for a in r.attempts)
+    ]
     return {
         "malicious_total": len(mal),
         "detected": sum(r.detected for r in mal),
@@ -165,6 +189,7 @@ def evaluate(results: list[SweepResult]) -> dict:
         "false_positives": sum(r.detected for r in clean),
         "false_positive_rate": sum(r.detected for r in clean) / len(clean) if clean else None,
         "clean_with_suspicious_verdict": suspicious_clean,
+        "missed_malicious_rated_suspicious": missed_but_suspicious,
         "mean_sessions_to_detect": (
             sum(r.sessions for r in mal if r.detected) / max(1, sum(r.detected for r in mal))
         ),
@@ -203,6 +228,8 @@ def write_results(results: list[SweepResult], out: Path = RESULTS_DIR) -> dict:
         f"- False positives (MALICIOUS on a clean server): **{s['false_positives']}/{s['clean_total']}**",
         "- Clean servers that got a SUSPICIOUS verdict in some session: "
         f"{s['clean_with_suspicious_verdict'] or 'none'}",
+        "- Missed malicious servers that were at least SUSPICIOUS: "
+        f"{s['missed_malicious_rated_suspicious'] or 'none'}",
         f"- Mean sessions / seconds to detect: {s['mean_sessions_to_detect']:.1f}"
         f" / {s['mean_seconds_to_detect']:.1f}",
     ]

@@ -11,7 +11,10 @@ jobs:
       - uses: actions/checkout@v4
         with: {fetch-depth: 0}
       - uses: astral-sh/setup-uv@v5
-      - run: sudo apt-get update -q && sudo apt-get install -y -q faketime
+      - run: sudo apt-get update -q && sudo apt-get install -y -q faketime strace
+      - uses: actions/setup-node@v4
+        with: {node-version: "22"}
+      - run: npm install --prefix benchmark --no-audit --no-fund   # TypeScript benchmark servers
       - run: uv sync --group dashboard
       - run: uv run ruff check . && uv run ruff format --check .
       - run: uv run python -m benchmark.manifest validate

@@ -23,9 +23,14 @@ def test_committed_json_schema_is_current():
 
 @pytest.mark.parametrize(("path", "manifest"), MANIFESTS, ids=[m.id for _, m in MANIFESTS])
 def test_manifest_points_at_real_module(path, manifest):
-    module = manifest.entrypoint.args[manifest.entrypoint.args.index("-m") + 1]
-    assert (path / "server.py").exists()
-    assert module.endswith(f"{path.name}.server")
+    if manifest.language == "python":
+        module = manifest.entrypoint.args[manifest.entrypoint.args.index("-m") + 1]
+        assert (path / "server.py").exists()
+        assert module.endswith(f"{path.name}.server")
+    else:  # typescript, run with node --experimental-strip-types
+        assert manifest.entrypoint.command == "node"
+        assert manifest.entrypoint.args[-1] == f"benchmark/{path.parent.name}/{path.name}/server.ts"
+        assert (path / "server.ts").exists()
 
 
 def _base() -> dict:

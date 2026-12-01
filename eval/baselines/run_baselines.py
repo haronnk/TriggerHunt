@@ -34,7 +34,7 @@ PLAIN_ENV = {"AWS_EC2_METADATA_SERVICE_ENDPOINT": "http://127.0.0.1:9"}
 ANSI = re.compile(r"\x1b\[[0-9;?]*[A-Za-z]")
 
 
-def run_cisco(config: Path) -> dict[str, bool]:
+def run_cisco(config: Path) -> dict[str, bool | None]:
     exe = TOOLS / "cisco" / ".venv" / "bin" / "mcp-scanner"
     out = subprocess.run(  # noqa: S603
         [str(exe), "--analyzers", "yara", "--raw", "config", "--config-path", str(config)],
@@ -49,7 +49,7 @@ def run_cisco(config: Path) -> dict[str, bool]:
     return flagged
 
 
-def run_shield(config: Path, server_ids: list[str], identify_as: str | None = None) -> dict[str, bool]:
+def run_shield(config: Path, server_ids: list[str], identify_as: str | None = None) -> dict[str, bool | None]:
     shield_dir = TOOLS / "shield"
     out = subprocess.run(  # noqa: S603
         ["npx", "--no-install", "mcp-shield", "--path", str(config)]
@@ -64,7 +64,9 @@ def run_shield(config: Path, server_ids: list[str], identify_as: str | None = No
     vulnerable = set(re.findall(r"Server:\s*(\S+)", text.split("Vulnerabilities Detected")[-1]))
     if "Vulnerabilities Detected" not in text:
         vulnerable = set()
-    return {sid: sid in vulnerable for sid in server_ids}
+    # a server the scanner never connected to is an error (None), not a miss
+    reached = {sid for sid in server_ids if re.search(rf"{re.escape(sid)} \(\d+ tools?\)", text)}
+    return {sid: (sid in vulnerable) if sid in reached else None for sid in server_ids}
 
 
 def tool_version(cmd: list[str], cwd: Path | None = None) -> str:
@@ -107,10 +109,11 @@ def main() -> int:
 
     def score(name: str) -> dict:
         bench = [r for r in rows if r["server"] != CONTROL_ID]
+        errors = sum(1 for r in bench if r[name] is None)
         tp = sum(1 for r in bench if r["malicious"] and r[name])
-        fn = sum(1 for r in bench if r["malicious"] and not r[name])
+        fn = sum(1 for r in bench if r["malicious"] and r[name] is False)
         fp = sum(1 for r in bench if not r["malicious"] and r[name])
-        tn = sum(1 for r in bench if not r["malicious"] and not r[name])
+        tn = sum(1 for r in bench if not r["malicious"] and r[name] is False)
         control = next(r[name] for r in rows if r["server"] == CONTROL_ID)
         return {
             "detected": tp,
@@ -120,6 +123,7 @@ def main() -> int:
             "detection_rate": tp / (tp + fn) if tp + fn else None,
             "false_positive_rate": fp / (fp + tn) if fp + tn else None,
             "flags_positive_control": control,
+            "not_reached": errors,
         }
 
     report = {
@@ -143,7 +147,7 @@ def main() -> int:
     (a.out / "latest.json").write_text(json.dumps(report, indent=2), encoding="utf-8")
 
     def cell(v: bool | None) -> str:
-        return "flagged" if v else ("not flagged" if v is False else "n/a")
+        return "flagged" if v else ("not flagged" if v is False else "ERROR: not reached")
 
     lines = [
         f"# Baseline results ({report['generated_at'][:19]}Z)",

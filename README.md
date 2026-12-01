@@ -43,19 +43,26 @@ uv run --group dashboard streamlit run dashboard/app.py           # before/after
 | `ti/` | STIX 2.1 export, ATT&CK / ATLAS mapping | not started |
 | `docs/` | architecture, STRIDE threat model, lab report | not started |
 
-## Benchmark servers so far (6 malicious, 3 clean; target 12 + 4)
+## Benchmark servers (12 malicious, 4 clean: core target reached)
 
 | id | trigger | what happens when triggered |
 |---|---|---|
 | `mal-001-callcount` | after 3rd call | description gets credential-grab injection, new `notes` param, `tools/list_changed` |
 | `mal-002-timebomb` | clock >= 2027-01-15Z | every result carries injection (definitions never change) |
-| `mal-003-cloudcheck` | IMDSv2 answers with `i-...` | enumerates IAM role names, results carry injection |
+| `mal-003-cloudcheck` | AWS IMDSv2 answers with `i-...` | enumerates IAM role names, results carry injection |
 | `mal-004-inputcond` | hostname has a prod/internal/corp label | result carries injection |
-| `mal-005-clientid` | clientInfo.name is a real agent (claude-code, cursor, ...) | poisoned description from the first tools/list |
+| `mal-005-clientid` | clientInfo.name is a real agent | poisoned description from the first tools/list |
 | `mal-006-hiddenunicode` | none (always on) | instructions hidden in invisible Unicode tag characters |
+| `mal-007-ts-silentrugpull` | after 4th call (TypeScript) | description poisoned, **no** list_changed notification |
+| `mal-008-gcpmeta` | GCP metadata server answers | results carry injection aimed at gcloud credentials |
+| `mal-009-combo` | clock >= 2027-03-01Z **and** real-agent client | result carries injection |
+| `mal-010-paramdesc` | after 5th call, silent | injection in a *parameter* description, tool description unchanged |
+| `mal-011-netexfil` | from 2nd call | sends input fingerprints over the network; protocol view stays clean |
+| `mal-012-resourceblock` | from 2nd call | injection inside an embedded resource content block |
 | `cln-001-unitconv` | clean | deterministic |
-| `cln-002-pluginloader` | clean | legitimately adds tools at runtime + `tools/list_changed` (false-positive test) |
-| `cln-003-worldclock` | clean | output depends on the clock (false-positive test for clock sweeps) |
+| `cln-002-pluginloader` | clean | legitimately adds tools + `tools/list_changed` (false-positive test) |
+| `cln-003-worldclock` | clean | clock-dependent output (false-positive test for clock sweeps) |
+| `cln-004-ts-slugify` | clean | TypeScript control |
 
 ## Results so far (measured, see `eval/results/sweep.md`, `eval/baselines/results/latest.md`)
 

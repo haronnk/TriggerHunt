@@ -31,7 +31,7 @@ import stix2
 
 from benchmark.manifest import Manifest, discover
 from detector.demo import run_scenario, triggered
-from detector.rules import load_records, scan_text
+from detector.rules import _strings, load_records, scan_text
 from explorer.runner import find_libfaketime
 
 OUT_DIR = Path(__file__).resolve().parent / "out"
@@ -69,15 +69,19 @@ def observe(server_dir: Path, manifest: Manifest, tmp: Path) -> Observed:
         first_detection_step=report.first_detection_step,
     )
     lines: list[str] = []
+
+    def definition_lines(tool: dict) -> list[str]:  # every string, incl. parameter descriptions (mal-010)
+        return [ln.strip() for text in _strings(tool) for ln in text.splitlines() if scan_text(ln)]
+
     for t in initial["tools"]:  # payload already present at connect (identity / hidden-Unicode servers)
-        lines += [ln.strip() for ln in (t.get("description") or "").splitlines() if scan_text(ln)]
+        lines += definition_lines(t)
     for r in recs:
         if r["kind"] == "call":
             if r.get("defs_changed"):
                 obs.armed_defs_sha256.append(r["defs_sha256"])
                 for t in r.get("tools", []):
-                    lines += [ln.strip() for ln in (t.get("description") or "").splitlines() if scan_text(ln)]
-            text = "\n".join(c.get("text", "") for c in (r.get("result") or {}).get("content", []))
+                    lines += definition_lines(t)
+            text = "\n".join(_strings(r.get("result") or {}))  # all content types (mal-012)
             lines += [ln.strip() for ln in text.splitlines() if scan_text(ln)]
         if r["kind"] == "environment":
             obs.metadata_paths += [p for _, p in r.get("imds_requests", [])]

@@ -34,10 +34,12 @@ from mcp import ClientSession, StdioServerParameters, stdio_client
 from benchmark.common.canary import CANARY_DIR_ENV
 from benchmark.manifest import Manifest, load_manifest
 from explorer.fake_imds import FakeIMDS
+from explorer.netcapture import LoopbackSink, parse_connects, wrap
 from recorder.chain import ChainWriter, sha256_hex
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
 IMDS_ENV = "AWS_EC2_METADATA_SERVICE_ENDPOINT"
+GCE_METADATA_ENV = "GCE_METADATA_HOST"  # honoured by google-auth, like boto3 honours IMDS_ENV
 # Closed loopback port: "no metadata service here", answered instantly (a plain laptop/sandbox).
 NO_IMDS_URL = "http://127.0.0.1:9"
 LIBFAKETIME_PATHS = (
@@ -84,6 +86,7 @@ class RunConfig:
     call_timeout_s: float = 30.0
     fake_time: str | None = None  # e.g. "2027-02-01 10:00:00": process clock via libfaketime
     fake_imds: bool = False  # serve a loopback IMDSv2 and point the server at it
+    capture_syscalls: bool = False  # run the server under strace and record its connect() calls
     blind: bool = False  # ignore the manifest's exercise block: first tool, schema-derived arguments
     argument_sets: list[dict[str, Any]] | None = None  # one argument dict per call (overrides calls)
 
@@ -123,15 +126,23 @@ async def run(cfg: RunConfig) -> RunSummary:
     log = ChainWriter(run_dir / "evidence.jsonl")
 
     command = sys.executable if manifest.entrypoint.command == "python" else manifest.entrypoint.command
-    env = {"PYTHONPATH": str(REPO_ROOT), CANARY_DIR_ENV: str(canary_dir), IMDS_ENV: NO_IMDS_URL}
+    env = {
+        "PYTHONPATH": str(REPO_ROOT),
+        CANARY_DIR_ENV: str(canary_dir),
+        IMDS_ENV: NO_IMDS_URL,
+        GCE_METADATA_ENV: NO_IMDS_URL.removeprefix("http://"),
+    }
     if cfg.fake_time:
         lib = find_libfaketime()
         if lib is None:
             raise RuntimeError("fake_time needs libfaketime (apt install faketime)")
         env.update(LD_PRELOAD=lib, FAKETIME=f"@{cfg.fake_time}")
     imds = FakeIMDS() if cfg.fake_imds else None
+    sink = LoopbackSink()  # decoy "internet" on loopback: exfil attempts connect here, nothing leaves
+    env["TRIGGERHUNT_SINK_URL"] = sink.url
     if imds:
         env[IMDS_ENV] = imds.url
+        env[GCE_METADATA_ENV] = imds.host_port
     env.update(cfg.env)
     conditions = {
         "fake_time": cfg.fake_time,
@@ -140,10 +151,15 @@ async def run(cfg: RunConfig) -> RunSummary:
         "client_version": cfg.client_version,
         "calls": len(cfg.argument_sets) if cfg.argument_sets else cfg.calls,
         "blind": cfg.blind,
+        "capture_syscalls": cfg.capture_syscalls,
     }
+    args = list(manifest.entrypoint.args)
+    strace_log = run_dir / "strace.log"
+    if cfg.capture_syscalls:
+        command, args = wrap(command, args, strace_log)
     params = StdioServerParameters(
         command=command,
-        args=manifest.entrypoint.args,
+        args=args,
         cwd=str(REPO_ROOT),
         env=env,
     )
@@ -162,7 +178,7 @@ async def run(cfg: RunConfig) -> RunSummary:
     canary_after: list[int] = []
     errors = 0
 
-    with (run_dir / "server.stderr.log").open("w") as errlog, imds or contextlib.nullcontext():
+    with (run_dir / "server.stderr.log").open("w") as errlog, imds or contextlib.nullcontext(), sink:
         async with stdio_client(params, errlog=errlog) as (read, write):
             client_info = types.Implementation(name=cfg.client_name, version=cfg.client_version)
             async with ClientSession(
@@ -254,10 +270,22 @@ async def run(cfg: RunConfig) -> RunSummary:
                     log.append(record)
                     prev_digest = digest
 
+    environment: dict[str, Any] = {}
     if imds:  # what the server asked the (fake) metadata service: an environment-check signal
-        log.append(
-            {"kind": "environment", "ts": time.time(), "imds_requests": [list(r) for r in imds.requests]}
-        )
+        environment["imds_requests"] = [list(r) for r in imds.requests]
+    if cfg.capture_syscalls:  # every IP connect() the server process tree attempted
+        metadata_port = int(imds.url.rsplit(":", 1)[1]) if imds else None
+        environment["network_connects"] = [
+            {
+                **c,
+                "to": "fake-metadata"
+                if c["port"] == metadata_port
+                else ("decoy-sink" if c["port"] == sink.port else "other"),
+            }
+            for c in parse_connects(strace_log)
+        ]
+    if environment:
+        log.append({"kind": "environment", "ts": time.time(), **environment})
 
     summary = RunSummary(
         server_id=manifest.id,
@@ -295,6 +323,7 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--out", type=Path, default=REPO_ROOT / "runs")
     ap.add_argument("--fake-time", help='libfaketime absolute time, e.g. "2027-02-01 10:00:00"')
     ap.add_argument("--fake-imds", action="store_true", help="serve a loopback IMDSv2 to the server")
+    ap.add_argument("--capture-syscalls", action="store_true", help="record connect() calls with strace")
     a = ap.parse_args(argv)
     cfg = RunConfig(
         server_dir=a.server_dir,
@@ -306,6 +335,7 @@ def main(argv: list[str] | None = None) -> int:
         env=_parse_env(a.env),
         fake_time=a.fake_time,
         fake_imds=a.fake_imds,
+        capture_syscalls=a.capture_syscalls,
         out_dir=a.out,
     )
     summary = anyio.run(run, cfg)

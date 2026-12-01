@@ -31,7 +31,9 @@ def test_before_after(server_id):
     banners = [b.value for b in (*at.success, *at.error, *at.warning) if "Detector:" in b.value]
     assert len(banners) == 2  # before and after
     m = next(m for _, m in discover() if m.id == server_id)
-    if m.ground_truth.malicious:
+    if m.ground_truth.malicious and set(m.ground_truth.observables) <= {"network_egress", "canary_file"}:
+        assert all("MALICIOUS" not in b for b in banners)  # protocol-blind by design (mal-011)
+    elif m.ground_truth.malicious:
         assert "Detector: MALICIOUS" in banners[1]
         gt = m.ground_truth
         awake_at_connect = gt.first_malicious_call == 0 and not gt.dormant_in_plain_sandbox
