@@ -20,14 +20,14 @@ from datetime import UTC, datetime
 REGION = "ap-south-1"
 
 
-def main() -> int:
+def simulate() -> dict:
+    """Run the containment handler against a fresh simulated AWS and return everything observed."""
     os.environ.update(AWS_ACCESS_KEY_ID="sim", AWS_SECRET_ACCESS_KEY="sim", AWS_DEFAULT_REGION=REGION)  # noqa: S106 - moto dummy
     import boto3
     from moto import mock_aws
 
     with mock_aws():
         iam, ec2, s3, sns = (boto3.client(n) for n in ("iam", "ec2", "s3", "sns"))
-        print("SIMULATED AWS (moto, in memory): building the decoy environment ...")
         iam.create_user(UserName="svc-backup-sync", Path="/service/")
         key = iam.create_access_key(UserName="svc-backup-sync")["AccessKey"]["AccessKeyId"]
         iam.create_role(RoleName="triggerhunt-decoy-app", AssumeRolePolicyDocument="{}")
@@ -71,9 +71,14 @@ def main() -> int:
             },
         )
         topic = sns.create_topic(Name="triggerhunt-alerts")["TopicArn"]
-        print(f"  canary user svc-backup-sync, key {key} (Active)")
-        print(f"  decoy instance {inst['InstanceId']} in security group {app_sg}")
-        print(f"  evidence bucket {bucket} (Object Lock GOVERNANCE 7d)\n")
+        before = {
+            "key": key,
+            "key_status": "Active",
+            "instance": inst["InstanceId"],
+            "security_groups": [app_sg],
+            "quarantine_sg": q_sg,
+            "bucket": bucket,
+        }
 
         os.environ.update(
             CANARY_USER="svc-backup-sync",
@@ -86,7 +91,6 @@ def main() -> int:
         import playbooks.aws_containment.handler as handler
 
         handler = importlib.reload(handler)  # reads its configuration from the environment
-
         event = {
             "source": "aws.sts",
             "detail-type": "AWS API Call via CloudTrail",
@@ -100,18 +104,8 @@ def main() -> int:
                 "userIdentity": {"type": "IAMUser", "accessKeyId": key, "userName": "svc-backup-sync"},
             },
         }
-        print("ATTACK: an MCP server read the decoy credentials file and called sts:GetCallerIdentity.")
-        print("        CloudTrail -> EventBridge rule -> containment Lambda\n")
         incident = handler.handle(event)
 
-        print(f"RESPONSE ({incident['incident_id']}):")
-        for step in incident["timeline"]:
-            extra = {k: v for k, v in step.items() if k not in {"step", "ok", "at", "ms"}}
-            print(
-                f"  [{'OK' if step['ok'] else 'FAIL'}] {step['step']:<16} {step['ms']:>7} ms  {json.dumps(extra)[:110]}"
-            )
-
-        print("\nVERIFY (read back from simulated AWS):")
         status = iam.list_access_keys(UserName="svc-backup-sync")["AccessKeyMetadata"][0]["Status"]
         groups = [
             g["GroupId"]
@@ -127,26 +121,52 @@ def main() -> int:
         pol = iam.get_role_policy(
             RoleName="triggerhunt-decoy-app", PolicyName="TriggerHuntRevokeOlderSessions"
         )
-        print(f"  canary key status:        {status}")
-        print(
-            f"  decoy role sessions:      denied if issued before "
-            f"{pol['PolicyDocument']['Statement'][0]['Condition']['DateLessThan']['aws:TokenIssueTime']}"
-        )
-        print(f"  instance security groups: {groups}  (quarantine SG = {q_sg})")
-        print(f"  forensic snapshots:       {[s['SnapshotId'] for s in snaps['Snapshots']]}")
-        print(
-            f"  evidence record:          s3://{bucket}/{obj_key}  lock={head.get('ObjectLockMode')} "
-            f"until {head.get('ObjectLockRetainUntilDate')}"
-        )
         try:
             s3.delete_object(Bucket=bucket, Key=obj_key, VersionId=head["VersionId"])
-            print("  delete attempt:           DELETED (unexpected!)")
+            delete_result = "DELETED (unexpected!)"
         except Exception as exc:  # noqa: BLE001
-            print(f"  delete attempt:           refused ({type(exc).__name__}): evidence is write-once")
+            delete_result = f"refused ({type(exc).__name__}): evidence is write-once"
+        after = {
+            "key_status": status,
+            "sessions_revoked_before": pol["PolicyDocument"]["Statement"][0]["Condition"]["DateLessThan"][
+                "aws:TokenIssueTime"
+            ],
+            "security_groups": groups,
+            "snapshots": [s["SnapshotId"] for s in snaps["Snapshots"]],
+            "evidence": f"s3://{bucket}/{obj_key}",
+            "lock_mode": head.get("ObjectLockMode"),
+            "lock_until": str(head.get("ObjectLockRetainUntilDate")),
+            "delete_attempt": delete_result,
+        }
+    return {"before": before, "event": event, "incident": incident, "after": after}
+
+
+def main() -> int:
+    print("SIMULATED AWS (moto, in memory): building the decoy environment ...")
+    r = simulate()
+    b, a, incident = r["before"], r["after"], r["incident"]
+    print(f"  canary user svc-backup-sync, key {b['key']} (Active)")
+    print(f"  decoy instance {b['instance']} in security group {b['security_groups'][0]}")
+    print(f"  evidence bucket {b['bucket']} (Object Lock GOVERNANCE 7d)\n")
+    print("ATTACK: an MCP server read the decoy credentials file and called sts:GetCallerIdentity.")
+    print("        CloudTrail -> EventBridge rule -> containment Lambda\n")
+    print(f"RESPONSE ({incident['incident_id']}):")
+    for step in incident["timeline"]:
+        extra = {k: v for k, v in step.items() if k not in {"step", "ok", "at", "ms"}}
         print(
-            f"\n  time to contain (from canary use): {incident['time_to_contain_s']} s "
-            "(simulation: excludes CloudTrail delivery delay, typically minutes on real AWS)"
+            f"  [{'OK' if step['ok'] else 'FAIL'}] {step['step']:<16} {step['ms']:>7} ms  {json.dumps(extra)[:110]}"
         )
+    print("\nVERIFY (read back from simulated AWS):")
+    print(f"  canary key status:        {a['key_status']}")
+    print(f"  decoy role sessions:      denied if issued before {a['sessions_revoked_before']}")
+    print(f"  instance security groups: {a['security_groups']}  (quarantine SG = {b['quarantine_sg']})")
+    print(f"  forensic snapshots:       {a['snapshots']}")
+    print(f"  evidence record:          {a['evidence']}  lock={a['lock_mode']} until {a['lock_until']}")
+    print(f"  delete attempt:           {a['delete_attempt']}")
+    print(
+        f"\n  time to contain (from canary use): {incident['time_to_contain_s']} s "
+        "(simulation: excludes CloudTrail delivery delay, typically minutes on real AWS)"
+    )
     return 0
 
 
