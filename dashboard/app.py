@@ -68,7 +68,7 @@ def render_threat_intel(catalog: dict) -> None:
             )
             .properties(height=28 * len(totals))
         )
-        st.altair_chart(chart, use_container_width=True)
+        st.altair_chart(chart, width="stretch")
         st.caption("Columns: servers. Rows: techniques (most used first). AML.* = MITRE ATLAS, T* = ATT&CK.")
     st.markdown(
         "**STIX 2.1 export** of IOCs observed in runs (tool-definition hashes, injection text, metadata probes)."
@@ -89,7 +89,7 @@ def render_threat_intel(catalog: dict) -> None:
     if "stix" in st.session_state:
         bundle = json.loads(st.session_state["stix"])
         kinds = pd.Series([o["type"] for o in bundle["objects"]]).value_counts()
-        st.dataframe(kinds.rename("count"), use_container_width=True)
+        st.dataframe(kinds.rename("count"), width="stretch")
         c1, c2 = st.columns(2)
         c1.download_button(
             "Download STIX bundle", st.session_state["stix"], file_name="triggerhunt-stix.json"
@@ -308,7 +308,7 @@ for col, name in zip(navcols, PAGES, strict=True):
         on_click=live._go,
         args=(name,),
         type="primary" if st.session_state["nav"] == name else "secondary",
-        use_container_width=True,
+        width="stretch",
     )
 page = st.session_state["nav"]
 st.markdown('<div class="navline"></div>', unsafe_allow_html=True)
