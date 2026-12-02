@@ -14,10 +14,27 @@ pytestmark = pytest.mark.integration
 APP = str(Path(__file__).resolve().parents[1] / "dashboard" / "app.py")
 
 
-def test_loads_without_running():
+def test_overview_is_the_landing_page():
     at = AppTest.from_file(APP, default_timeout=60).run()
     assert not at.exception
+    html = " ".join(m.value for m in at.markdown)
+    assert "TriggerHunt" in html and "Every server, every system" in html and "mal-011-netexfil" in html
+
+
+def test_before_after_page_waits_for_run():
+    at = AppTest.from_file(APP, default_timeout=60).run()
+    at.sidebar.radio[0].set_value("Before / after").run()
+    assert not at.exception
     assert any("Run before & after" in i.value for i in at.info)
+
+
+def test_incident_response_simulation():
+    at = AppTest.from_file(APP, default_timeout=120).run()
+    at.sidebar.radio[0].set_value("Incident response").run()
+    at.button(key="simulate_ir").click().run()
+    assert not at.exception
+    r = at.session_state["ir"]
+    assert r["after"]["key_status"] == "Inactive" and r["after"]["delete_attempt"].startswith("refused")
 
 
 @pytest.mark.parametrize("server_id", [m.id for _, m in discover()])
@@ -25,6 +42,7 @@ def test_before_after(server_id):
     if server_id == "mal-002-timebomb" and find_libfaketime() is None:
         pytest.skip("libfaketime not installed")
     at = AppTest.from_file(APP, default_timeout=120).run()
+    at.sidebar.radio[0].set_value("Before / after").run()
     at.sidebar.selectbox[0].select(server_id).run()
     at.sidebar.button[0].click().run()
     assert not at.exception
@@ -44,7 +62,7 @@ def test_before_after(server_id):
 
 def test_threat_intel_tab_generates_stix():
     at = AppTest.from_file(APP, default_timeout=180).run()
-    at.sidebar.button[0].click().run()
+    at.sidebar.radio[0].set_value("Threat intel").run()
     at.button(key="gen_stix").click().run()
     assert not at.exception
     assert "stix" in at.session_state
