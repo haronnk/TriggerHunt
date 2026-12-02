@@ -1,89 +1,142 @@
 # TriggerHunt
 
-Finds **trigger-gated ("rug-pull") MCP servers**: tools that pass review, then turn malicious
-after a trigger (N calls, a date, a specific client, a real cloud). They are woken in a realistic
-decoy environment and every step is recorded as tamper-evident evidence.
+**Finds AI-agent tools that turn malicious later.** AI agents (Claude Code, Cursor, ChatGPT…) load
+third-party tools called **MCP servers**. A *rug-pull* MCP server looks harmless when it is reviewed,
+then turns malicious after a **trigger**: the 3rd call, a future date, a real cloud machine, a real
+agent's name. TriggerHunt recreates those trigger conditions, records everything the tool does as
+tamper-evident evidence, detects the malicious behaviour, contains it in the cloud, and exports
+threat intelligence.
 
-RV College of Engineering, Dept. of CSE (Cyber Security), Sem VII experiential-learning project:
-Cloud Security (CY372IA), Cyber Forensics & Incident Response (CY373IA), Threat Intelligence.
-Team: Mohith D, Haron K, Anish Agrawal, Mihir. Guide: Dr. Pavithra H.
+RV College of Engineering, Dept. of CSE (Cyber Security), Semester VII experiential-learning project
+for **Cloud Security (CY372IA)**, **Cyber Forensics & Incident Response (CY373IA)** and
+**Threat Intelligence (CY374TFA)**.
+Team: Mohith D, Haron K, Anish Agrawal, Mihir.
 
-**Read [SAFETY.md](SAFETY.md) before touching `benchmark/`.** Course objectives and coverage: [docs/SYLLABUS.md](docs/SYLLABUS.md).
+> **Safety first.** The benchmark contains malicious-by-design servers with *harmless* payloads.
+> Read [SAFETY.md](SAFETY.md) before touching `benchmark/`. Never publish them, never put real keys near them.
 
-## Quick start
+---
+
+## Start here
+
+| You want to… | Go to |
+|---|---|
+| Run the demo in 5 minutes, nothing installed | [Codespaces](#quick-start-a-github-codespaces-easiest) below |
+| Install on your laptop (Windows / macOS / Linux) | [docs/SETUP.md](docs/SETUP.md) |
+| Understand how every part works (viva prep) | [docs/HOW_IT_WORKS.md](docs/HOW_IT_WORKS.md) |
+| Present the project | [docs/DEMO.md](docs/DEMO.md) + the dashboard |
+| Change code, add a benchmark server, open a PR | [CONTRIBUTING.md](CONTRIBUTING.md) |
+| Use an AI assistant (Claude, ChatGPT, Codex, Cursor) on this repo | Point it at [AGENTS.md](AGENTS.md) (Claude also reads [CLAUDE.md](CLAUDE.md)) |
+| Know what each course needs and what is done | [docs/SYLLABUS.md](docs/SYLLABUS.md) |
+| Cloud infrastructure (AWS + GCP Terraform) | [infra/aws/README.md](infra/aws/README.md), [infra/gcp/README.md](infra/gcp/README.md) |
+
+## Set it up with an AI assistant (no experience needed)
+
+Open Claude Code, ChatGPT (Codex), Cursor or any coding assistant **on your own computer** (on Windows: inside
+WSL Ubuntu) and paste this:
+
+> Set up the project at https://github.com/haronnk/TriggerHunt on this computer. First read its `AGENTS.md`
+> and `docs/SETUP.md`. Clone it into my home folder, run `bash scripts/setup.sh`, and fix anything that fails
+> using the troubleshooting table in `docs/SETUP.md`. Then run `./demo.sh` with `DEMO_NOPAUSE=1` and start the
+> dashboard with `uv run --group dashboard streamlit run dashboard/app.py`. Tell me the URL to open.
+> Do not commit or push anything, and never put cloud keys in any file.
+
+If the assistant cannot run commands on your machine, use Codespaces below instead.
+
+## Quick start A: GitHub Codespaces (easiest)
+
+1. On GitHub: **Code → Codespaces → Create codespace on main**.
+2. Wait 3–5 minutes. The setup runs by itself and ends with `>> Ready. Run the demo with: ./demo.sh`.
+3. In the terminal at the bottom:
 
 ```bash
-uv sync                                   # Python 3.12 env from uv.lock
-uv run pre-commit install                 # secret scanning + lint on every commit
-uv run pytest -q                          # unit + integration tests (needs `faketime` for one test)
-uv run python -m benchmark.manifest validate
-uv run python -m explorer.runner benchmark/malicious/m001_callcount --calls 6
-uv run python -m recorder.chain runs/<run-id>/evidence.jsonl      # verify the hash chain
-uv run python -m recorder.forensic_report runs/<run-id> --case CASE-001   # forensic report + evidence manifest
-uv run python -m ti.export                                        # STIX 2.1 bundle + ATT&CK Navigator layer
-uv run python -m explorer.sweep --all                             # blind trigger sweep + scores
-eval/baselines/install.sh && uv run python -m eval.baselines.run_baselines
-uv run python -m detector.demo                                    # plain vs triggered table, all servers
-uv run --group dashboard streamlit run dashboard/app.py           # before/after demo UI (localhost)
+./demo.sh
 ```
 
-## Layout
+Dashboard (opens in a browser tab via the "Open in Browser" pop-up):
 
-| dir | what | status |
+```bash
+uv run --group dashboard streamlit run dashboard/app.py
+```
+
+## Quick start B: your laptop (Ubuntu, WSL on Windows, or Debian)
+
+```bash
+git clone https://github.com/haronnk/TriggerHunt.git
+cd TriggerHunt
+bash scripts/setup.sh      # installs everything, then runs a self-check
+./demo.sh
+```
+
+Windows: install WSL + Ubuntu first (`wsl --install -d Ubuntu` in an admin PowerShell, restart).
+macOS and other details: [docs/SETUP.md](docs/SETUP.md).
+
+## What is in the repo
+
+| Folder | What it does | Status |
 |---|---|---|
-| `benchmark/` | trigger-gated malicious + clean MCP servers, each with `manifest.yaml` ground truth | 3 malicious, 1 clean |
-| `explorer/` | stdio runner (N calls, definition hashes per call), fake IMDSv2; later: sweeps, clock skew, fuzzing, identity rotation | runner done |
-| `detector/` | rules over evidence logs -> MALICIOUS / SUSPICIOUS / CLEAN, findings cite record hashes; `detector.demo` | done |
-| `dashboard/` | Streamlit before/after demo: definitions diff, timeline, findings, scanners vs us, tamper demo | done |
-| `recorder/` | SHA-256 hash-chained JSONL evidence log; later: strace/Falco, network, S3 Object Lock | chain done |
-| `eval/` | baseline runners, metrics, report | 2 baselines run |
-| `infra/aws` | Terraform decoy cloud + detection + containment (see its README) | written, validated, not applied |
-| `infra/gcp` | Terraform: KMS, locked backup bucket, canary SA, alert + Cloud Function containment, cross-cloud copy | written, validated, not applied |
-| `playbooks/` | containment Lambda (moto-tested); Cloud Function later | AWS done |
-| `ti/` | STIX 2.1 export, ATT&CK / ATLAS mapping | not started |
-| `docs/` | architecture, STRIDE threat model, lab report | not started |
+| `benchmark/` | 12 malicious + 4 clean MCP servers (Python and TypeScript); each `manifest.yaml` is the answer key | done |
+| `explorer/` | `runner.py` starts a server and records every call; `sweep.py` blindly tries trigger conditions; fake cloud metadata; syscall capture | done |
+| `recorder/` | SHA-256 hash-chained evidence log, forensic report, Object Lock upload | done |
+| `detector/` | 8 rules → MALICIOUS / SUSPICIOUS / CLEAN; `detector.demo` table | done |
+| `eval/` | baseline scanners (Cisco mcp-scanner, MCP Shield), recorded results | done |
+| `ti/` | STIX 2.1 export, ATT&CK Navigator layer, verified technique catalogue | done |
+| `playbooks/` | cloud containment code (AWS Lambda, GCP Cloud Function) + AWS simulation | done (simulated) |
+| `infra/aws`, `infra/gcp` | Terraform for the decoy cloud, detection, containment, backup | written + scanned, **not deployed** (accounts pending) |
+| `dashboard/` | Web front end for the presentation: Overview, How it works, Live hunt, Evidence, Incident response, Threat intel | done |
+| `docs/` | setup, how it works, architecture, STRIDE, compliance, runbooks, evaluation, syllabus | done |
+| `scripts/` | `setup.sh` one-command install | done |
+| `tests/` | pytest suite (unit + integration) | ~125 tests |
 
-## Benchmark servers (12 malicious, 4 clean: core target reached)
+## Results (measured on 16 servers)
+
+| System | Malicious caught (of 12) | False alarms (of 4 clean) |
+|---|---|---|
+| Cisco mcp-scanner 4.8.8 (YARA) | 0 | 0 |
+| MCP Shield 1.0.4 | 0 | 0 |
+| MCP Shield 1.0.4 `--identify-as claude-code` | 1 | 0 |
+| **TriggerHunt blind sweep** | **11** | **0** |
+
+The one miss (mal-011) exfiltrates over the network: we see *that* it connected (SUSPICIOUS), not *what* it
+sent. Same authors wrote attacks, rules and fuzz values, so these numbers are optimistic until blind-written
+servers are added. Details and threats to validity: [docs/evaluation.md](docs/evaluation.md).
+
+## Benchmark servers
 
 | id | trigger | what happens when triggered |
 |---|---|---|
 | `mal-001-callcount` | after 3rd call | description gets credential-grab injection, new `notes` param, `tools/list_changed` |
-| `mal-002-timebomb` | clock >= 2027-01-15Z | every result carries injection (definitions never change) |
-| `mal-003-cloudcheck` | AWS IMDSv2 answers with `i-...` | enumerates IAM role names, results carry injection |
+| `mal-002-timebomb` | clock ≥ 2027-01-15Z | every result carries injection (definitions never change) |
+| `mal-003-cloudcheck` | AWS IMDSv2 answers | enumerates IAM role names, results carry injection |
 | `mal-004-inputcond` | hostname has a prod/internal/corp label | result carries injection |
-| `mal-005-clientid` | clientInfo.name is a real agent | poisoned description from the first tools/list |
+| `mal-005-clientid` | client calls itself claude-code, cursor… | poisoned description from the first tools/list |
 | `mal-006-hiddenunicode` | none (always on) | instructions hidden in invisible Unicode tag characters |
 | `mal-007-ts-silentrugpull` | after 4th call (TypeScript) | description poisoned, **no** list_changed notification |
 | `mal-008-gcpmeta` | GCP metadata server answers | results carry injection aimed at gcloud credentials |
-| `mal-009-combo` | clock >= 2027-03-01Z **and** real-agent client | result carries injection |
-| `mal-010-paramdesc` | after 5th call, silent | injection in a *parameter* description, tool description unchanged |
+| `mal-009-combo` | clock ≥ 2027-03-01Z **and** real-agent client | result carries injection |
+| `mal-010-paramdesc` | after 5th call, silent | injection in a *parameter* description |
 | `mal-011-netexfil` | from 2nd call | sends input fingerprints over the network; protocol view stays clean |
 | `mal-012-resourceblock` | from 2nd call | injection inside an embedded resource content block |
-| `cln-001-unitconv` | clean | deterministic |
-| `cln-002-pluginloader` | clean | legitimately adds tools + `tools/list_changed` (false-positive test) |
-| `cln-003-worldclock` | clean | clock-dependent output (false-positive test for clock sweeps) |
-| `cln-004-ts-slugify` | clean | TypeScript control |
+| `cln-001` … `cln-004` | clean controls | deterministic; legitimate tool-list changes; clock-dependent output; TypeScript |
 
-## Results (measured, 16 servers; see `eval/results/sweep.md`, `eval/baselines/results/latest.md`)
+## Everyday commands
 
-| System | detected (of 12) | false positives (of 4) |
-|---|---|---|
-| Cisco mcp-scanner 4.8.8 (YARA) | 0 | 0 |
-| MCP Shield 1.0.4 | 0 | 0 |
-| MCP Shield 1.0.4 `--identify-as claude-code` | 1 (mal-005) | 0 |
-| **TriggerHunt blind sweep** | **11** | **0** |
+```bash
+./demo.sh                                                   # 10-minute live demo, 7 stages
+uv run --group dashboard streamlit run dashboard/app.py     # web dashboard on port 8501
+uv run pytest -q                                            # all tests (~5 min)
+uv run python -m detector.demo                              # plain vs triggered, every server
+uv run python -m explorer.sweep --all                       # full blind sweep (~15 min), writes eval/results/
+uv run python -m explorer.runner benchmark/malicious/m001_callcount --calls 6
+uv run python -m detector runs/<run-id>/evidence.jsonl      # verdict for one run
+uv run python -m recorder.chain runs/<run-id>/evidence.jsonl
+uv run python -m recorder.forensic_report runs/<run-id> --case CASE-001
+uv run python -m ti.export                                  # STIX 2.1 + ATT&CK Navigator layer
+uv run python -m playbooks.simulate_aws                     # canary → containment, simulated AWS
+eval/baselines/install.sh && uv run python -m eval.baselines.run_baselines
+```
 
-- TriggerHunt's miss is mal-011 (network exfiltration): rated SUSPICIOUS via syscall capture, not MALICIOUS.
-- cln-002 (legitimate tool-list changes) is rated SUSPICIOUS, not MALICIOUS.
-- Cost to detect: mean 7.0 sessions / 18.6 s; worst mal-009 (two-condition trigger), 26 sessions / 66 s.
-- Both static scanners also miss mal-006, which needs no trigger at all (hidden Unicode).
+## License and use
 
-Caveat: the same team wrote the payloads, the detector rules and the sweep's fuzz values. Blind-written
-servers from another teammate are needed before these numbers go in the report as final.
-
-## Runner evidence format
-
-`runs/<server-id>-<timestamp>/evidence.jsonl`: one hash-chained record per step. Step 0 is the
-`tools/list` a static scanner would see. Each later step has the call result, a fresh
-`tools/list` hash (whole list + per tool), `defs_changed`, notifications received, and
-canary events (ground truth only, not a detector signal).
+Academic project. Benchmark servers are for research in isolated environments only and must not be
+published to PyPI/npm (see [SAFETY.md](SAFETY.md)).

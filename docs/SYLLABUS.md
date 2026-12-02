@@ -17,7 +17,7 @@ Syllabus text is transcribed from the official RVCE CSE-CY scheme pages.
 ## 1. Cloud Security — CY372IA (Core)
 
 Credits L:T:P 3:0:1 · 45L + 30P hours · CIE 100+50 · SEE 100+50 (3 + 3 hours)
-**Main presentation course for this project (Phase I review with Dr. Pavithra H). Lab finals: external examiner.**
+**Main presentation course for this project (Phase I review). Lab finals: external examiner.**
 
 ### Unit I — Cloud Computing Concepts and Introduction to Cloud Security (9 hrs)
 Fundamentals of cloud computing and cloud architecture; service models (IaaS, PaaS, SaaS) and deployment models (public, private, hybrid); shared responsibility model; cloud threat landscape and challenges; security responsibilities of cloud providers and clients.
@@ -196,5 +196,5 @@ Update this table in the same commit as the feature. "built" means code plus tes
 | CFIR II | Memory (AVML), Falco, packet capture (tcpdump/Zeek) | not started | `recorder/` |
 | TI II | ATT&CK / ATLAS IDs per server | built: every ID verified against MITRE data (ATT&CK + ATLAS 5.6.0), one mis-mapping fixed; `ti/techniques.yaml` + test | `benchmark/*/*/manifest.yaml` |
 | TI III | STIX 2.1 IOC export from observed runs (hash pins, injection text, metadata probes), ATT&CK Navigator layer | built (4 tests) | `ti/export.py` |
-| TI IV | Results dashboard + ATT&CK/ATLAS heat map + STIX download | built | `dashboard/app.py` (Threat intel tab) |
+| TI IV | Presentation front end: scoreboard, live hunt, evidence, incident response, ATT&CK/ATLAS heat map, STIX download | built | `dashboard/` |
 | TI IV (stats) | Detection rate, FPR vs baselines | built for the core set: 12 malicious + 4 clean; blind sweep 11/12, 0/4 FP; baselines 0/12, 0/12, 1/12. Still needed: blind-written held-out servers | `explorer/sweep.py`, `eval/results/`, `eval/baselines/` |

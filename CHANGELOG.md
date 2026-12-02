@@ -1,5 +1,13 @@
 # Changelog
 
+## 2026-12-02
+- Verified every ATT&CK/ATLAS ID against MITRE data; fixed AML.T0024 mis-mapping (ti/techniques.yaml).
+- Presentation front end: top navigation, Overview, How it works, Live hunt (scan vs live blind hunt with
+  attempt-by-attempt feed, what changed, findings, answer key), Evidence (verify/tamper/forensic report),
+  Incident response (canary → containment on simulated AWS), Threat intel. Swiss-style theme.
+- One-command setup (`scripts/setup.sh`) and Codespaces devcontainer.
+- Team documentation: README rewrite, docs/SETUP.md, docs/HOW_IT_WORKS.md, CONTRIBUTING.md, AGENTS.md.
+
 ## 2026-12-01 (late)
 - Benchmark at core target: 12 malicious + 4 clean (2 TypeScript).
 - Blind sweep on 16 servers: 11/12 detected, 0/4 false positives; miss = mal-011 (network

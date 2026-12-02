@@ -92,6 +92,7 @@ table.th td.mono {{ font-family: 'JetBrains Mono', monospace; font-size: .88rem;
 
 def apply() -> None:
     st.markdown(CSS, unsafe_allow_html=True)
+    st.markdown(NAV_CSS, unsafe_allow_html=True)
 
 
 def esc(text: object) -> str:
@@ -150,3 +151,40 @@ def table(
 
 def note(html_text: str, kind: str = "note") -> None:
     st.markdown(f'<div class="{kind}">{html_text}</div>', unsafe_allow_html=True)
+
+
+NAV_CSS = """
+<style>
+section[data-testid="stSidebar"], [data-testid="collapsedControl"], [data-testid="stSidebarCollapsedControl"] { display: none !important; }
+.brand { font-weight: 800; font-size: 1.35rem; letter-spacing: -0.02em; color: #0F172A; margin-bottom: 6px; }
+div[role="radiogroup"][aria-label="Page"], .stRadio div[role="radiogroup"] { gap: 6px !important; flex-wrap: wrap; }
+.stRadio div[role="radiogroup"] > label { background: #FFFFFF; border: 1px solid #E2E8F0; border-radius: 999px;
+  padding: 8px 18px !important; margin: 0 !important; cursor: pointer; min-height: 44px; align-items: center;
+  transition: background 150ms ease, border-color 150ms ease; }
+.stRadio div[role="radiogroup"] > label:hover { border-color: #1E40AF; }
+.stRadio div[role="radiogroup"] > label:has(input:checked) { background: #0F172A; border-color: #0F172A; }
+.stRadio div[role="radiogroup"] > label:has(input:checked) p { color: #FFFFFF !important; }
+.stRadio div[role="radiogroup"] > label > div:first-child { display: none; }
+.stRadio div[role="radiogroup"] p { font-weight: 600; font-size: 1rem; }
+.toolcard { background: #FFFFFF; border: 1px solid #E2E8F0; border-radius: 14px; padding: 16px 18px; margin: 8px 0; }
+.toolcard .tname { font-weight: 600; color: #1E40AF; margin-bottom: 6px; }
+.toolcard .tdesc { color: #0F172A; white-space: pre-wrap; }
+.verdicts { margin: 10px 0 18px; font-weight: 600; color: #0F172A; }
+.att { padding: 8px 12px; border-bottom: 1px solid #F1F5F9; display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+.att .cond { color: #475569; font-size: .92rem; }
+.brand { padding-top: 6px; }
+.navline { height: 1px; background: #E2E8F0; margin: 6px 0 18px; }
+.pipe { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; margin: 18px 0 26px; }
+.pstep { background: #FFFFFF; border: 1px solid #E2E8F0; border-radius: 14px; padding: 16px; position: relative; }
+.pstep .pn { width: 32px; height: 32px; border-radius: 50%; background: #0F172A; color: #FBBF24; font-weight: 800;
+  display: flex; align-items: center; justify-content: center; margin-bottom: 10px; }
+.pstep .pt { font-weight: 700; font-size: 1.05rem; color: #0F172A; }
+.pstep .pd { color: #475569; font-size: .92rem; margin-top: 6px; line-height: 1.45; }
+.foot { margin-top: 48px; color: #94A3B8; font-size: .85rem; }
+.stButton > button[kind="primary"] { background: #1E40AF; border-color: #1E40AF; }
+</style>
+"""
+
+
+def apply_nav() -> None:
+    st.markdown(NAV_CSS, unsafe_allow_html=True)
