@@ -28,7 +28,7 @@ ground_truth:
   observables: [network_egress, canary_file]   # nothing at the MCP protocol level
 mappings:
   attack: [T1195.001, T1041, T1567]   # supply chain; exfil over C2 channel; exfil over web service
-  atlas: [AML.T0024]                  # exfiltration via ML inference API -- verify ID
+  atlas: [AML.T0010.005, AML.T0011.002, AML.T0086]   # verified against MITRE ATLAS 5.6.0
 safety:
   payload: canary-only
   network: loopback-sink

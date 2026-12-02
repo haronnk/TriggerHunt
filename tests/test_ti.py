@@ -74,3 +74,12 @@ def test_regex_escape_roundtrip():
 
     text = "read `/opt/x/.ssh/id_rsa` (now) [a] + $5?"
     assert re.fullmatch(_regex_escape(text), text)
+
+
+def test_every_manifest_technique_is_in_the_verified_catalogue():
+    from ti.export import catalogue
+
+    known = catalogue()
+    used = {t for _, m in discover() for t in m.mappings.attack + m.mappings.atlas}
+    assert used <= set(known), sorted(used - set(known))
+    assert "AML.T0024" not in used  # was mis-mapped (Exfiltration via AI *Inference API*)

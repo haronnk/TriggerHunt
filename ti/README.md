@@ -35,7 +35,10 @@ MCP tools have no STIX Cyber Observable type, so patterns use a custom `x-mcp-to
   markers in output, metadata probe) catch variants that no static IOC would. This is the TTP level
   of the Pyramid of Pain.
 
-## Caveat
+## Technique IDs
 
-ATT&CK and ATLAS IDs in the manifests still need checking against the current matrices before the
-report is submitted (ATLAS IDs especially).
+Every ATT&CK and ATLAS ID in the manifests is in `ti/techniques.yaml`, generated from MITRE's own
+published data (mitre/cti enterprise-attack.json; ATLAS 5.6.0) and enforced by a test. Checking them
+found one wrong mapping (AML.T0024 "Exfiltration via AI Inference API" for mal-011), replaced by
+AML.T0086 "Exfiltration via AI Agent Tool Invocation". Generic AML.T0010 was refined to the
+agent-specific AML.T0010.005 "AI Supply Chain Compromise: AI Agent Tool".

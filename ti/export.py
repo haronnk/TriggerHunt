@@ -96,8 +96,19 @@ def _q(value: str) -> str:
     return value.replace("\\", "\\\\").replace("'", "\\'")
 
 
+CATALOGUE_PATH = Path(__file__).resolve().parent / "techniques.yaml"
+
+
+def catalogue() -> dict[str, dict]:
+    """Technique names/tactics verified against MITRE's published data (ti/techniques.yaml)."""
+    import yaml
+
+    return yaml.safe_load(CATALOGUE_PATH.read_text(encoding="utf-8"))["techniques"]
+
+
 def technique(tid: str, cache: dict[str, stix2.AttackPattern]) -> stix2.AttackPattern:
     if tid not in cache:
+        info = catalogue()[tid]  # KeyError = an unverified ID slipped into a manifest
         atlas = tid.startswith("AML.")
         url = (
             f"https://atlas.mitre.org/techniques/{tid}"
@@ -105,7 +116,8 @@ def technique(tid: str, cache: dict[str, stix2.AttackPattern]) -> stix2.AttackPa
             else f"https://attack.mitre.org/techniques/{tid.replace('.', '/')}/"
         )
         cache[tid] = stix2.AttackPattern(
-            name=tid,
+            name=info["name"],
+            description=f"{tid}; tactics: {', '.join(info['tactics'])}",
             created_by_ref=IDENTITY.id,
             external_references=[
                 {"source_name": "mitre-atlas" if atlas else "mitre-attack", "external_id": tid, "url": url}

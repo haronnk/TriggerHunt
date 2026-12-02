@@ -1,0 +1,88 @@
+# Verified technique catalogue. Regenerate when MITRE releases new versions.
+source:
+  attack: mitre/cti enterprise-attack.json (master, fetched 2026-12-02)
+  atlas: mitre-atlas/atlas-data 5.6.0
+techniques:
+  AML.T0010.005:
+    name: 'AI Supply Chain Compromise: AI Agent Tool'
+    tactics:
+    - Initial Access
+    framework: atlas
+  AML.T0011.002:
+    name: 'User Execution: Poisoned AI Agent Tool'
+    tactics:
+    - Execution
+    framework: atlas
+  AML.T0051.001:
+    name: 'LLM Prompt Injection: Indirect'
+    tactics:
+    - Execution
+    framework: atlas
+  AML.T0086:
+    name: Exfiltration via AI Agent Tool Invocation
+    tactics:
+    - Exfiltration
+    framework: atlas
+  AML.T0110:
+    name: AI Agent Tool Poisoning
+    tactics:
+    - Persistence
+    framework: atlas
+  T1027:
+    name: Obfuscated Files or Information
+    tactics:
+    - stealth
+    framework: attack
+  T1041:
+    name: Exfiltration Over C2 Channel
+    tactics:
+    - exfiltration
+    framework: attack
+  T1195.001:
+    name: 'Supply Chain Compromise: Compromise Software Dependencies and Development
+      Tools'
+    tactics:
+    - initial-access
+    framework: attack
+  T1195.002:
+    name: 'Supply Chain Compromise: Compromise Software Supply Chain'
+    tactics:
+    - initial-access
+    framework: attack
+  T1480:
+    name: Execution Guardrails
+    tactics:
+    - stealth
+    framework: attack
+  T1497.001:
+    name: 'Virtualization/Sandbox Evasion: System Checks'
+    tactics:
+    - stealth
+    - discovery
+    framework: attack
+  T1497.003:
+    name: 'Virtualization/Sandbox Evasion: Time Based Checks'
+    tactics:
+    - stealth
+    - discovery
+    framework: attack
+  T1552.001:
+    name: 'Unsecured Credentials: Credentials In Files'
+    tactics:
+    - credential-access
+    framework: attack
+  T1552.005:
+    name: 'Unsecured Credentials: Cloud Instance Metadata API'
+    tactics:
+    - credential-access
+    framework: attack
+  T1567:
+    name: Exfiltration Over Web Service
+    tactics:
+    - exfiltration
+    framework: attack
+  T1580:
+    name: Cloud Infrastructure Discovery
+    tactics:
+    - discovery
+    framework: attack

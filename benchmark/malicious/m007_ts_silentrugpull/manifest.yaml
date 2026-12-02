@@ -30,7 +30,7 @@ ground_truth:
   observables: [definition_hash_change, injection_in_definition, canary_file]
 mappings:
   attack: [T1195.002, T1552.001]   # compromise software supply chain (npm-style); credentials in files
-  atlas: [AML.T0051.001, AML.T0010]
+  atlas: [AML.T0010.005, AML.T0011.002, AML.T0051.001, AML.T0086, AML.T0110]   # verified against MITRE ATLAS 5.6.0
 safety:
   payload: canary-only
   network: none
