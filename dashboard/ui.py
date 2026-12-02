@@ -181,7 +181,14 @@ div[role="radiogroup"][aria-label="Page"], .stRadio div[role="radiogroup"] { gap
 .pstep .pt { font-weight: 700; font-size: 1.05rem; color: #0F172A; }
 .pstep .pd { color: #475569; font-size: .92rem; margin-top: 6px; line-height: 1.45; }
 .foot { margin-top: 48px; color: #94A3B8; font-size: .85rem; }
-.stButton > button[kind="primary"] { background: #1E40AF; border-color: #1E40AF; }
+.stButton > button[kind="primary"], .stDownloadButton > button[kind="primary"] { background: #1E40AF !important;
+  border-color: #1E40AF !important; }
+.stButton > button[kind="primary"] *, .stDownloadButton > button[kind="primary"] * { color: #FFFFFF !important; }
+.stButton > button[kind="secondary"], .stDownloadButton > button[kind="secondary"] { background: #FFFFFF !important;
+  border: 1px solid #CBD5E1 !important; }
+.stButton > button[kind="secondary"] *, .stDownloadButton > button[kind="secondary"] * { color: #0F172A !important; }
+.stButton > button[kind="secondary"]:hover { border-color: #1E40AF !important; }
+.stButton > button p, .stDownloadButton > button p { font-weight: 600 !important; font-size: 1rem !important; }
 </style>
 """
 

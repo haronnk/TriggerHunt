@@ -100,16 +100,14 @@ def render_live_hunt(catalog: dict) -> None:
     c1, c2 = st.columns(2)
     with c1:
         st.markdown("#### Step 2 · Scan it like today's scanners")
-        if st.button("Scan it like today's scanners", key="btn_scan", use_container_width=True):
+        if st.button("Scan it like today's scanners", key="btn_scan", width="stretch"):
             summary = anyio.run(
                 run, RunConfig(server_dir=Path(server_dir), calls=1, blind=True, out_dir=RUNS_DIR / "scan")
             )
             st.session_state["scan"] = {"log": str(summary.log_path)}
     with c2:
         st.markdown("#### Step 3 · Hunt it with TriggerHunt")
-        hunt_clicked = st.button(
-            "Hunt it with TriggerHunt", key="btn_hunt", type="primary", use_container_width=True
-        )
+        hunt_clicked = st.button("Hunt it with TriggerHunt", key="btn_hunt", type="primary", width="stretch")
 
     scan = st.session_state.get("scan")
     if scan:
@@ -390,12 +388,12 @@ def render_evidence() -> None:
     ui.table(["Step", "Event", "Tool list fingerprint", "Changed?", "Notes"], rows, mono_cols={2})
 
     c1, c2, c3 = st.columns(3)
-    if c1.button("Verify integrity", key="btn_verify", use_container_width=True):
+    if c1.button("Verify integrity", key="btn_verify", width="stretch"):
         res = verify(log)
         (st.success if res.ok else st.error)(
             f"{'Intact' if res.ok else 'BROKEN'}: {res.records} records checked."
         )
-    if c2.button("Tamper with one record (on a copy)", key="btn_tamper", use_container_width=True):
+    if c2.button("Tamper with one record (on a copy)", key="btn_tamper", width="stretch"):
         copy = log.with_name("evidence.tampered.jsonl")
         shutil.copy(log, copy)
         lines = copy.read_text(encoding="utf-8").splitlines()
@@ -408,7 +406,7 @@ def render_evidence() -> None:
             f"<b>Tampered copy: BROKEN.</b> {ui.esc(res.error)}. One edited answer invalidates every record after it.",
             "alert",
         )
-    if c3.button("Generate forensic report", key="btn_report", use_container_width=True):
+    if c3.button("Generate forensic report", key="btn_report", width="stretch"):
         from recorder.forensic_report import write
 
         _, report_path = write(Path(hunt["run_dir"]), "TriggerHunt team", "DEMO-001")
@@ -420,10 +418,10 @@ def render_evidence() -> None:
             "Download forensic report",
             rp.read_bytes(),
             file_name="forensic-report.md",
-            use_container_width=True,
+            width="stretch",
         )
         d2.download_button(
-            "Download evidence log", log.read_bytes(), file_name="evidence.jsonl", use_container_width=True
+            "Download evidence log", log.read_bytes(), file_name="evidence.jsonl", width="stretch"
         )
         with st.expander("Forensic report", expanded=True):
             st.markdown(rp.read_text(encoding="utf-8"))
