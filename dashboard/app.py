@@ -30,6 +30,7 @@ REPO_ROOT = Path(__file__).resolve().parents[1]
 RUNS_DIR = REPO_ROOT / "runs" / "dashboard"
 RESULTS = REPO_ROOT / "eval"
 PAGES = ["Overview", "How it works", "Live hunt", "Evidence", "Incident response", "Threat intel"]
+NAV_LABELS = {"Incident response": "Response"}  # short labels for the top bar
 
 st.set_page_config(page_title="TriggerHunt", page_icon="🎯", layout="wide", initial_sidebar_state="collapsed")
 ui.apply()
@@ -59,11 +60,11 @@ def render_threat_intel(catalog: dict) -> None:
         totals = heat.groupby("technique")["used"].sum().sort_values(ascending=False)
         chart = (
             alt.Chart(heat)
-            .mark_rect(stroke="white")
+            .mark_rect(stroke="#0B0E1C", strokeWidth=2, cornerRadius=4)
             .encode(
                 x=alt.X("server:N", title=None),
                 y=alt.Y("technique:N", sort=list(totals.index), title=None),
-                color=alt.Color("used:Q", scale=alt.Scale(range=["#fde2c4", "#9e2a2b"]), legend=None),
+                color=alt.Color("used:Q", scale=alt.Scale(range=["#8B6CFF", "#22D3EE"]), legend=None),
                 tooltip=["technique", "server"],
             )
             .properties(height=28 * len(totals))
@@ -303,7 +304,7 @@ brand, *navcols = st.columns([1.3] + [1] * len(PAGES))
 brand.markdown('<div class="brand">TriggerHunt</div>', unsafe_allow_html=True)
 for col, name in zip(navcols, PAGES, strict=True):
     col.button(
-        name,
+        NAV_LABELS.get(name, name),
         key=f"nav_{name}",
         on_click=live._go,
         args=(name,),

@@ -6,6 +6,8 @@
   attempt-by-attempt feed, what changed, findings, answer key), Evidence (verify/tamper/forensic report),
   Incident response (canary → containment on simulated AWS), Threat intel. Swiss-style theme.
 - One-command setup (`scripts/setup.sh`) and Codespaces devcontainer.
+- Front end restyled dark (Gensolve look): live WebGL network background adapted from gensolve.in, glass
+  cards, gradient headings and buttons, animated border on the TriggerHunt result.
 - Team documentation: README rewrite, docs/SETUP.md, docs/HOW_IT_WORKS.md, CONTRIBUTING.md, AGENTS.md.
 
 ## 2026-12-01 (late)
