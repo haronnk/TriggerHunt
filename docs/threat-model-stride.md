@@ -36,7 +36,7 @@ Status legend: **done** = in code and tested or validated; **planned** = on the 
 | 6 | | **D** | Request flood | WAF rate limit 300/5 min per IP; ALB only from admin CIDR | done |
 | 6 | | **D** | Single-AZ database outage | Daily AWS Backup; restore drill | accepted (Multi-AZ off for cost) |
 | 7 | CI pipeline (GitHub Actions) | **S**, **E** | Stolen CI credentials used against AWS | OIDC, short-lived, main branch only, read-only role | done |
-| 7 | | **T** | Malicious change slips into IaC | Checkov in CI; PR review; branch protection | partial (branch protection to enable) |
+| 7 | | **T** | Malicious change slips into IaC | Checkov in CI; PR review; `main` ruleset: PR required, 4 required status checks (tests, gitleaks, Terraform AWS + GCP), force push and deletion blocked | done |
 | 8 | Evidence log (local JSONL) | **T** | Log edited after the run | SHA-256 hash chain, `recorder.chain verify`; tamper demo in dashboard | done |
 | 8 | | **R** | Cannot prove when evidence was created | Upload to Object Lock bucket at run end | planned |
 | 9 | Dashboard | **I**, **E** | Exposed publicly, lets strangers start malicious servers | Binds to localhost; documented as local only | done |
