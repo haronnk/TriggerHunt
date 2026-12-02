@@ -10,7 +10,7 @@ threat intelligence.
 RV College of Engineering, Dept. of CSE (Cyber Security), Semester VII experiential-learning project
 for **Cloud Security (CY372IA)**, **Cyber Forensics & Incident Response (CY373IA)** and
 **Threat Intelligence (CY374TFA)**.
-Team: Mohith D, Haron K, Anish Agrawal, Mihir. Guide: Dr. Pavithra H.
+Team: Mohith D, Haron K, Anish Agrawal, Mihir.
 
 > **Safety first.** The benchmark contains malicious-by-design servers with *harmless* payloads.
 > Read [SAFETY.md](SAFETY.md) before touching `benchmark/`. Never publish them, never put real keys near them.
