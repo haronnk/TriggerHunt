@@ -1,0 +1,12 @@
+{
+  "name": "TriggerHunt demo",
+  "image": "mcr.microsoft.com/devcontainers/python:3.12",
+  "features": {
+    "ghcr.io/devcontainers/features/node:1": { "version": "22" }
+  },
+  "capAdd": ["SYS_PTRACE"],
+  "securityOpt": ["seccomp=unconfined"],
+  "postCreateCommand": "bash scripts/setup.sh",
+  "forwardPorts": [8501],
+  "portsAttributes": { "8501": { "label": "Dashboard" } }
+}

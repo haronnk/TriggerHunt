@@ -1,11 +1,12 @@
 # Live demo (about 10 minutes)
 
 ```bash
-uv sync --group dashboard     # once
+bash scripts/setup.sh         # once: installs everything and runs a self-check (Ubuntu / WSL / Codespaces)
 ./demo.sh                     # 7 stages, Enter between them
 ```
 
-Linux or WSL needs `sudo apt install faketime strace` for the full sweep; stages 1–3 and 5–7 work without them.
+No Linux at hand? On GitHub: **Code → Codespaces → Create codespace on main**. The container in
+`.devcontainer/` runs the setup automatically; then type `./demo.sh` in its terminal.
 
 | Stage | What the examiner sees | Say |
 |---|---|---|
