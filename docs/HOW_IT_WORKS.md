@@ -135,7 +135,10 @@ Six pages in the top bar, every action is a button:
 | Incident response | *Simulate attacker uses the canary key* → 6 containment steps, before/after, evidence delete refused | `app.py` |
 | Threat intel | ATT&CK/ATLAS heat map, *Generate STIX bundle*, downloads | `app.py` |
 
-Styling: `ui.py` (light Swiss-style theme for projectors, Inter + JetBrains Mono).
+Styling: `ui.py`, a dark theme in the Gensolve style (Space Grotesk + Archivo, violet/cyan/teal gradients,
+glass cards). Background: `static/bg.js`, a live WebGL "network" shader adapted from the gensolve.in hero
+(same author), injected once behind the whole app; without WebGL the plain dark background remains. Fonts load
+from Google Fonts, so without internet the browser falls back to system fonts (everything still works).
 
 ## 11. Tests and CI
 

@@ -211,7 +211,7 @@ def _show_hunt(hunt: dict, m: Manifest) -> None:
             {
                 "num": rep.verdict.title(),
                 "label": "verdict",
-                "sub": f"{len(rep.findings)} findings",
+                "sub": f"{len(rep.findings)} finding{'s' if len(rep.findings) != 1 else ''}",
                 "hero": hunt["woke"],
             },
         ]
