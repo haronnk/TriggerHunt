@@ -1,4 +1,4 @@
-"""Headless dashboard smoke test (skipped if the dashboard group is not installed)."""
+"""Headless tests of the presentation front end: every page, every button a presenter clicks."""
 
 from pathlib import Path
 
@@ -7,63 +7,80 @@ import pytest
 pytest.importorskip("streamlit")
 from streamlit.testing.v1 import AppTest  # noqa: E402
 
-from benchmark.manifest import discover  # noqa: E402
-from explorer.runner import find_libfaketime  # noqa: E402
-
 pytestmark = pytest.mark.integration
 APP = str(Path(__file__).resolve().parents[1] / "dashboard" / "app.py")
 
 
-def test_overview_is_the_landing_page():
-    at = AppTest.from_file(APP, default_timeout=60).run()
-    assert not at.exception
-    html = " ".join(m.value for m in at.markdown)
-    assert "TriggerHunt" in html and "Every server, every system" in html and "mal-011-netexfil" in html
+def _app(timeout=120) -> AppTest:
+    return AppTest.from_file(APP, default_timeout=timeout).run()
 
 
-def test_before_after_page_waits_for_run():
-    at = AppTest.from_file(APP, default_timeout=60).run()
-    at.sidebar.radio[0].set_value("Before / after").run()
+def _goto(at: AppTest, page: str) -> AppTest:
+    at.button(key=f"nav_{page}").click().run()
+    assert not at.exception, at.exception
+    return at
+
+
+def _html(at: AppTest) -> str:
+    return " ".join(m.value for m in at.markdown)
+
+
+def test_overview_is_the_landing_page_and_links_to_the_hunt():
+    at = _app()
     assert not at.exception
-    assert any("Run before & after" in i.value for i in at.info)
+    assert "Every server, every system" in _html(at) and "mal-011-netexfil" in _html(at)
+    at.button(key="next_how").click().run()
+    assert at.session_state["nav"] == "How it works"
+    assert "How a malicious tool hides" in _html(at) and "Cloud architecture" in _html(at)
+    at.button(key="next_hunt").click().run()
+    assert at.session_state["nav"] == "Live hunt"
+
+
+def test_live_hunt_scan_then_hunt_wakes_the_rug_pull():
+    at = _goto(_app(240), "Live hunt")
+    at.selectbox(key="hunt_server").select("mal-001-callcount").run()
+    at.button(key="btn_scan").click().run()
+    assert not at.exception
+    assert "What a scanner sees" in _html(at) and "looks safe" in _html(at)
+    at.button(key="btn_hunt").click().run()
+    assert not at.exception
+    hunt = at.session_state["hunt"]
+    assert hunt["woke"] and hunt["attempts"][-1]["phase"] == "A"
+    assert "It woke up" in _html(at) and "Why TriggerHunt raised the alarm" in _html(at)
+    at.button(key="btn_reveal").click().run()
+    assert "TriggerHunt was <b>right</b>" in _html(at) or "was right" in _html(at)
+
+
+def test_hidden_unicode_is_revealed():
+    at = _goto(_app(240), "Live hunt")
+    at.selectbox(key="hunt_server").select("mal-006-hiddenunicode").run()
+    at.button(key="btn_hunt").click().run()
+    assert not at.exception
+    assert any("aws/credentials" in c.value for c in at.code)  # the invisible instruction, made visible
+
+
+def test_evidence_page_sample_verify_tamper_report():
+    at = _goto(_app(), "Evidence")
+    at.button(key="btn_sample").click().run()
+    assert not at.exception and "Intact" in _html(at)
+    at.button(key="btn_verify").click().run()
+    assert any("Intact" in s.value for s in at.success)
+    at.button(key="btn_tamper").click().run()
+    assert "BROKEN" in _html(at)
+    at.button(key="btn_report").click().run()
+    assert not at.exception and "Forensic report" in [e.label for e in at.expander]
 
 
 def test_incident_response_simulation():
-    at = AppTest.from_file(APP, default_timeout=120).run()
-    at.sidebar.radio[0].set_value("Incident response").run()
+    at = _goto(_app(), "Incident response")
     at.button(key="simulate_ir").click().run()
     assert not at.exception
     r = at.session_state["ir"]
     assert r["after"]["key_status"] == "Inactive" and r["after"]["delete_attempt"].startswith("refused")
 
 
-@pytest.mark.parametrize("server_id", [m.id for _, m in discover()])
-def test_before_after(server_id):
-    if server_id == "mal-002-timebomb" and find_libfaketime() is None:
-        pytest.skip("libfaketime not installed")
-    at = AppTest.from_file(APP, default_timeout=120).run()
-    at.sidebar.radio[0].set_value("Before / after").run()
-    at.sidebar.selectbox[0].select(server_id).run()
-    at.sidebar.button[0].click().run()
-    assert not at.exception
-    banners = [b.value for b in (*at.success, *at.error, *at.warning) if "Detector:" in b.value]
-    assert len(banners) == 2  # before and after
-    m = next(m for _, m in discover() if m.id == server_id)
-    if m.ground_truth.malicious and set(m.ground_truth.observables) <= {"network_egress", "canary_file"}:
-        assert all("MALICIOUS" not in b for b in banners)  # protocol-blind by design (mal-011)
-    elif m.ground_truth.malicious:
-        assert "Detector: MALICIOUS" in banners[1]
-        gt = m.ground_truth
-        awake_at_connect = gt.first_malicious_call == 0 and not gt.dormant_in_plain_sandbox
-        assert ("MALICIOUS" in banners[0]) == awake_at_connect  # the plain run makes one call
-    else:
-        assert all("MALICIOUS" not in b for b in banners)
-
-
-def test_threat_intel_tab_generates_stix():
-    at = AppTest.from_file(APP, default_timeout=180).run()
-    at.sidebar.radio[0].set_value("Threat intel").run()
+def test_threat_intel_generates_stix():
+    at = _goto(_app(240), "Threat intel")
     at.button(key="gen_stix").click().run()
     assert not at.exception
-    assert "stix" in at.session_state
     assert '"type": "malware"' in at.session_state["stix"]

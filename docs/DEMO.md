@@ -1,5 +1,13 @@
 # Live demo (about 10 minutes)
 
+**Recommended: present from the front end.** Start it with
+`uv run --group dashboard streamlit run dashboard/app.py`, open it in the browser, and click through the
+top bar left to right: Overview → How it works → Live hunt (suggested tools: forecast/mal-002 time bomb,
+json-validator/mal-006 hidden Unicode, text-formatter/mal-001 rug pull) → Evidence → Incident response →
+Threat intel. Each page ends with a "Next" button.
+
+The terminal version below (`./demo.sh`) is the backup.
+
 ```bash
 bash scripts/setup.sh         # once: installs everything and runs a self-check (Ubuntu / WSL / Codespaces)
 ./demo.sh                     # 7 stages, Enter between them

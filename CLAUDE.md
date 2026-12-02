@@ -1,5 +1,8 @@
 # TriggerHunt: notes for Claude
 
+Full instructions for any AI assistant are in `AGENTS.md`; setup in `docs/SETUP.md`; components in
+`docs/HOW_IT_WORKS.md`. This file is the short version.
+
 ## Objectives come from the syllabus
 Read `docs/SYLLABUS.md` before planning or adding a feature. Every feature must map to at least one
 unit there. When a feature lands, update the **Coverage status** table in that file in the same commit.

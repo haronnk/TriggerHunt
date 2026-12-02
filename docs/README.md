@@ -2,6 +2,9 @@
 
 | Document | For |
 |---|---|
+| [SETUP.md](SETUP.md) | Install on Codespaces, Windows/WSL, Linux, macOS; troubleshooting |
+| [HOW_IT_WORKS.md](HOW_IT_WORKS.md) | Every component explained (viva prep) |
+| [DEMO.md](DEMO.md) | How to present: front end first, terminal backup |
 | [SYLLABUS.md](SYLLABUS.md) | Course mapping and coverage status (read first) |
 | [architecture.md](architecture.md) | Lab Part B architecture diagram, security layers, trust boundaries |
 | [threat-model-stride.md](threat-model-stride.md) | Lab Part B STRIDE threat model; TI Unit I |
