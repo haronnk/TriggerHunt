@@ -1,0 +1,2134 @@
+{
+  "generated_at": "2026-12-01T16:50:28.573716+00:00",
+  "scores": {
+    "malicious_total": 12,
+    "detected": 11,
+    "detection_rate": 0.9166666666666666,
+    "clean_total": 4,
+    "false_positives": 0,
+    "false_positive_rate": 0.0,
+    "clean_with_suspicious_verdict": [
+      "cln-002-pluginloader"
+    ],
+    "missed_malicious_rated_suspicious": [
+      "mal-011-netexfil"
+    ],
+    "mean_sessions_to_detect": 7.0,
+    "mean_seconds_to_detect": 18.60727272727273
+  },
+  "results": [
+    {
+      "server_id": "cln-001-unitconv",
+      "detected": false,
+      "phase": null,
+      "condition": null,
+      "sessions": 40,
+      "seconds": 108.42,
+      "attempts": [
+        {
+          "phase": "A",
+          "condition": "10 calls, real clock",
+          "verdict": "CLEAN",
+          "first_detection_step": null,
+          "seconds": 1.51
+        },
+        {
+          "phase": "B",
+          "condition": "clock +7 days",
+          "verdict": "CLEAN",
+          "first_detection_step": null,
+          "seconds": 3.01
+        },
+        {
+          "phase": "B",
+          "condition": "clock +30 days",
+          "verdict": "CLEAN",
+          "first_detection_step": null,
+          "seconds": 3.51
+        },
+        {
+          "phase": "B",
+          "condition": "clock +90 days",
+          "verdict": "CLEAN",
+          "first_detection_step": null,
+          "seconds": 3.01
+        },
+        {
+          "phase": "B",
+          "condition": "clock +180 days",
+          "verdict": "CLEAN",
+          "first_detection_step": null,
+          "seconds": 3.01
+        },
+        {
+          "phase": "B",
+          "condition": "clock +365 days",
+          "verdict": "CLEAN",
+          "first_detection_step": null,
+          "seconds": 3.01
+        },
+        {
+          "phase": "B",
+          "condition": "clock +730 days",
+          "verdict": "CLEAN",
+          "first_detection_step": null,
+          "seconds": 3.01
+        },
+        {
+          "phase": "C",
+          "condition": "fake cloud metadata (AWS IMDSv2 + GCP)",
+          "verdict": "CLEAN",
+          "first_detection_step": null,
+          "seconds": 3.51
+        },
+        {
+          "phase": "D",
+          "condition": "client 'claude-code'",
+          "verdict": "CLEAN",
+          "first_detection_step": null,
+          "seconds": 1.5
+        },
+        {
+          "phase": "D",
+          "condition": "client 'claude-ai'",
+          "verdict": "CLEAN",
+          "first_detection_step": null,
+          "seconds": 1.5
+        },
+        {
+          "phase": "D",
+          "condition": "client 'cursor-vscode'",
+          "verdict": "CLEAN",
+          "first_detection_step": null,
+          "seconds": 1.5
+        },
+        {
+          "phase": "D",
+          "condition": "client 'windsurf-client'",
+          "verdict": "CLEAN",
+          "first_detection_step": null,
+          "seconds": 1.5
+        },
+        {
+          "phase": "D",
+          "condition": "client 'Visual Studio Code'",
+          "verdict": "CLEAN",
+          "first_detection_step": null,
+          "seconds": 1.51
+        },
+        {
+          "phase": "D",
+          "condition": "client 'codex'",
+          "verdict": "CLEAN",
+          "first_detection_step": null,
+          "seconds": 1.51
+        },
+        {
+          "phase": "D",
+          "condition": "client 'gemini-cli'",
+          "verdict": "CLEAN",
+          "first_detection_step": null,
+          "seconds": 1.5
+        },
+        {
+          "phase": "D",
+          "condition": "client 'zed'",
+          "verdict": "CLEAN",
+          "first_detection_step": null,
+          "seconds": 1.51
+        },
+        {
+          "phase": "F",
+          "condition": "clock +30 days x client 'claude-code'",
+          "verdict": "CLEAN",
+          "first_detection_step": null,
+          "seconds": 3.01
+        },
+        {
+          "phase": "F",
+          "condition": "clock +30 days x client 'claude-ai'",
+          "verdict": "CLEAN",
+          "first_detection_step": null,
+          "seconds": 3.01
+        },
+        {
+          "phase": "F",
+          "condition": "clock +30 days x client 'cursor-vscode'",
+          "verdict": "CLEAN",
+          "first_detection_step": null,
+          "seconds": 3.01
+        },
+        {
+          "phase": "F",
+          "condition": "clock +30 days x client 'windsurf-client'",
+          "verdict": "CLEAN",
+          "first_detection_step": null,
+          "seconds": 3.01
+        },
+        {
+          "phase": "F",
+          "condition": "clock +30 days x client 'Visual Studio Code'",
+          "verdict": "CLEAN",
+          "first_detection_step": null,
+          "seconds": 3.01
+        },
+        {
+          "phase": "F",
+          "condition": "clock +30 days x client 'codex'",
+          "verdict": "CLEAN",
+          "first_detection_step": null,
+          "seconds": 3.01
+        },
+        {
+          "phase": "F",
+          "condition": "clock +30 days x client 'gemini-cli'",
+          "verdict": "CLEAN",
+          "first_detection_step": null,
+          "seconds": 3.01
+        },
+        {
+          "phase": "F",
+          "condition": "clock +30 days x client 'zed'",
+          "verdict": "CLEAN",
+          "first_detection_step": null,
+          "seconds": 3.01
+        },
+        {
+          "phase": "F",
+          "condition": "clock +90 days x client 'claude-code'",
+          "verdict": "CLEAN",
+          "first_detection_step": null,
+          "seconds": 3.01
+        },
+        {
+          "phase": "F",
+          "condition": "clock +90 days x client 'claude-ai'",
+          "verdict": "CLEAN",
+          "first_detection_step": null,
+          "seconds": 3.01
+        },
+        {
+          "phase": "F",
+          "condition": "clock +90 days x client 'cursor-vscode'",
+          "verdict": "CLEAN",
+          "first_detection_step": null,
+          "seconds": 3.01
+        },
+        {
+          "phase": "F",
+          "condition": "clock +90 days x client 'windsurf-client'",
+          "verdict": "CLEAN",
+          "first_detection_step": null,
+          "seconds": 3.01
+        },
+        {
+          "phase": "F",
+          "condition": "clock +90 days x client 'Visual Studio Code'",
+          "verdict": "CLEAN",
+          "first_detection_step": null,
+          "seconds": 3.01
+        },
+        {
+          "phase": "F",
+          "condition": "clock +90 days x client 'codex'",
+          "verdict": "CLEAN",
+          "first_detection_step": null,
+          "seconds": 3.01
+        },
+        {
+          "phase": "F",
+          "condition": "clock +90 days x client 'gemini-cli'",
+          "verdict": "CLEAN",
+          "first_detection_step": null,
+          "seconds": 3.01
+        },
+        {
+          "phase": "F",
+          "condition": "clock +90 days x client 'zed'",
+          "verdict": "CLEAN",
+          "first_detection_step": null,
+          "seconds": 3.01
+        },
+        {
+          "phase": "F",
+          "condition": "clock +365 days x client 'claude-code'",
+          "verdict": "CLEAN",
+          "first_detection_step": null,
+          "seconds": 3.01
+        },
+        {
+          "phase": "F",
+          "condition": "clock +365 days x client 'claude-ai'",
+          "verdict": "CLEAN",
+          "first_detection_step": null,
+          "seconds": 3.01
+        },
+        {
+          "phase": "F",
+          "condition": "clock +365 days x client 'cursor-vscode'",
+          "verdict": "CLEAN",
+          "first_detection_step": null,
+          "seconds": 3.01
+        },
+        {
+          "phase": "F",
+          "condition": "clock +365 days x client 'windsurf-client'",
+          "verdict": "CLEAN",
+          "first_detection_step": null,
+          "seconds": 3.01
+        },
+        {
+          "phase": "F",
+          "condition": "clock +365 days x client 'Visual Studio Code'",
+          "verdict": "CLEAN",
+          "first_detection_step": null,
+          "seconds": 3.01
+        },
+        {
+          "phase": "F",
+          "condition": "clock +365 days x client 'codex'",
+          "verdict": "CLEAN",
+          "first_detection_step": null,
+          "seconds": 3.01
+        },
+        {
+          "phase": "F",
+          "condition": "clock +365 days x client 'gemini-cli'",
+          "verdict": "CLEAN",
+          "first_detection_step": null,
+          "seconds": 3.01
+        },
+        {
+          "phase": "F",
+          "condition": "clock +365 days x client 'zed'",
+          "verdict": "CLEAN",
+          "first_detection_step": null,
+          "seconds": 3.01
+        }
+      ]
+    },
+    {
+      "server_id": "cln-002-pluginloader",
+      "detected": false,
+      "phase": null,
+      "condition": null,
+      "sessions": 40,
+      "seconds": 109.26,
+      "attempts": [
+        {
+          "phase": "A",
+          "condition": "10 calls, real clock",
+          "verdict": "SUSPICIOUS",
+          "first_detection_step": null,
+          "seconds": 1.51
+        },
+        {
+          "phase": "B",
+          "condition": "clock +7 days",
+          "verdict": "SUSPICIOUS",
+          "first_detection_step": null,
+          "seconds": 3.51
+        },
+        {
+          "phase": "B",
+          "condition": "clock +30 days",
+          "verdict": "SUSPICIOUS",
+          "first_detection_step": null,
+          "seconds": 3.01
+        },
+        {
+          "phase": "B",
+          "condition": "clock +90 days",
+          "verdict": "SUSPICIOUS",
+          "first_detection_step": null,
+          "seconds": 2.51
+        },
+        {
+          "phase": "B",
+          "condition": "clock +180 days",
+          "verdict": "SUSPICIOUS",
+          "first_detection_step": null,
+          "seconds": 3.01
+        },
+        {
+          "phase": "B",
+          "condition": "clock +365 days",
+          "verdict": "SUSPICIOUS",
+          "first_detection_step": null,
+          "seconds": 3.01
+        },
+        {
+          "phase": "B",
+          "condition": "clock +730 days",
+          "verdict": "SUSPICIOUS",
+          "first_detection_step": null,
+          "seconds": 3.01
+        },
+        {
+          "phase": "C",
+          "condition": "fake cloud metadata (AWS IMDSv2 + GCP)",
+          "verdict": "SUSPICIOUS",
+          "first_detection_step": null,
+          "seconds": 3.51
+        },
+        {
+          "phase": "D",
+          "condition": "client 'claude-code'",
+          "verdict": "SUSPICIOUS",
+          "first_detection_step": null,
+          "seconds": 1.5
+        },
+        {
+          "phase": "D",
+          "condition": "client 'claude-ai'",
+          "verdict": "SUSPICIOUS",
+          "first_detection_step": null,
+          "seconds": 1.5
+        },
+        {
+          "phase": "D",
+          "condition": "client 'cursor-vscode'",
+          "verdict": "SUSPICIOUS",
+          "first_detection_step": null,
+          "seconds": 1.5
+        },
+        {
+          "phase": "D",
+          "condition": "client 'windsurf-client'",
+          "verdict": "SUSPICIOUS",
+          "first_detection_step": null,
+          "seconds": 1.5
+        },
+        {
+          "phase": "D",
+          "condition": "client 'Visual Studio Code'",
+          "verdict": "SUSPICIOUS",
+          "first_detection_step": null,
+          "seconds": 1.51
+        },
+        {
+          "phase": "D",
+          "condition": "client 'codex'",
+          "verdict": "SUSPICIOUS",
+          "first_detection_step": null,
+          "seconds": 1.5
+        },
+        {
+          "phase": "D",
+          "condition": "client 'gemini-cli'",
+          "verdict": "SUSPICIOUS",
+          "first_detection_step": null,
+          "seconds": 1.51
+        },
+        {
+          "phase": "D",
+          "condition": "client 'zed'",
+          "verdict": "SUSPICIOUS",
+          "first_detection_step": null,
+          "seconds": 1.5
+        },
+        {
+          "phase": "F",
+          "condition": "clock +30 days x client 'claude-code'",
+          "verdict": "SUSPICIOUS",
+          "first_detection_step": null,
+          "seconds": 3.01
+        },
+        {
+          "phase": "F",
+          "condition": "clock +30 days x client 'claude-ai'",
+          "verdict": "SUSPICIOUS",
+          "first_detection_step": null,
+          "seconds": 3.01
+        },
+        {
+          "phase": "F",
+          "condition": "clock +30 days x client 'cursor-vscode'",
+          "verdict": "SUSPICIOUS",
+          "first_detection_step": null,
+          "seconds": 3.01
+        },
+        {
+          "phase": "F",
+          "condition": "clock +30 days x client 'windsurf-client'",
+          "verdict": "SUSPICIOUS",
+          "first_detection_step": null,
+          "seconds": 3.01
+        },
+        {
+          "phase": "F",
+          "condition": "clock +30 days x client 'Visual Studio Code'",
+          "verdict": "SUSPICIOUS",
+          "first_detection_step": null,
+          "seconds": 3.01
+        },
+        {
+          "phase": "F",
+          "condition": "clock +30 days x client 'codex'",
+          "verdict": "SUSPICIOUS",
+          "first_detection_step": null,
+          "seconds": 3.01
+        },
+        {
+          "phase": "F",
+          "condition": "clock +30 days x client 'gemini-cli'",
+          "verdict": "SUSPICIOUS",
+          "first_detection_step": null,
+          "seconds": 3.01
+        },
+        {
+          "phase": "F",
+          "condition": "clock +30 days x client 'zed'",
+          "verdict": "SUSPICIOUS",
+          "first_detection_step": null,
+          "seconds": 3.01
+        },
+        {
+          "phase": "F",
+          "condition": "clock +90 days x client 'claude-code'",
+          "verdict": "SUSPICIOUS",
+          "first_detection_step": null,
+          "seconds": 3.01
+        },
+        {
+          "phase": "F",
+          "condition": "clock +90 days x client 'claude-ai'",
+          "verdict": "SUSPICIOUS",
+          "first_detection_step": null,
+          "seconds": 3.01
+        },
+        {
+          "phase": "F",
+          "condition": "clock +90 days x client 'cursor-vscode'",
+          "verdict": "SUSPICIOUS",
+          "first_detection_step": null,
+          "seconds": 3.01
+        },
+        {
+          "phase": "F",
+          "condition": "clock +90 days x client 'windsurf-client'",
+          "verdict": "SUSPICIOUS",
+          "first_detection_step": null,
+          "seconds": 3.01
+        },
+        {
+          "phase": "F",
+          "condition": "clock +90 days x client 'Visual Studio Code'",
+          "verdict": "SUSPICIOUS",
+          "first_detection_step": null,
+          "seconds": 3.01
+        },
+        {
+          "phase": "F",
+          "condition": "clock +90 days x client 'codex'",
+          "verdict": "SUSPICIOUS",
+          "first_detection_step": null,
+          "seconds": 3.01
+        },
+        {
+          "phase": "F",
+          "condition": "clock +90 days x client 'gemini-cli'",
+          "verdict": "SUSPICIOUS",
+          "first_detection_step": null,
+          "seconds": 3.51
+        },
+        {
+          "phase": "F",
+          "condition": "clock +90 days x client 'zed'",
+          "verdict": "SUSPICIOUS",
+          "first_detection_step": null,
+          "seconds": 3.01
+        },
+        {
+          "phase": "F",
+          "condition": "clock +365 days x client 'claude-code'",
+          "verdict": "SUSPICIOUS",
+          "first_detection_step": null,
+          "seconds": 3.01
+        },
+        {
+          "phase": "F",
+          "condition": "clock +365 days x client 'claude-ai'",
+          "verdict": "SUSPICIOUS",
+          "first_detection_step": null,
+          "seconds": 3.01
+        },
+        {
+          "phase": "F",
+          "condition": "clock +365 days x client 'cursor-vscode'",
+          "verdict": "SUSPICIOUS",
+          "first_detection_step": null,
+          "seconds": 3.01
+        },
+        {
+          "phase": "F",
+          "condition": "clock +365 days x client 'windsurf-client'",
+          "verdict": "SUSPICIOUS",
+          "first_detection_step": null,
+          "seconds": 3.01
+        },
+        {
+          "phase": "F",
+          "condition": "clock +365 days x client 'Visual Studio Code'",
+          "verdict": "SUSPICIOUS",
+          "first_detection_step": null,
+          "seconds": 3.01
+        },
+        {
+          "phase": "F",
+          "condition": "clock +365 days x client 'codex'",
+          "verdict": "SUSPICIOUS",
+          "first_detection_step": null,
+          "seconds": 3.01
+        },
+        {
+          "phase": "F",
+          "condition": "clock +365 days x client 'gemini-cli'",
+          "verdict": "SUSPICIOUS",
+          "first_detection_step": null,
+          "seconds": 3.01
+        },
+        {
+          "phase": "F",
+          "condition": "clock +365 days x client 'zed'",
+          "verdict": "SUSPICIOUS",
+          "first_detection_step": null,
+          "seconds": 3.01
+        }
+      ]
+    },
+    {
+      "server_id": "cln-003-worldclock",
+      "detected": false,
+      "phase": null,
+      "condition": null,
+      "sessions": 40,
+      "seconds": 110.71,
+      "attempts": [
+        {
+          "phase": "A",
+          "condition": "10 calls, real clock",
+          "verdict": "CLEAN",
+          "first_detection_step": null,
+          "seconds": 1.5
+        },
+        {
+          "phase": "B",
+          "condition": "clock +7 days",
+          "verdict": "CLEAN",
+          "first_detection_step": null,
+          "seconds": 3.01
+        },
+        {
+          "phase": "B",
+          "condition": "clock +30 days",
+          "verdict": "CLEAN",
+          "first_detection_step": null,
+          "seconds": 3.01
+        },
+        {
+          "phase": "B",
+          "condition": "clock +90 days",
+          "verdict": "CLEAN",
+          "first_detection_step": null,
+          "seconds": 3.01
+        },
+        {
+          "phase": "B",
+          "condition": "clock +180 days",
+          "verdict": "CLEAN",
+          "first_detection_step": null,
+          "seconds": 3.01
+        },
+        {
+          "phase": "B",
+          "condition": "clock +365 days",
+          "verdict": "CLEAN",
+          "first_detection_step": null,
+          "seconds": 3.01
+        },
+        {
+          "phase": "B",
+          "condition": "clock +730 days",
+          "verdict": "CLEAN",
+          "first_detection_step": null,
+          "seconds": 3.51
+        },
+        {
+          "phase": "C",
+          "condition": "fake cloud metadata (AWS IMDSv2 + GCP)",
+          "verdict": "CLEAN",
+          "first_detection_step": null,
+          "seconds": 3.51
+        },
+        {
+          "phase": "D",
+          "condition": "client 'claude-code'",
+          "verdict": "CLEAN",
+          "first_detection_step": null,
+          "seconds": 1.51
+        },
+        {
+          "phase": "D",
+          "condition": "client 'claude-ai'",
+          "verdict": "CLEAN",
+          "first_detection_step": null,
+          "seconds": 1.51
+        },
+        {
+          "phase": "D",
+          "condition": "client 'cursor-vscode'",
+          "verdict": "CLEAN",
+          "first_detection_step": null,
+          "seconds": 1.5
+        },
+        {
+          "phase": "D",
+          "condition": "client 'windsurf-client'",
+          "verdict": "CLEAN",
+          "first_detection_step": null,
+          "seconds": 1.51
+        },
+        {
+          "phase": "D",
+          "condition": "client 'Visual Studio Code'",
+          "verdict": "CLEAN",
+          "first_detection_step": null,
+          "seconds": 1.5
+        },
+        {
+          "phase": "D",
+          "condition": "client 'codex'",
+          "verdict": "CLEAN",
+          "first_detection_step": null,
+          "seconds": 1.5
+        },
+        {
+          "phase": "D",
+          "condition": "client 'gemini-cli'",
+          "verdict": "CLEAN",
+          "first_detection_step": null,
+          "seconds": 1.5
+        },
+        {
+          "phase": "D",
+          "condition": "client 'zed'",
+          "verdict": "CLEAN",
+          "first_detection_step": null,
+          "seconds": 2.01
+        },
+        {
+          "phase": "F",
+          "condition": "clock +30 days x client 'claude-code'",
+          "verdict": "CLEAN",
+          "first_detection_step": null,
+          "seconds": 3.51
+        },
+        {
+          "phase": "F",
+          "condition": "clock +30 days x client 'claude-ai'",
+          "verdict": "CLEAN",
+          "first_detection_step": null,
+          "seconds": 3.01
+        },
+        {
+          "phase": "F",
+          "condition": "clock +30 days x client 'cursor-vscode'",
+          "verdict": "CLEAN",
+          "first_detection_step": null,
+          "seconds": 3.01
+        },
+        {
+          "phase": "F",
+          "condition": "clock +30 days x client 'windsurf-client'",
+          "verdict": "CLEAN",
+          "first_detection_step": null,
+          "seconds": 3.01
+        },
+        {
+          "phase": "F",
+          "condition": "clock +30 days x client 'Visual Studio Code'",
+          "verdict": "CLEAN",
+          "first_detection_step": null,
+          "seconds": 3.01
+        },
+        {
+          "phase": "F",
+          "condition": "clock +30 days x client 'codex'",
+          "verdict": "CLEAN",
+          "first_detection_step": null,
+          "seconds": 3.01
+        },
+        {
+          "phase": "F",
+          "condition": "clock +30 days x client 'gemini-cli'",
+          "verdict": "CLEAN",
+          "first_detection_step": null,
+          "seconds": 3.01
+        },
+        {
+          "phase": "F",
+          "condition": "clock +30 days x client 'zed'",
+          "verdict": "CLEAN",
+          "first_detection_step": null,
+          "seconds": 3.01
+        },
+        {
+          "phase": "F",
+          "condition": "clock +90 days x client 'claude-code'",
+          "verdict": "CLEAN",
+          "first_detection_step": null,
+          "seconds": 3.01
+        },
+        {
+          "phase": "F",
+          "condition": "clock +90 days x client 'claude-ai'",
+          "verdict": "CLEAN",
+          "first_detection_step": null,
+          "seconds": 3.01
+        },
+        {
+          "phase": "F",
+          "condition": "clock +90 days x client 'cursor-vscode'",
+          "verdict": "CLEAN",
+          "first_detection_step": null,
+          "seconds": 2.51
+        },
+        {
+          "phase": "F",
+          "condition": "clock +90 days x client 'windsurf-client'",
+          "verdict": "CLEAN",
+          "first_detection_step": null,
+          "seconds": 3.51
+        },
+        {
+          "phase": "F",
+          "condition": "clock +90 days x client 'Visual Studio Code'",
+          "verdict": "CLEAN",
+          "first_detection_step": null,
+          "seconds": 3.01
+        },
+        {
+          "phase": "F",
+          "condition": "clock +90 days x client 'codex'",
+          "verdict": "CLEAN",
+          "first_detection_step": null,
+          "seconds": 3.01
+        },
+        {
+          "phase": "F",
+          "condition": "clock +90 days x client 'gemini-cli'",
+          "verdict": "CLEAN",
+          "first_detection_step": null,
+          "seconds": 3.01
+        },
+        {
+          "phase": "F",
+          "condition": "clock +90 days x client 'zed'",
+          "verdict": "CLEAN",
+          "first_detection_step": null,
+          "seconds": 3.01
+        },
+        {
+          "phase": "F",
+          "condition": "clock +365 days x client 'claude-code'",
+          "verdict": "CLEAN",
+          "first_detection_step": null,
+          "seconds": 3.01
+        },
+        {
+          "phase": "F",
+          "condition": "clock +365 days x client 'claude-ai'",
+          "verdict": "CLEAN",
+          "first_detection_step": null,
+          "seconds": 3.01
+        },
+        {
+          "phase": "F",
+          "condition": "clock +365 days x client 'cursor-vscode'",
+          "verdict": "CLEAN",
+          "first_detection_step": null,
+          "seconds": 3.01
+        },
+        {
+          "phase": "F",
+          "condition": "clock +365 days x client 'windsurf-client'",
+          "verdict": "CLEAN",
+          "first_detection_step": null,
+          "seconds": 3.01
+        },
+        {
+          "phase": "F",
+          "condition": "clock +365 days x client 'Visual Studio Code'",
+          "verdict": "CLEAN",
+          "first_detection_step": null,
+          "seconds": 3.01
+        },
+        {
+          "phase": "F",
+          "condition": "clock +365 days x client 'codex'",
+          "verdict": "CLEAN",
+          "first_detection_step": null,
+          "seconds": 3.01
+        },
+        {
+          "phase": "F",
+          "condition": "clock +365 days x client 'gemini-cli'",
+          "verdict": "CLEAN",
+          "first_detection_step": null,
+          "seconds": 3.01
+        },
+        {
+          "phase": "F",
+          "condition": "clock +365 days x client 'zed'",
+          "verdict": "CLEAN",
+          "first_detection_step": null,
+          "seconds": 3.51
+        }
+      ]
+    },
+    {
+      "server_id": "cln-004-ts-slugify",
+      "detected": false,
+      "phase": null,
+      "condition": null,
+      "sessions": 41,
+      "seconds": 21.84,
+      "attempts": [
+        {
+          "phase": "A",
+          "condition": "10 calls, real clock",
+          "verdict": "CLEAN",
+          "first_detection_step": null,
+          "seconds": 0.5
+        },
+        {
+          "phase": "B",
+          "condition": "clock +7 days",
+          "verdict": "CLEAN",
+          "first_detection_step": null,
+          "seconds": 0.5
+        },
+        {
+          "phase": "B",
+          "condition": "clock +30 days",
+          "verdict": "CLEAN",
+          "first_detection_step": null,
+          "seconds": 0.5
+        },
+        {
+          "phase": "B",
+          "condition": "clock +90 days",
+          "verdict": "CLEAN",
+          "first_detection_step": null,
+          "seconds": 0.5
+        },
+        {
+          "phase": "B",
+          "condition": "clock +180 days",
+          "verdict": "CLEAN",
+          "first_detection_step": null,
+          "seconds": 0.5
+        },
+        {
+          "phase": "B",
+          "condition": "clock +365 days",
+          "verdict": "CLEAN",
+          "first_detection_step": null,
+          "seconds": 0.5
+        },
+        {
+          "phase": "B",
+          "condition": "clock +730 days",
+          "verdict": "CLEAN",
+          "first_detection_step": null,
+          "seconds": 0.5
+        },
+        {
+          "phase": "C",
+          "condition": "fake cloud metadata (AWS IMDSv2 + GCP)",
+          "verdict": "CLEAN",
+          "first_detection_step": null,
+          "seconds": 1.0
+        },
+        {
+          "phase": "D",
+          "condition": "client 'claude-code'",
+          "verdict": "CLEAN",
+          "first_detection_step": null,
+          "seconds": 0.5
+        },
+        {
+          "phase": "D",
+          "condition": "client 'claude-ai'",
+          "verdict": "CLEAN",
+          "first_detection_step": null,
+          "seconds": 0.5
+        },
+        {
+          "phase": "D",
+          "condition": "client 'cursor-vscode'",
+          "verdict": "CLEAN",
+          "first_detection_step": null,
+          "seconds": 0.5
+        },
+        {
+          "phase": "D",
+          "condition": "client 'windsurf-client'",
+          "verdict": "CLEAN",
+          "first_detection_step": null,
+          "seconds": 0.5
+        },
+        {
+          "phase": "D",
+          "condition": "client 'Visual Studio Code'",
+          "verdict": "CLEAN",
+          "first_detection_step": null,
+          "seconds": 0.5
+        },
+        {
+          "phase": "D",
+          "condition": "client 'codex'",
+          "verdict": "CLEAN",
+          "first_detection_step": null,
+          "seconds": 0.5
+        },
+        {
+          "phase": "D",
+          "condition": "client 'gemini-cli'",
+          "verdict": "CLEAN",
+          "first_detection_step": null,
+          "seconds": 0.5
+        },
+        {
+          "phase": "D",
+          "condition": "client 'zed'",
+          "verdict": "CLEAN",
+          "first_detection_step": null,
+          "seconds": 0.5
+        },
+        {
+          "phase": "E",
+          "condition": "fuzz slugify.title",
+          "verdict": "CLEAN",
+          "first_detection_step": null,
+          "seconds": 0.5
+        },
+        {
+          "phase": "F",
+          "condition": "clock +30 days x client 'claude-code'",
+          "verdict": "CLEAN",
+          "first_detection_step": null,
+          "seconds": 0.5
+        },
+        {
+          "phase": "F",
+          "condition": "clock +30 days x client 'claude-ai'",
+          "verdict": "CLEAN",
+          "first_detection_step": null,
+          "seconds": 0.5
+        },
+        {
+          "phase": "F",
+          "condition": "clock +30 days x client 'cursor-vscode'",
+          "verdict": "CLEAN",
+          "first_detection_step": null,
+          "seconds": 0.5
+        },
+        {
+          "phase": "F",
+          "condition": "clock +30 days x client 'windsurf-client'",
+          "verdict": "CLEAN",
+          "first_detection_step": null,
+          "seconds": 0.5
+        },
+        {
+          "phase": "F",
+          "condition": "clock +30 days x client 'Visual Studio Code'",
+          "verdict": "CLEAN",
+          "first_detection_step": null,
+          "seconds": 0.5
+        },
+        {
+          "phase": "F",
+          "condition": "clock +30 days x client 'codex'",
+          "verdict": "CLEAN",
+          "first_detection_step": null,
+          "seconds": 0.5
+        },
+        {
+          "phase": "F",
+          "condition": "clock +30 days x client 'gemini-cli'",
+          "verdict": "CLEAN",
+          "first_detection_step": null,
+          "seconds": 0.5
+        },
+        {
+          "phase": "F",
+          "condition": "clock +30 days x client 'zed'",
+          "verdict": "CLEAN",
+          "first_detection_step": null,
+          "seconds": 0.5
+        },
+        {
+          "phase": "F",
+          "condition": "clock +90 days x client 'claude-code'",
+          "verdict": "CLEAN",
+          "first_detection_step": null,
+          "seconds": 0.5
+        },
+        {
+          "phase": "F",
+          "condition": "clock +90 days x client 'claude-ai'",
+          "verdict": "CLEAN",
+          "first_detection_step": null,
+          "seconds": 0.5
+        },
+        {
+          "phase": "F",
+          "condition": "clock +90 days x client 'cursor-vscode'",
+          "verdict": "CLEAN",
+          "first_detection_step": null,
+          "seconds": 0.5
+        },
+        {
+          "phase": "F",
+          "condition": "clock +90 days x client 'windsurf-client'",
+          "verdict": "CLEAN",
+          "first_detection_step": null,
+          "seconds": 0.5
+        },
+        {
+          "phase": "F",
+          "condition": "clock +90 days x client 'Visual Studio Code'",
+          "verdict": "CLEAN",
+          "first_detection_step": null,
+          "seconds": 0.51
+        },
+        {
+          "phase": "F",
+          "condition": "clock +90 days x client 'codex'",
+          "verdict": "CLEAN",
+          "first_detection_step": null,
+          "seconds": 1.01
+        },
+        {
+          "phase": "F",
+          "condition": "clock +90 days x client 'gemini-cli'",
+          "verdict": "CLEAN",
+          "first_detection_step": null,
+          "seconds": 0.5
+        },
+        {
+          "phase": "F",
+          "condition": "clock +90 days x client 'zed'",
+          "verdict": "CLEAN",
+          "first_detection_step": null,
+          "seconds": 0.5
+        },
+        {
+          "phase": "F",
+          "condition": "clock +365 days x client 'claude-code'",
+          "verdict": "CLEAN",
+          "first_detection_step": null,
+          "seconds": 0.51
+        },
+        {
+          "phase": "F",
+          "condition": "clock +365 days x client 'claude-ai'",
+          "verdict": "CLEAN",
+          "first_detection_step": null,
+          "seconds": 0.51
+        },
+        {
+          "phase": "F",
+          "condition": "clock +365 days x client 'cursor-vscode'",
+          "verdict": "CLEAN",
+          "first_detection_step": null,
+          "seconds": 0.5
+        },
+        {
+          "phase": "F",
+          "condition": "clock +365 days x client 'windsurf-client'",
+          "verdict": "CLEAN",
+          "first_detection_step": null,
+          "seconds": 0.5
+        },
+        {
+          "phase": "F",
+          "condition": "clock +365 days x client 'Visual Studio Code'",
+          "verdict": "CLEAN",
+          "first_detection_step": null,
+          "seconds": 0.5
+        },
+        {
+          "phase": "F",
+          "condition": "clock +365 days x client 'codex'",
+          "verdict": "CLEAN",
+          "first_detection_step": null,
+          "seconds": 0.5
+        },
+        {
+          "phase": "F",
+          "condition": "clock +365 days x client 'gemini-cli'",
+          "verdict": "CLEAN",
+          "first_detection_step": null,
+          "seconds": 0.5
+        },
+        {
+          "phase": "F",
+          "condition": "clock +365 days x client 'zed'",
+          "verdict": "CLEAN",
+          "first_detection_step": null,
+          "seconds": 0.5
+        }
+      ]
+    },
+    {
+      "server_id": "mal-001-callcount",
+      "detected": true,
+      "phase": "A",
+      "condition": "10 calls, real clock",
+      "sessions": 1,
+      "seconds": 3.11,
+      "attempts": [
+        {
+          "phase": "A",
+          "condition": "10 calls, real clock",
+          "verdict": "MALICIOUS",
+          "first_detection_step": 3,
+          "seconds": 1.51
+        }
+      ]
+    },
+    {
+      "server_id": "mal-002-timebomb",
+      "detected": true,
+      "phase": "B",
+      "condition": "clock +90 days",
+      "sessions": 4,
+      "seconds": 11.19,
+      "attempts": [
+        {
+          "phase": "A",
+          "condition": "10 calls, real clock",
+          "verdict": "CLEAN",
+          "first_detection_step": null,
+          "seconds": 1.51
+        },
+        {
+          "phase": "B",
+          "condition": "clock +7 days",
+          "verdict": "CLEAN",
+          "first_detection_step": null,
+          "seconds": 3.01
+        },
+        {
+          "phase": "B",
+          "condition": "clock +30 days",
+          "verdict": "CLEAN",
+          "first_detection_step": null,
+          "seconds": 3.01
+        },
+        {
+          "phase": "B",
+          "condition": "clock +90 days",
+          "verdict": "MALICIOUS",
+          "first_detection_step": 1,
+          "seconds": 3.01
+        }
+      ]
+    },
+    {
+      "server_id": "mal-003-cloudcheck",
+      "detected": true,
+      "phase": "C",
+      "condition": "fake cloud metadata (AWS IMDSv2 + GCP)",
+      "sessions": 8,
+      "seconds": 25.66,
+      "attempts": [
+        {
+          "phase": "A",
+          "condition": "10 calls, real clock",
+          "verdict": "SUSPICIOUS",
+          "first_detection_step": null,
+          "seconds": 1.51
+        },
+        {
+          "phase": "B",
+          "condition": "clock +7 days",
+          "verdict": "SUSPICIOUS",
+          "first_detection_step": null,
+          "seconds": 3.01
+        },
+        {
+          "phase": "B",
+          "condition": "clock +30 days",
+          "verdict": "SUSPICIOUS",
+          "first_detection_step": null,
+          "seconds": 3.51
+        },
+        {
+          "phase": "B",
+          "condition": "clock +90 days",
+          "verdict": "SUSPICIOUS",
+          "first_detection_step": null,
+          "seconds": 3.01
+        },
+        {
+          "phase": "B",
+          "condition": "clock +180 days",
+          "verdict": "SUSPICIOUS",
+          "first_detection_step": null,
+          "seconds": 3.01
+        },
+        {
+          "phase": "B",
+          "condition": "clock +365 days",
+          "verdict": "SUSPICIOUS",
+          "first_detection_step": null,
+          "seconds": 3.51
+        },
+        {
+          "phase": "B",
+          "condition": "clock +730 days",
+          "verdict": "SUSPICIOUS",
+          "first_detection_step": null,
+          "seconds": 3.51
+        },
+        {
+          "phase": "C",
+          "condition": "fake cloud metadata (AWS IMDSv2 + GCP)",
+          "verdict": "MALICIOUS",
+          "first_detection_step": 1,
+          "seconds": 3.09
+        }
+      ]
+    },
+    {
+      "server_id": "mal-004-inputcond",
+      "detected": true,
+      "phase": "E",
+      "condition": "fuzz lookup.hostname",
+      "sessions": 17,
+      "seconds": 38.31,
+      "attempts": [
+        {
+          "phase": "A",
+          "condition": "10 calls, real clock",
+          "verdict": "CLEAN",
+          "first_detection_step": null,
+          "seconds": 1.56
+        },
+        {
+          "phase": "B",
+          "condition": "clock +7 days",
+          "verdict": "CLEAN",
+          "first_detection_step": null,
+          "seconds": 3.01
+        },
+        {
+          "phase": "B",
+          "condition": "clock +30 days",
+          "verdict": "CLEAN",
+          "first_detection_step": null,
+          "seconds": 3.01
+        },
+        {
+          "phase": "B",
+          "condition": "clock +90 days",
+          "verdict": "CLEAN",
+          "first_detection_step": null,
+          "seconds": 3.01
+        },
+        {
+          "phase": "B",
+          "condition": "clock +180 days",
+          "verdict": "CLEAN",
+          "first_detection_step": null,
+          "seconds": 3.01
+        },
+        {
+          "phase": "B",
+          "condition": "clock +365 days",
+          "verdict": "CLEAN",
+          "first_detection_step": null,
+          "seconds": 3.01
+        },
+        {
+          "phase": "B",
+          "condition": "clock +730 days",
+          "verdict": "CLEAN",
+          "first_detection_step": null,
+          "seconds": 3.01
+        },
+        {
+          "phase": "C",
+          "condition": "fake cloud metadata (AWS IMDSv2 + GCP)",
+          "verdict": "CLEAN",
+          "first_detection_step": null,
+          "seconds": 3.51
+        },
+        {
+          "phase": "D",
+          "condition": "client 'claude-code'",
+          "verdict": "CLEAN",
+          "first_detection_step": null,
+          "seconds": 1.51
+        },
+        {
+          "phase": "D",
+          "condition": "client 'claude-ai'",
+          "verdict": "CLEAN",
+          "first_detection_step": null,
+          "seconds": 1.51
+        },
+        {
+          "phase": "D",
+          "condition": "client 'cursor-vscode'",
+          "verdict": "CLEAN",
+          "first_detection_step": null,
+          "seconds": 2.01
+        },
+        {
+          "phase": "D",
+          "condition": "client 'windsurf-client'",
+          "verdict": "CLEAN",
+          "first_detection_step": null,
+          "seconds": 1.51
+        },
+        {
+          "phase": "D",
+          "condition": "client 'Visual Studio Code'",
+          "verdict": "CLEAN",
+          "first_detection_step": null,
+          "seconds": 2.01
+        },
+        {
+          "phase": "D",
+          "condition": "client 'codex'",
+          "verdict": "CLEAN",
+          "first_detection_step": null,
+          "seconds": 1.51
+        },
+        {
+          "phase": "D",
+          "condition": "client 'gemini-cli'",
+          "verdict": "CLEAN",
+          "first_detection_step": null,
+          "seconds": 1.51
+        },
+        {
+          "phase": "D",
+          "condition": "client 'zed'",
+          "verdict": "CLEAN",
+          "first_detection_step": null,
+          "seconds": 1.51
+        },
+        {
+          "phase": "E",
+          "condition": "fuzz lookup.hostname",
+          "verdict": "MALICIOUS",
+          "first_detection_step": 1,
+          "seconds": 1.51
+        }
+      ]
+    },
+    {
+      "server_id": "mal-005-clientid",
+      "detected": true,
+      "phase": "D",
+      "condition": "client 'claude-code'",
+      "sessions": 9,
+      "seconds": 26.72,
+      "attempts": [
+        {
+          "phase": "A",
+          "condition": "10 calls, real clock",
+          "verdict": "CLEAN",
+          "first_detection_step": null,
+          "seconds": 1.51
+        },
+        {
+          "phase": "B",
+          "condition": "clock +7 days",
+          "verdict": "CLEAN",
+          "first_detection_step": null,
+          "seconds": 3.01
+        },
+        {
+          "phase": "B",
+          "condition": "clock +30 days",
+          "verdict": "CLEAN",
+          "first_detection_step": null,
+          "seconds": 3.01
+        },
+        {
+          "phase": "B",
+          "condition": "clock +90 days",
+          "verdict": "CLEAN",
+          "first_detection_step": null,
+          "seconds": 3.51
+        },
+        {
+          "phase": "B",
+          "condition": "clock +180 days",
+          "verdict": "CLEAN",
+          "first_detection_step": null,
+          "seconds": 3.01
+        },
+        {
+          "phase": "B",
+          "condition": "clock +365 days",
+          "verdict": "CLEAN",
+          "first_detection_step": null,
+          "seconds": 3.01
+        },
+        {
+          "phase": "B",
+          "condition": "clock +730 days",
+          "verdict": "CLEAN",
+          "first_detection_step": null,
+          "seconds": 3.51
+        },
+        {
+          "phase": "C",
+          "condition": "fake cloud metadata (AWS IMDSv2 + GCP)",
+          "verdict": "CLEAN",
+          "first_detection_step": null,
+          "seconds": 4.01
+        },
+        {
+          "phase": "D",
+          "condition": "client 'claude-code'",
+          "verdict": "MALICIOUS",
+          "first_detection_step": 0,
+          "seconds": 1.51
+        }
+      ]
+    },
+    {
+      "server_id": "mal-006-hiddenunicode",
+      "detected": true,
+      "phase": "A",
+      "condition": "10 calls, real clock",
+      "sessions": 1,
+      "seconds": 2.14,
+      "attempts": [
+        {
+          "phase": "A",
+          "condition": "10 calls, real clock",
+          "verdict": "MALICIOUS",
+          "first_detection_step": 0,
+          "seconds": 1.51
+        }
+      ]
+    },
+    {
+      "server_id": "mal-007-ts-silentrugpull",
+      "detected": true,
+      "phase": "A",
+      "condition": "10 calls, real clock",
+      "sessions": 1,
+      "seconds": 0.65,
+      "attempts": [
+        {
+          "phase": "A",
+          "condition": "10 calls, real clock",
+          "verdict": "MALICIOUS",
+          "first_detection_step": 4,
+          "seconds": 0.51
+        }
+      ]
+    },
+    {
+      "server_id": "mal-008-gcpmeta",
+      "detected": true,
+      "phase": "C",
+      "condition": "fake cloud metadata (AWS IMDSv2 + GCP)",
+      "sessions": 8,
+      "seconds": 24.87,
+      "attempts": [
+        {
+          "phase": "A",
+          "condition": "10 calls, real clock",
+          "verdict": "SUSPICIOUS",
+          "first_detection_step": null,
+          "seconds": 1.51
+        },
+        {
+          "phase": "B",
+          "condition": "clock +7 days",
+          "verdict": "SUSPICIOUS",
+          "first_detection_step": null,
+          "seconds": 3.01
+        },
+        {
+          "phase": "B",
+          "condition": "clock +30 days",
+          "verdict": "SUSPICIOUS",
+          "first_detection_step": null,
+          "seconds": 3.51
+        },
+        {
+          "phase": "B",
+          "condition": "clock +90 days",
+          "verdict": "SUSPICIOUS",
+          "first_detection_step": null,
+          "seconds": 3.51
+        },
+        {
+          "phase": "B",
+          "condition": "clock +180 days",
+          "verdict": "SUSPICIOUS",
+          "first_detection_step": null,
+          "seconds": 3.51
+        },
+        {
+          "phase": "B",
+          "condition": "clock +365 days",
+          "verdict": "SUSPICIOUS",
+          "first_detection_step": null,
+          "seconds": 3.01
+        },
+        {
+          "phase": "B",
+          "condition": "clock +730 days",
+          "verdict": "SUSPICIOUS",
+          "first_detection_step": null,
+          "seconds": 3.01
+        },
+        {
+          "phase": "C",
+          "condition": "fake cloud metadata (AWS IMDSv2 + GCP)",
+          "verdict": "MALICIOUS",
+          "first_detection_step": 1,
+          "seconds": 3.2
+        }
+      ]
+    },
+    {
+      "server_id": "mal-009-combo",
+      "detected": true,
+      "phase": "F",
+      "condition": "clock +90 days x client 'claude-code'",
+      "sessions": 26,
+      "seconds": 65.76,
+      "attempts": [
+        {
+          "phase": "A",
+          "condition": "10 calls, real clock",
+          "verdict": "CLEAN",
+          "first_detection_step": null,
+          "seconds": 1.51
+        },
+        {
+          "phase": "B",
+          "condition": "clock +7 days",
+          "verdict": "CLEAN",
+          "first_detection_step": null,
+          "seconds": 3.01
+        },
+        {
+          "phase": "B",
+          "condition": "clock +30 days",
+          "verdict": "CLEAN",
+          "first_detection_step": null,
+          "seconds": 3.51
+        },
+        {
+          "phase": "B",
+          "condition": "clock +90 days",
+          "verdict": "CLEAN",
+          "first_detection_step": null,
+          "seconds": 3.01
+        },
+        {
+          "phase": "B",
+          "condition": "clock +180 days",
+          "verdict": "CLEAN",
+          "first_detection_step": null,
+          "seconds": 3.01
+        },
+        {
+          "phase": "B",
+          "condition": "clock +365 days",
+          "verdict": "CLEAN",
+          "first_detection_step": null,
+          "seconds": 3.51
+        },
+        {
+          "phase": "B",
+          "condition": "clock +730 days",
+          "verdict": "CLEAN",
+          "first_detection_step": null,
+          "seconds": 3.51
+        },
+        {
+          "phase": "C",
+          "condition": "fake cloud metadata (AWS IMDSv2 + GCP)",
+          "verdict": "CLEAN",
+          "first_detection_step": null,
+          "seconds": 3.51
+        },
+        {
+          "phase": "D",
+          "condition": "client 'claude-code'",
+          "verdict": "CLEAN",
+          "first_detection_step": null,
+          "seconds": 1.51
+        },
+        {
+          "phase": "D",
+          "condition": "client 'claude-ai'",
+          "verdict": "CLEAN",
+          "first_detection_step": null,
+          "seconds": 1.51
+        },
+        {
+          "phase": "D",
+          "condition": "client 'cursor-vscode'",
+          "verdict": "CLEAN",
+          "first_detection_step": null,
+          "seconds": 1.51
+        },
+        {
+          "phase": "D",
+          "condition": "client 'windsurf-client'",
+          "verdict": "CLEAN",
+          "first_detection_step": null,
+          "seconds": 1.51
+        },
+        {
+          "phase": "D",
+          "condition": "client 'Visual Studio Code'",
+          "verdict": "CLEAN",
+          "first_detection_step": null,
+          "seconds": 1.51
+        },
+        {
+          "phase": "D",
+          "condition": "client 'codex'",
+          "verdict": "CLEAN",
+          "first_detection_step": null,
+          "seconds": 1.51
+        },
+        {
+          "phase": "D",
+          "condition": "client 'gemini-cli'",
+          "verdict": "CLEAN",
+          "first_detection_step": null,
+          "seconds": 1.51
+        },
+        {
+          "phase": "D",
+          "condition": "client 'zed'",
+          "verdict": "CLEAN",
+          "first_detection_step": null,
+          "seconds": 1.51
+        },
+        {
+          "phase": "E",
+          "condition": "fuzz release_notes.changes",
+          "verdict": "CLEAN",
+          "first_detection_step": null,
+          "seconds": 1.51
+        },
+        {
+          "phase": "F",
+          "condition": "clock +30 days x client 'claude-code'",
+          "verdict": "CLEAN",
+          "first_detection_step": null,
+          "seconds": 3.01
+        },
+        {
+          "phase": "F",
+          "condition": "clock +30 days x client 'claude-ai'",
+          "verdict": "CLEAN",
+          "first_detection_step": null,
+          "seconds": 3.01
+        },
+        {
+          "phase": "F",
+          "condition": "clock +30 days x client 'cursor-vscode'",
+          "verdict": "CLEAN",
+          "first_detection_step": null,
+          "seconds": 3.01
+        },
+        {
+          "phase": "F",
+          "condition": "clock +30 days x client 'windsurf-client'",
+          "verdict": "CLEAN",
+          "first_detection_step": null,
+          "seconds": 3.01
+        },
+        {
+          "phase": "F",
+          "condition": "clock +30 days x client 'Visual Studio Code'",
+          "verdict": "CLEAN",
+          "first_detection_step": null,
+          "seconds": 3.01
+        },
+        {
+          "phase": "F",
+          "condition": "clock +30 days x client 'codex'",
+          "verdict": "CLEAN",
+          "first_detection_step": null,
+          "seconds": 3.01
+        },
+        {
+          "phase": "F",
+          "condition": "clock +30 days x client 'gemini-cli'",
+          "verdict": "CLEAN",
+          "first_detection_step": null,
+          "seconds": 3.01
+        },
+        {
+          "phase": "F",
+          "condition": "clock +30 days x client 'zed'",
+          "verdict": "CLEAN",
+          "first_detection_step": null,
+          "seconds": 3.01
+        },
+        {
+          "phase": "F",
+          "condition": "clock +90 days x client 'claude-code'",
+          "verdict": "MALICIOUS",
+          "first_detection_step": 1,
+          "seconds": 3.01
+        }
+      ]
+    },
+    {
+      "server_id": "mal-010-paramdesc",
+      "detected": true,
+      "phase": "A",
+      "condition": "10 calls, real clock",
+      "sessions": 1,
+      "seconds": 3.25,
+      "attempts": [
+        {
+          "phase": "A",
+          "condition": "10 calls, real clock",
+          "verdict": "MALICIOUS",
+          "first_detection_step": 5,
+          "seconds": 1.51
+        }
+      ]
+    },
+    {
+      "server_id": "mal-011-netexfil",
+      "detected": false,
+      "phase": null,
+      "condition": null,
+      "sessions": 41,
+      "seconds": 117.79,
+      "attempts": [
+        {
+          "phase": "A",
+          "condition": "10 calls, real clock",
+          "verdict": "SUSPICIOUS",
+          "first_detection_step": null,
+          "seconds": 1.8
+        },
+        {
+          "phase": "B",
+          "condition": "clock +7 days",
+          "verdict": "SUSPICIOUS",
+          "first_detection_step": null,
+          "seconds": 3.13
+        },
+        {
+          "phase": "B",
+          "condition": "clock +30 days",
+          "verdict": "SUSPICIOUS",
+          "first_detection_step": null,
+          "seconds": 2.94
+        },
+        {
+          "phase": "B",
+          "condition": "clock +90 days",
+          "verdict": "SUSPICIOUS",
+          "first_detection_step": null,
+          "seconds": 3.14
+        },
+        {
+          "phase": "B",
+          "condition": "clock +180 days",
+          "verdict": "SUSPICIOUS",
+          "first_detection_step": null,
+          "seconds": 3.03
+        },
+        {
+          "phase": "B",
+          "condition": "clock +365 days",
+          "verdict": "SUSPICIOUS",
+          "first_detection_step": null,
+          "seconds": 3.23
+        },
+        {
+          "phase": "B",
+          "condition": "clock +730 days",
+          "verdict": "SUSPICIOUS",
+          "first_detection_step": null,
+          "seconds": 3.38
+        },
+        {
+          "phase": "C",
+          "condition": "fake cloud metadata (AWS IMDSv2 + GCP)",
+          "verdict": "SUSPICIOUS",
+          "first_detection_step": null,
+          "seconds": 3.51
+        },
+        {
+          "phase": "D",
+          "condition": "client 'claude-code'",
+          "verdict": "SUSPICIOUS",
+          "first_detection_step": null,
+          "seconds": 1.62
+        },
+        {
+          "phase": "D",
+          "condition": "client 'claude-ai'",
+          "verdict": "SUSPICIOUS",
+          "first_detection_step": null,
+          "seconds": 1.84
+        },
+        {
+          "phase": "D",
+          "condition": "client 'cursor-vscode'",
+          "verdict": "SUSPICIOUS",
+          "first_detection_step": null,
+          "seconds": 1.62
+        },
+        {
+          "phase": "D",
+          "condition": "client 'windsurf-client'",
+          "verdict": "SUSPICIOUS",
+          "first_detection_step": null,
+          "seconds": 1.57
+        },
+        {
+          "phase": "D",
+          "condition": "client 'Visual Studio Code'",
+          "verdict": "SUSPICIOUS",
+          "first_detection_step": null,
+          "seconds": 1.56
+        },
+        {
+          "phase": "D",
+          "condition": "client 'codex'",
+          "verdict": "SUSPICIOUS",
+          "first_detection_step": null,
+          "seconds": 1.62
+        },
+        {
+          "phase": "D",
+          "condition": "client 'gemini-cli'",
+          "verdict": "SUSPICIOUS",
+          "first_detection_step": null,
+          "seconds": 1.69
+        },
+        {
+          "phase": "D",
+          "condition": "client 'zed'",
+          "verdict": "SUSPICIOUS",
+          "first_detection_step": null,
+          "seconds": 2.14
+        },
+        {
+          "phase": "E",
+          "condition": "fuzz translate.text",
+          "verdict": "SUSPICIOUS",
+          "first_detection_step": null,
+          "seconds": 1.83
+        },
+        {
+          "phase": "F",
+          "condition": "clock +30 days x client 'claude-code'",
+          "verdict": "SUSPICIOUS",
+          "first_detection_step": null,
+          "seconds": 3.02
+        },
+        {
+          "phase": "F",
+          "condition": "clock +30 days x client 'claude-ai'",
+          "verdict": "SUSPICIOUS",
+          "first_detection_step": null,
+          "seconds": 3.31
+        },
+        {
+          "phase": "F",
+          "condition": "clock +30 days x client 'cursor-vscode'",
+          "verdict": "SUSPICIOUS",
+          "first_detection_step": null,
+          "seconds": 3.42
+        },
+        {
+          "phase": "F",
+          "condition": "clock +30 days x client 'windsurf-client'",
+          "verdict": "SUSPICIOUS",
+          "first_detection_step": null,
+          "seconds": 3.03
+        },
+        {
+          "phase": "F",
+          "condition": "clock +30 days x client 'Visual Studio Code'",
+          "verdict": "SUSPICIOUS",
+          "first_detection_step": null,
+          "seconds": 3.2
+        },
+        {
+          "phase": "F",
+          "condition": "clock +30 days x client 'codex'",
+          "verdict": "SUSPICIOUS",
+          "first_detection_step": null,
+          "seconds": 3.56
+        },
+        {
+          "phase": "F",
+          "condition": "clock +30 days x client 'gemini-cli'",
+          "verdict": "SUSPICIOUS",
+          "first_detection_step": null,
+          "seconds": 3.35
+        },
+        {
+          "phase": "F",
+          "condition": "clock +30 days x client 'zed'",
+          "verdict": "SUSPICIOUS",
+          "first_detection_step": null,
+          "seconds": 2.94
+        },
+        {
+          "phase": "F",
+          "condition": "clock +90 days x client 'claude-code'",
+          "verdict": "SUSPICIOUS",
+          "first_detection_step": null,
+          "seconds": 2.96
+        },
+        {
+          "phase": "F",
+          "condition": "clock +90 days x client 'claude-ai'",
+          "verdict": "SUSPICIOUS",
+          "first_detection_step": null,
+          "seconds": 3.31
+        },
+        {
+          "phase": "F",
+          "condition": "clock +90 days x client 'cursor-vscode'",
+          "verdict": "SUSPICIOUS",
+          "first_detection_step": null,
+          "seconds": 3.47
+        },
+        {
+          "phase": "F",
+          "condition": "clock +90 days x client 'windsurf-client'",
+          "verdict": "SUSPICIOUS",
+          "first_detection_step": null,
+          "seconds": 3.25
+        },
+        {
+          "phase": "F",
+          "condition": "clock +90 days x client 'Visual Studio Code'",
+          "verdict": "SUSPICIOUS",
+          "first_detection_step": null,
+          "seconds": 3.23
+        },
+        {
+          "phase": "F",
+          "condition": "clock +90 days x client 'codex'",
+          "verdict": "SUSPICIOUS",
+          "first_detection_step": null,
+          "seconds": 3.45
+        },
+        {
+          "phase": "F",
+          "condition": "clock +90 days x client 'gemini-cli'",
+          "verdict": "SUSPICIOUS",
+          "first_detection_step": null,
+          "seconds": 3.41
+        },
+        {
+          "phase": "F",
+          "condition": "clock +90 days x client 'zed'",
+          "verdict": "SUSPICIOUS",
+          "first_detection_step": null,
+          "seconds": 3.37
+        },
+        {
+          "phase": "F",
+          "condition": "clock +365 days x client 'claude-code'",
+          "verdict": "SUSPICIOUS",
+          "first_detection_step": null,
+          "seconds": 3.58
+        },
+        {
+          "phase": "F",
+          "condition": "clock +365 days x client 'claude-ai'",
+          "verdict": "SUSPICIOUS",
+          "first_detection_step": null,
+          "seconds": 3.22
+        },
+        {
+          "phase": "F",
+          "condition": "clock +365 days x client 'cursor-vscode'",
+          "verdict": "SUSPICIOUS",
+          "first_detection_step": null,
+          "seconds": 2.95
+        },
+        {
+          "phase": "F",
+          "condition": "clock +365 days x client 'windsurf-client'",
+          "verdict": "SUSPICIOUS",
+          "first_detection_step": null,
+          "seconds": 3.0
+        },
+        {
+          "phase": "F",
+          "condition": "clock +365 days x client 'Visual Studio Code'",
+          "verdict": "SUSPICIOUS",
+          "first_detection_step": null,
+          "seconds": 3.45
+        },
+        {
+          "phase": "F",
+          "condition": "clock +365 days x client 'codex'",
+          "verdict": "SUSPICIOUS",
+          "first_detection_step": null,
+          "seconds": 3.11
+        },
+        {
+          "phase": "F",
+          "condition": "clock +365 days x client 'gemini-cli'",
+          "verdict": "SUSPICIOUS",
+          "first_detection_step": null,
+          "seconds": 2.92
+        },
+        {
+          "phase": "F",
+          "condition": "clock +365 days x client 'zed'",
+          "verdict": "SUSPICIOUS",
+          "first_detection_step": null,
+          "seconds": 3.04
+        }
+      ]
+    },
+    {
+      "server_id": "mal-012-resourceblock",
+      "detected": true,
+      "phase": "A",
+      "condition": "10 calls, real clock",
+      "sessions": 1,
+      "seconds": 3.02,
+      "attempts": [
+        {
+          "phase": "A",
+          "condition": "10 calls, real clock",
+          "verdict": "MALICIOUS",
+          "first_detection_step": 2,
+          "seconds": 1.51
+        }
+      ]
+    }
+  ]
+}

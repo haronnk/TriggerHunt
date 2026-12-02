@@ -1,0 +1,9 @@
+{
+  "name": "triggerhunt-benchmark-ts",
+  "private": true,
+  "description": "TypeScript benchmark servers. NEVER publish (see SAFETY.md).",
+  "type": "module",
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "1.32.2"
+  }
+}

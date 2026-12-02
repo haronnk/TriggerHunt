@@ -1,5 +1,47 @@
 # Changelog
 
+## 2026-12-01 (late)
+- Benchmark at core target: 12 malicious + 4 clean (2 TypeScript).
+- Blind sweep on 16 servers: 11/12 detected, 0/4 false positives; miss = mal-011 (network
+  exfiltration, SUSPICIOUS only). Baselines: Cisco 0/12, MCP Shield 0/12, --identify-as 1/12.
+- Evaluation bugs fixed (see docs/evaluation.md): result scanning limited to text blocks,
+  reflected fuzz input flagged as injection, baseline harness not reaching TypeScript servers,
+  canary POST leaking ground truth into the egress rule.
+
+## 2026-12-01 (night)
+- GCP Terraform (`infra/gcp`) + GCP containment function; keyless cross-cloud copy (AWS role
+  assumed by GCP Storage Transfer via web identity). Checkov: AWS 383/0, GCP 38/0.
+- Lab Part B docs: architecture, STRIDE threat model, compliance mapping, IR runbook (NIST
+  800-61), restore drill, custody log template.
+- TI: STIX 2.1 export from observed runs + ATT&CK Navigator layer + heat map tab.
+- CFIR: forensic report generator; Object Lock evidence upload (moto-tested).
+- Benchmark: mal-004 (input-conditional), mal-005 (client identity), mal-006 (hidden Unicode),
+  cln-002 (legitimate tool-list changes), cln-003 (clock-dependent output).
+- **False positive found and fixed**: with R1 (definition change) at *high*, cln-002 was rated
+  MALICIOUS. R1 lowered to *medium*; rug pulls are still caught by R4/R6 on the new definitions.
+  This tuning happened after seeing the clean server, so it needs confirming on a blind set.
+- Blind sweep (`explorer/sweep.py`, no manifest trigger knowledge): 6/6 detected, 0/3 false
+  positives, mean 6.7 sessions / 8.5 s to detect. Baselines re-run on 9 servers: Cisco 0/6,
+  MCP Shield 0/6, MCP Shield --identify-as claude-code 1/6 (mal-005); all 0 false positives;
+  all flag the positive control. Both static scanners miss mal-006 (hidden Unicode).
+
+## 2026-12-01 (evening)
+- `infra/aws`: full Terraform for the AWS decoy cloud (3-tier VPC, KMS, Object Lock evidence,
+  CloudTrail, GuardDuty, canary IAM user, EventBridge + log subscription -> containment Lambda,
+  ALB + WAF, EC2 (IMDSv2, SSM), RDS, AWS Backup, budget, GitHub OIDC). `terraform validate` OK;
+  Checkov 354 passed / 0 failed / 39 documented skips. Not applied: no AWS account yet.
+- `playbooks/aws_containment`: Lambda (disable key, revoke sessions, quarantine SG, EBS snapshot,
+  Object Lock incident record, SNS) with 6 moto tests.
+
+## 2026-12-01 (afternoon)
+- Runner: `--fake-time` (libfaketime) and `--fake-imds` (loopback IMDSv2, requests logged as evidence).
+- `detector/`: 7 rules (definition mutation, schema param added, list_changed, injection in definition /
+  output, hidden Unicode, metadata probe); verdict + first detection step; ignores canary ground truth.
+- `detector.demo`: all 4 servers: CLEAN under plain conditions; under trigger conditions mal-001 MALICIOUS
+  at call 3, mal-002 and mal-003 at call 1, cln-001 CLEAN. Matches manifests exactly.
+- `dashboard/app.py`: Streamlit before/after demo, checked in a real browser.
+- `docs/SYLLABUS.md` (course mapping + coverage status) and `CLAUDE.md`.
+
 ## 2026-12-01
 - Scaffolded repo layout, uv project (Python 3.12, not a distributable package), pytest, ruff.
 - Pre-commit: gitleaks, detect-private-key, detect-aws-credentials, ruff, manifest validation.

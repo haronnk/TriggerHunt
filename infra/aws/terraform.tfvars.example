@@ -1,0 +1,7 @@
+# Copy to terraform.tfvars (git-ignored) and fill in.
+alert_email        = "team-alerts@example.com"
+admin_cidr         = "203.0.113.10/32" # your lab / home public IP: curl https://checkip.amazonaws.com
+region             = "ap-south-1"
+monthly_budget_usd = 10
+enable_decoy_app   = true
+enable_guardduty   = true

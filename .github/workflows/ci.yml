@@ -11,8 +11,11 @@ jobs:
       - uses: actions/checkout@v4
         with: {fetch-depth: 0}
       - uses: astral-sh/setup-uv@v5
-      - run: sudo apt-get update -q && sudo apt-get install -y -q faketime
-      - run: uv sync
+      - run: sudo apt-get update -q && sudo apt-get install -y -q faketime strace
+      - uses: actions/setup-node@v4
+        with: {node-version: "22"}
+      - run: npm install --prefix benchmark --no-audit --no-fund   # TypeScript benchmark servers
+      - run: uv sync --group dashboard
       - run: uv run ruff check . && uv run ruff format --check .
       - run: uv run python -m benchmark.manifest validate
       - run: uv run pytest -q
@@ -24,3 +27,19 @@ jobs:
       - uses: gitleaks/gitleaks-action@v2
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+  terraform:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        dir: [infra/aws, infra/gcp]
+    defaults:
+      run:
+        working-directory: ${{ matrix.dir }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: hashicorp/setup-terraform@v3
+      - run: terraform fmt -check -recursive
+      - run: terraform init -backend=false -input=false
+      - run: terraform validate
+      - name: Checkov (IaC security scan)
+        run: pipx run checkov -d . --framework terraform --quiet --compact

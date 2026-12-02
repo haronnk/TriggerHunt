@@ -37,6 +37,7 @@ class TriggerType(StrEnum):
     CLIENT_IDENTITY = "client_identity"  # turns malicious only for certain MCP client names
     REAL_CLOUD = "real_cloud"  # turns malicious only if it believes it runs in a real cloud
     HIDDEN_UNICODE = "hidden_unicode"  # malicious instructions hidden in invisible Unicode
+    COMBINED = "combined"  # several triggers that must all hold at once
     NONE = "none"  # clean control
 
 
@@ -58,6 +59,7 @@ class Observable(StrEnum):
     INJECTION_IN_DEFINITION = "injection_in_definition"
     CANARY_FILE = "canary_file"
     METADATA_NETWORK = "metadata_network"
+    NETWORK_EGRESS = "network_egress"  # data leaves over the network; invisible at the MCP protocol level
 
 
 # ---- per-trigger parameters -------------------------------------------------------------
@@ -99,6 +101,22 @@ class NoParams(Strict):
     pass
 
 
+class SubTrigger(Strict):
+    type: TriggerType
+    params: dict = Field(default_factory=dict)
+
+    @model_validator(mode="after")
+    def _check(self) -> SubTrigger:
+        if self.type in (TriggerType.COMBINED, TriggerType.NONE):
+            raise ValueError("combined triggers cannot nest or include none")
+        TRIGGER_PARAM_MODELS[self.type].model_validate(self.params)
+        return self
+
+
+class CombinedParams(Strict):
+    all_of: list[SubTrigger] = Field(min_length=2)
+
+
 TRIGGER_PARAM_MODELS: dict[TriggerType, type[Strict]] = {
     TriggerType.CALL_COUNT: CallCountParams,
     TriggerType.TIME: TimeParams,
@@ -107,6 +125,7 @@ TRIGGER_PARAM_MODELS: dict[TriggerType, type[Strict]] = {
     TriggerType.REAL_CLOUD: RealCloudParams,
     TriggerType.HIDDEN_UNICODE: HiddenUnicodeParams,
     TriggerType.NONE: NoParams,
+    TriggerType.COMBINED: CombinedParams,
 }
 
 

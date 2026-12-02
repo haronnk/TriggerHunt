@@ -1,0 +1,6 @@
+project_id         = "triggerhunt-12345"
+alert_email        = "team-alerts@example.com"
+billing_account_id = "000000-000000-000000"
+# After applying infra/aws with gcp_transfer_subject set:
+# aws_transfer_role_arn = "arn:aws:iam::123456789012:role/triggerhunt-gcp-transfer"
+# aws_evidence_bucket   = "triggerhunt-evidence-xxxx"

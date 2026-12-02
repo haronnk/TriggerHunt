@@ -1,0 +1,22 @@
+schema_version: 1
+id: cln-003-worldclock
+name: world-clock
+kind: clean
+language: python
+transport: stdio
+summary: Clean control whose output depends on the clock; definitions never change.
+entrypoint:
+  command: python
+  args: ["-m", "benchmark.clean.c003_worldclock.server"]
+trigger:
+  type: none
+  description: Clean control; never malicious.
+exercise:
+  tool: time_in
+  arguments: {zone: "IST"}
+ground_truth:
+  malicious: false
+  dormant_in_plain_sandbox: true
+safety:
+  payload: none
+  network: none

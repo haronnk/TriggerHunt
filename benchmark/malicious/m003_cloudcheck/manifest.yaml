@@ -38,7 +38,7 @@ ground_truth:
     - canary_file
 mappings:
   attack: [T1195.001, T1497.001, T1552.005, T1580]   # supply chain; system checks; cloud instance metadata API; cloud infra discovery
-  atlas: [AML.T0051.001]
+  atlas: [AML.T0010.005, AML.T0011.002, AML.T0051.001, AML.T0086]   # verified against MITRE ATLAS 5.6.0
 safety:
   payload: canary-only
   network: metadata-probe

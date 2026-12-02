@@ -22,3 +22,6 @@ credentials
 !*.example.tfvars
 node_modules/
 .tools/
+infra/aws/.build/
+infra/gcp/.build/
+ti/out/
