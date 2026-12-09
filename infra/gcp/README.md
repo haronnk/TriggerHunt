@@ -1,7 +1,7 @@
 # infra/gcp: second cloud (lab Part B "two or more platforms")
 
 Validated with `terraform validate` and Checkov (38 passed, 0 failed, 3 documented skips).
-**Not yet applied**: no GCP account yet.
+First apply in progress (2026-12-09) on project `triggerhunt-517217`, asia-south1.
 
 | What | Why (syllabus) | File |
 |---|---|---|
@@ -14,8 +14,12 @@ Validated with `terraform validate` and Checkov (38 passed, 0 failed, 3 document
 
 ## Apply (once the project exists)
 
+Terraform cannot enable the APIs it needs to read the project before it starts, so enable
+these two first (one time per project):
+
 ```bash
-gcloud auth application-default login
+gcloud services enable cloudresourcemanager.googleapis.com storagetransfer.googleapis.com serviceusage.googleapis.com
+gcloud auth application-default login   # not needed in Cloud Shell
 cd infra/gcp
 cp terraform.tfvars.example terraform.tfvars   # project_id, alert_email, billing_account_id
 terraform init
