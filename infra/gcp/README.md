@@ -26,6 +26,11 @@ terraform init
 terraform apply
 ```
 
+On a new project the first apply can stop with `SERVICE_DISABLED` (an API enabled seconds
+earlier has not propagated) or `Cannot find metric(s)` for the alert policy (a new log metric takes
+up to 10 minutes to appear). Wait a few minutes and run `terraform apply` again; it creates only
+what is missing.
+
 Cross-cloud copy, in this order:
 
 1. Read the GCP transfer identity: `terraform output storage_transfer_sa_subject`.

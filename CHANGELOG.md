@@ -6,6 +6,9 @@
 - infra/gcp: first `terraform plan` failed on disabled Cloud Resource Manager and Storage Transfer
   APIs; added cloudresourcemanager to `apis.tf`, made the two data sources wait for API enablement,
   documented the one-time bootstrap `gcloud services enable` in the README.
+- infra/gcp first apply: 30 of 39 resources created; budget and containment service account raced
+  their API enablement (now `depends_on` the APIs), alert policy hit log-metric propagation delay
+  (re-run apply; documented).
 
 ## 2026-12-02
 - Verified every ATT&CK/ATLAS ID against MITRE data; fixed AML.T0024 mis-mapping (ti/techniques.yaml).
