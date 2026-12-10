@@ -9,6 +9,10 @@
 - infra/gcp first apply: 30 of 39 resources created; budget and containment service account raced
   their API enablement (now `depends_on` the APIs), alert policy hit log-metric propagation delay
   (re-run apply; documented).
+- AWS: account is on the Free plan, which locks it to ap-southeast-2 and gates other services
+  (this, not verification, blocks CloudShell and Mumbai). Plan: upgrade to Paid, budget first.
+- infra/aws budget: count spend before credits (`include_credit = false`) so the $10 alert fires
+  while promotional credits are still covering the bill.
 
 ## 2026-12-02
 - Verified every ATT&CK/ATLAS ID against MITRE data; fixed AML.T0024 mis-mapping (ti/techniques.yaml).
