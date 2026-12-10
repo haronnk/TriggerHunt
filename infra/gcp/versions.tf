@@ -16,4 +16,6 @@ provider "google" {
   }
 }
 
-data "google_project" "this" {}
+data "google_project" "this" {
+  depends_on = [google_project_service.apis] # needs cloudresourcemanager enabled
+}
