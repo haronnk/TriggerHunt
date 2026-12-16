@@ -1,6 +1,7 @@
 # Changelog
 
 ## 2026-12-16
+- docs/EXAMINER_BRIEF.md: team brief for the Cloud Security lab exam (Part B checklist, plan vs done, roles, viva Q&A); STRIDE rows updated to deployed state.
 - docs/architecture.md: diagram shows the deployed region (ap-southeast-2) and 8 detector rules.
 - docs/DEMO.md: live AWS cloud demo script (canary fire, checks, reset, teardown); removed stale "waiting on verification" line.
 - AWS deployed to a member account (ap-southeast-2). First real canary run: time-to-alert 5.8 s, time-to-contain 8.3 s; incident record was denied by our own bucket policy (missing SSE header), fixed in handler.py.
