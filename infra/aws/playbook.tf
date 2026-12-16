@@ -112,15 +112,16 @@ resource "aws_lambda_function" "containment" {
   #checkov:skip=CKV_AWS_117:Needs public AWS APIs only; a VPC would need NAT or endpoints for no security gain
   #checkov:skip=CKV_AWS_115:New accounts have a 10-execution Lambda limit, so no reservation is possible; set lambda_reserved_concurrency=5 once raised
   #checkov:skip=CKV_AWS_272:Code signing is out of scope; the zip is built from reviewed code in this repo
-  function_name                  = "${local.name}-containment"
-  role                           = aws_iam_role.containment.arn
-  runtime                        = "python3.12"
-  handler                        = "handler.lambda_handler"
-  filename                       = data.archive_file.containment.output_path
-  source_code_hash               = data.archive_file.containment.output_base64sha256
-  timeout                        = 60
-  memory_size                    = 256
-  reserved_concurrent_executions = var.lambda_reserved_concurrency # -1 = none; 5 bounds blast radius once the account limit allows
+  function_name    = "${local.name}-containment"
+  role             = aws_iam_role.containment.arn
+  runtime          = "python3.12"
+  handler          = "handler.lambda_handler"
+  filename         = data.archive_file.containment.output_path
+  source_code_hash = data.archive_file.containment.output_base64sha256
+  timeout          = 60
+  memory_size      = 256
+  # -1 = none; 5 bounds cost and blast radius once the account limit allows it
+  reserved_concurrent_executions = var.lambda_reserved_concurrency
   kms_key_arn                    = aws_kms_key.data.arn # encrypts the environment variables
 
   environment {
