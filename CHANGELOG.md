@@ -1,6 +1,7 @@
 # Changelog
 
 ## 2026-12-16
+- docs/architecture.md: diagram shows the deployed region (ap-southeast-2) and 8 detector rules.
 - docs/DEMO.md: live AWS cloud demo script (canary fire, checks, reset, teardown); removed stale "waiting on verification" line.
 - AWS deployed to a member account (ap-southeast-2). First real canary run: time-to-alert 5.8 s, time-to-contain 8.3 s; incident record was denied by our own bucket policy (missing SSE header), fixed in handler.py.
 - Run 2 after the fix: all steps ok; both detection paths fired and each wrote an incident record (CloudWatch Logs path: alert 53.8 s, contain 56.1 s).
