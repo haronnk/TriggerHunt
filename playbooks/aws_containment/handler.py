@@ -245,6 +245,8 @@ def _record(s3, incident: dict) -> str:
         Key=key,
         Body=json.dumps(incident, indent=2, default=str).encode(),
         ContentType="application/json",
+        ServerSideEncryption="aws:kms",  # the bucket policy denies uploads without this header
+        ChecksumAlgorithm="SHA256",  # Object Lock buckets require an integrity checksum
     )
     return key
 

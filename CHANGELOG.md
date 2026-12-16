@@ -1,7 +1,8 @@
 # Changelog
 
 ## 2026-12-16
-- AWS deployed to a member account (ap-southeast-2); containment Lambda reserved concurrency made a variable (-1 default) because new accounts have a 10-execution limit.
+- AWS deployed to a member account (ap-southeast-2). First real canary run: time-to-alert 5.8 s, time-to-contain 8.3 s; incident record was denied by our own bucket policy (missing SSE header), fixed in handler.py.
+- Earlier: containment Lambda reserved concurrency made a variable (-1 default) because new accounts have a 10-execution limit.
 
 ## 2026-12-12
 - Paper source for results: docs/RESULTS_FOR_PAPER.md (confusion matrix, Wilson CIs, per-server and
