@@ -1,5 +1,14 @@
 # Changelog
 
+## 2026-12-16
+- AWS deployed to a member account (ap-southeast-2). First real canary run: time-to-alert 5.8 s, time-to-contain 8.3 s; incident record was denied by our own bucket policy (missing SSE header), fixed in handler.py.
+- Run 2 after the fix: all steps ok; both detection paths fired and each wrote an incident record (CloudWatch Logs path: alert 53.8 s, contain 56.1 s).
+- Earlier: containment Lambda reserved concurrency made a variable (-1 default) because new accounts have a 10-execution limit.
+
+## 2026-12-12
+- Paper source for results: docs/RESULTS_FOR_PAPER.md (confusion matrix, Wilson CIs, per-server and
+  per-trigger results, baseline comparison, cost, threats to validity, LaTeX tables).
+
 ## 2026-12-02
 - Verified every ATT&CK/ATLAS ID against MITRE data; fixed AML.T0024 mis-mapping (ti/techniques.yaml).
 - Presentation front end: top navigation, Overview, How it works, Live hunt (scan vs live blind hunt with

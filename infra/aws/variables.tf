@@ -75,3 +75,9 @@ variable "gcp_transfer_subject" {
   type        = string
   default     = ""
 }
+
+variable "lambda_reserved_concurrency" {
+  description = "Reserved concurrency for the containment Lambda. -1 = none (required on new accounts, whose limit is 10)."
+  type        = number
+  default     = -1
+}
