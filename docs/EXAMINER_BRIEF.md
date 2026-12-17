@@ -18,7 +18,7 @@ account on 2026-12-16.
 
 | Part B requirement | What we built | Where to show it | Status |
 |---|---|---|---|
-| Two or more clouds | AWS deployed; GCP written in Terraform | AWS console; `infra/gcp/` + green CI | **AWS live. GCP not deployed** (say so) |
+| Two or more clouds | AWS deployed; GCP project `triggerhunt-517217` (asia-south1) | AWS console; GCP console; `infra/gcp/` + green CI | **AWS live. GCP partly applied**: first `terraform apply` on 2026-12-09 created 30 of 39 resources (KMS key, backup + log buckets, canary SA + key, audit logs, log metric, sink); the alert policy, containment function and budget need a second `terraform apply` |
 | Website + database + backup | Decoy "Acme Billing Portal" on EC2 behind an ALB; Postgres on RDS; AWS Backup daily plan | Browser, RDS, AWS Backup | live |
 | IAM | Least-privilege roles; canary user with explicit deny-all; GitHub OIDC read-only role (no stored keys); IMDSv2 required | IAM console | live |
 | Network segmentation | One VPC with three tiers: public (ALB only), app (private), DB (private); security groups chained ALB → app → DB; admin IP allow-list; quarantine SG with no rules; VPC Flow Logs | VPC console | live |
@@ -48,7 +48,7 @@ than a claim that falls apart under one question.
 
 | Planned | Outcome | What to say |
 |---|---|---|
-| AWS + GCP both deployed | AWS deployed. GCP Terraform written, validated, Checkov-clean, never applied | "We ran out of time to get a GCP billing account. The code passes the same CI checks." |
+| AWS + GCP both deployed | AWS deployed. GCP partly applied (30 of 39 resources on 2026-12-09) | "GCP got a billing account late. The first apply built the keys, buckets and canary; the rest needs one more apply. The code passes the same CI checks." |
 | Mumbai region (ap-south-1) | Deployed in Sydney (ap-southeast-2) | "Our AWS Organization's SCP blocks EC2 in Mumbai, so we moved region. That is the SCP doing its job." |
 | Separate VPCs for sandbox, prod and evidence | One VPC with three tiers; evidence in a separate locked bucket; the sandbox runs off-cloud | "Tiers + security groups give the same isolation at lower cost. Untrusted servers never run in the cloud account." |
 | Lambda reserved concurrency 5 | Turned off | "New AWS accounts only allow 10 concurrent Lambdas, and AWS requires 10 to stay unreserved. It is a variable, ready to set." |
@@ -99,7 +99,7 @@ network rules, encryption settings, logging and response. Everything we showed i
 
 **Did you test recovery?** Yes, for the database: point-in-time restore to a new instance, ready in 10 min 43 s, with 5 min 23 s of data at risk. Both inside our targets (30 min, 24 h). Not yet done: restoring the EC2 disk and switching the app to the restored DB.
 
-**Why not Multi-AZ / HTTPS / GCP?** Cost, no domain, and no GCP billing account in time. All are
+**Why not Multi-AZ / HTTPS / full GCP?** Cost, no domain, and a late GCP billing account (GCP is partly applied). All are
 one Terraform change away. Say it plainly.
 
 **How does this relate to MCP servers?** A rug-pull MCP server running inside an agent can read

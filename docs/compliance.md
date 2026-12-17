@@ -43,8 +43,7 @@ segregation in virtual environments (CLD.9.5.1), administrator operational secur
 
 Posture will be **measured**, not claimed: Prowler (AWS) and ScoutSuite (AWS + GCP) against the
 CIS AWS Foundations and CIS GCP Foundations benchmarks after the first `terraform apply`. The
-pass rate and each failed check (fixed or justified) go into the lab report. *Not run yet: no
-accounts.*
+pass rate and each failed check (fixed or justified) go into the lab report. *Not run yet.*
 
 ## Data protection (GDPR, India DPDP Act 2023)
 

@@ -2,9 +2,9 @@
 
 **Recommended: present from the front end.** Start it with
 `uv run --group dashboard streamlit run dashboard/app.py`, open it in the browser, and click through the
-top bar left to right: Overview → How it works → Live hunt (suggested tools: forecast/mal-002 time bomb,
-json-validator/mal-006 hidden Unicode, text-formatter/mal-001 rug pull) → Evidence → Incident response →
-Threat intel. Each page ends with a "Next" button.
+top bar left to right: Overview (Part B checklist) → Architecture → Controls → Incident response (press
+*Simulate*) → Recovery → Threat model → Compliance. Each page ends with a "Next" button. The dashboard is
+Cloud Security only; the detector, forensics and threat-intel demos are in `./demo.sh`.
 
 The terminal version below (`./demo.sh`) is the backup.
 

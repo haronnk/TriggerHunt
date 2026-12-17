@@ -83,7 +83,7 @@ macOS and other details: [docs/SETUP.md](docs/SETUP.md).
 | `ti/` | STIX 2.1 export, ATT&CK Navigator layer, verified technique catalogue | done |
 | `playbooks/` | cloud containment code (AWS Lambda, GCP Cloud Function) + AWS simulation | done (simulated) |
 | `infra/aws`, `infra/gcp` | Terraform for the decoy cloud, detection, containment, backup | written + scanned, **not deployed** (accounts pending) |
-| `dashboard/` | Web front end for the presentation: Overview, How it works, Live hunt, Evidence, Incident response, Threat intel | done |
+| `dashboard/` | "Cloud Sec" front end for the Cloud Security lab: Overview (Part B checklist), Architecture, Controls, Incident response, Recovery, Threat model, Compliance | done |
 | `docs/` | setup, how it works, architecture, STRIDE, compliance, runbooks, evaluation, syllabus | done |
 | `scripts/` | `setup.sh` one-command install | done |
 | `tests/` | pytest suite (unit + integration) | ~125 tests |

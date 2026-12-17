@@ -8,6 +8,8 @@ font = "sans serif"
 
 [server]
 headless = true
+# Local only: never listen on the LAN or a public interface (STRIDE row 9).
+address = "localhost"
 
 [browser]
 gatherUsageStats = false
