@@ -71,6 +71,7 @@ resource "google_pubsub_topic_iam_member" "sink_publisher" {
 resource "google_service_account" "containment" {
   account_id   = "triggerhunt-containment"
   display_name = "TriggerHunt containment function"
+  depends_on   = [google_project_service.apis]
 }
 
 resource "google_service_account_iam_member" "containment_keys" {

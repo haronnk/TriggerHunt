@@ -2,7 +2,9 @@
 # bucket into the GCS backup bucket every night. It authenticates to AWS by assuming an IAM
 # role through web-identity federation (Google's STS service account); no AWS keys are stored.
 
-data "google_storage_transfer_project_service_account" "sts" {}
+data "google_storage_transfer_project_service_account" "sts" {
+  depends_on = [google_project_service.apis] # read only after the API is enabled
+}
 
 resource "google_storage_bucket_iam_member" "sts_writer" {
   count  = var.aws_transfer_role_arn == "" ? 0 : 1

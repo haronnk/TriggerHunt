@@ -1,6 +1,9 @@
 # Changelog
 
 ## 2026-12-17
+- scripts/setup.sh: also require a Node.js build with TypeScript support (`process.features.typescript`);
+  Ubuntu's own nodejs 22 package lacks it and the TypeScript benchmark server failed with ERR_NO_TYPESCRIPT.
+  The script now installs NodeSource Node 22 in that case.
 - Restore drill 1 (RDS point-in-time restore to a new instance): RTO 10 min 43 s, RPO 5 min 23 s, restored copy encrypted and private. Recorded in restore-drill.md, EXAMINER_BRIEF.md, SYLLABUS.md.
 
 ## 2026-12-16
@@ -14,6 +17,20 @@
 ## 2026-12-12
 - Paper source for results: docs/RESULTS_FOR_PAPER.md (confusion matrix, Wilson CIs, per-server and
   per-trigger results, baseline comparison, cost, threats to validity, LaTeX tables).
+
+## 2026-12-09
+- GCP account verified usable (Owner, no restrictive org policies, test VM created and deleted in
+  asia-south1). AWS still blocked by account verification (support case pending).
+- infra/gcp: first `terraform plan` failed on disabled Cloud Resource Manager and Storage Transfer
+  APIs; added cloudresourcemanager to `apis.tf`, made the two data sources wait for API enablement,
+  documented the one-time bootstrap `gcloud services enable` in the README.
+- infra/gcp first apply: 30 of 39 resources created; budget and containment service account raced
+  their API enablement (now `depends_on` the APIs), alert policy hit log-metric propagation delay
+  (re-run apply; documented).
+- AWS: account is on the Free plan, which locks it to ap-southeast-2 and gates other services
+  (this, not verification, blocks CloudShell and Mumbai). Plan: upgrade to Paid, budget first.
+- infra/aws budget: count spend before credits (`include_credit = false`) so the $10 alert fires
+  while promotional credits are still covering the bill.
 
 ## 2026-12-02
 - Verified every ATT&CK/ATLAS ID against MITRE data; fixed AML.T0024 mis-mapping (ti/techniques.yaml).
