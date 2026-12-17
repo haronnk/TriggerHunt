@@ -26,7 +26,7 @@ account on 2026-12-16.
 | Monitoring | CloudTrail (log-file validation on), GuardDuty, CloudWatch Logs, WAF (managed rules + rate limit), SNS email alerts, Budget alert | Each console | live |
 | Incident detection | Canary key use → CloudTrail → EventBridge **and** CloudWatch Logs (two independent paths) → Lambda | Live canary fire | live, measured |
 | Incident response / recovery | Lambda: disable key, revoke sessions, quarantine instance, EBS snapshot, write incident record to S3 Object Lock, email alert. Recovery = `terraform apply` back to known-good state | Lambda logs, IAM, EC2, S3, email | live, measured |
-| Recovery drill | Runbook written; backup plan runs daily | `docs/runbooks/restore-drill.md` | **runbook only unless a restore was run** |
+| Recovery drill | RDS point-in-time restore to a new instance (private, encrypted) | RDS → Databases: `triggerhunt-restore-test` next to the original; `docs/runbooks/restore-drill.md` | **done: RTO 10 min 43 s, RPO 5 min 23 s** |
 | Architecture diagram | Mermaid diagram of both clouds | `docs/architecture.md` | done |
 | STRIDE threat model | 10 elements, each threat with mitigation and status | `docs/threat-model-stride.md` | done |
 | Security tools used | Terraform, Checkov (IaC scan), gitleaks + GitGuardian (secrets), GitHub Actions CI with required checks, CloudTrail, GuardDuty, WAF, KMS, AWS Backup | GitHub → Actions | done |
@@ -53,7 +53,7 @@ than a claim that falls apart under one question.
 | Separate VPCs for sandbox, prod and evidence | One VPC with three tiers; evidence in a separate locked bucket; the sandbox runs off-cloud | "Tiers + security groups give the same isolation at lower cost. Untrusted servers never run in the cloud account." |
 | Lambda reserved concurrency 5 | Turned off | "New AWS accounts only allow 10 concurrent Lambdas, and AWS requires 10 to stay unreserved. It is a variable, ready to set." |
 | Cross-cloud backup copy AWS → GCS | Not done (needs GCP) | "Written in Terraform with keyless federation; not applied." |
-| Restore drill with measured RTO/RPO | Runbook written; drill not run (unless you ran it) | "Backups run daily; the drill is the next step." If you ran it: give the minutes. |
+| Restore drill with measured RTO/RPO | Database drill done: RTO 10 min 43 s, RPO 5 min 23 s. EC2 volume restore and app re-pointing not done | "We restored the database from backup into the same private subnets: about 11 minutes, losing at most about 5 minutes of data." |
 | Prowler / ScoutSuite CIS scan, Pacu pen test, Wazuh SIEM | Not done | "We used Checkov in CI for configuration checks instead. Prowler and Pacu are next." |
 | HTTPS on the website | HTTP only | "No domain name, so no ACM certificate. The ALB is restricted to one admin IP." |
 | Multi-AZ database | Single-AZ | "Cost. One flag in Terraform turns it on." |
@@ -97,6 +97,8 @@ network rules, encryption settings, logging and response. Everything we showed i
 **What happens if EventBridge is down?** The CloudWatch Logs subscription path fires too (about
 54 s instead of 6 s).
 
+**Did you test recovery?** Yes, for the database: point-in-time restore to a new instance, ready in 10 min 43 s, with 5 min 23 s of data at risk. Both inside our targets (30 min, 24 h). Not yet done: restoring the EC2 disk and switching the app to the restored DB.
+
 **Why not Multi-AZ / HTTPS / GCP?** Cost, no domain, and no GCP billing account in time. All are
 one Terraform change away. Say it plainly.
 
@@ -114,4 +116,4 @@ controls catch it if it gets through. Detection in the sandbox, response in the 
 3. Open console tabs (all ap-southeast-2): website, VPC, IAM, KMS, S3, AWS Backup, CloudTrail,
    GuardDuty, WAF, CloudWatch, Lambda, email, GitHub `docs/architecture.md`.
 4. Canary fire commands: `docs/DEMO.md` (cloud section). Never show or paste the secret.
-5. After the exam: `terraform apply -var region=ap-southeast-2 -var enable_decoy_app=false -auto-approve`.
+5. After the exam, delete the drill copy: `aws rds delete-db-instance --region ap-southeast-2 --db-instance-identifier triggerhunt-restore-test --skip-final-snapshot --delete-automated-backups`, then `terraform apply -var region=ap-southeast-2 -var enable_decoy_app=false -auto-approve`.

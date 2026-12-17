@@ -1,5 +1,8 @@
 # Changelog
 
+## 2026-12-17
+- Restore drill 1 (RDS point-in-time restore to a new instance): RTO 10 min 43 s, RPO 5 min 23 s, restored copy encrypted and private. Recorded in restore-drill.md, EXAMINER_BRIEF.md, SYLLABUS.md.
+
 ## 2026-12-16
 - docs/EXAMINER_BRIEF.md: team brief for the Cloud Security lab exam (Part B checklist, plan vs done, roles, viva Q&A); STRIDE rows updated to deployed state.
 - docs/architecture.md: diagram shows the deployed region (ap-southeast-2) and 8 detector rules.
