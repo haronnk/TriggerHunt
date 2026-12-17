@@ -28,7 +28,8 @@ Team: Mohith D, Haron K, Anish Agrawal, Mihir.
 | Change code, add a benchmark server, open a PR | [CONTRIBUTING.md](CONTRIBUTING.md) |
 | Use an AI assistant (Claude, ChatGPT, Codex, Cursor) on this repo | Point it at [AGENTS.md](AGENTS.md) (Claude also reads [CLAUDE.md](CLAUDE.md)) |
 | Know what each course needs and what is done | [docs/SYLLABUS.md](docs/SYLLABUS.md) |
-| Cloud infrastructure (AWS + GCP Terraform) | [infra/aws/README.md](infra/aws/README.md), [infra/gcp/README.md](infra/gcp/README.md) |
+| What AWS does in our project, in plain English (anyone can read it) | [docs/AWS_PLAIN_ENGLISH.md](docs/AWS_PLAIN_ENGLISH.md) |
+| Cloud infrastructure (AWS Terraform; GCP bonus) | [infra/aws/README.md](infra/aws/README.md), [infra/gcp/README.md](infra/gcp/README.md) |
 
 ## Set it up with an AI assistant (no experience needed)
 
@@ -81,9 +82,9 @@ macOS and other details: [docs/SETUP.md](docs/SETUP.md).
 | `detector/` | 8 rules → MALICIOUS / SUSPICIOUS / CLEAN; `detector.demo` table | done |
 | `eval/` | baseline scanners (Cisco mcp-scanner, MCP Shield), recorded results | done |
 | `ti/` | STIX 2.1 export, ATT&CK Navigator layer, verified technique catalogue | done |
-| `playbooks/` | cloud containment code (AWS Lambda, GCP Cloud Function) + AWS simulation | done (simulated) |
-| `infra/aws`, `infra/gcp` | Terraform for the decoy cloud, detection, containment, backup | written + scanned, **not deployed** (accounts pending) |
-| `dashboard/` | Web front end for the presentation: Overview, How it works, Live hunt, Evidence, Incident response, Threat intel | done |
+| `playbooks/` | cloud containment code (AWS Lambda, GCP Cloud Function) + AWS simulation | AWS live and measured; GCP function written, pending apply |
+| `infra/aws`, `infra/gcp` | Terraform for the decoy cloud, detection, containment, backup | AWS **deployed** 2026-12-16 (the Part B cloud); GCP bonus, partly applied 2026-12-09 |
+| `dashboard/` | "Cloud Sec" front end for the Cloud Security lab: Overview (Part B checklist), Architecture, Controls, Incident response, Recovery, Threat model, Compliance | done |
 | `docs/` | setup, how it works, architecture, STRIDE, compliance, runbooks, evaluation, syllabus | done |
 | `scripts/` | `setup.sh` one-command install | done |
 | `tests/` | pytest suite (unit + integration) | ~125 tests |

@@ -17,6 +17,10 @@ eval/baselines/results/raw/
 .terraform/
 *.pem
 *.key
+# decoy / service-account key files (canary-gcp.json etc.)
+canary-*.json
+*-sa-key.json
+application_default_credentials.json
 credentials
 *.tfvars
 !*.example.tfvars

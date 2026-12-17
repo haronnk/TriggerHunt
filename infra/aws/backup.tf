@@ -1,6 +1,7 @@
 # AWS Backup (syllabus CS Unit V: BCP/DR). Daily backups of everything tagged Backup=daily
-# (the decoy EC2 volume and RDS), KMS-encrypted vault, 7-day retention. The restore drill
-# and the cross-cloud copy to GCS come with the GCP part.
+# (the decoy EC2 volume and RDS), KMS-encrypted vault, 7-day retention. Restore drill done
+# (docs/runbooks/restore-drill.md). Single region by design; the next step is a cross-region
+# copy_action plus Backup Vault Lock.
 
 resource "aws_backup_vault" "main" {
   name        = "${local.name}-vault"

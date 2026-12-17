@@ -5,7 +5,7 @@
 resource "aws_s3_bucket" "evidence" {
   #checkov:skip=CKV2_AWS_62:No consumer for bucket events
   #checkov:skip=CKV_AWS_18:Object-level access is logged by CloudTrail data events instead
-  #checkov:skip=CKV_AWS_144:Cross-cloud copy to GCS (planned) replaces cross-region replication
+  #checkov:skip=CKV_AWS_144:Single region by design (cost); cross-region copy is a documented next step
   bucket_prefix       = "${local.name}-evidence-"
   object_lock_enabled = true
   force_destroy       = false # locked objects must expire first; see README teardown notes

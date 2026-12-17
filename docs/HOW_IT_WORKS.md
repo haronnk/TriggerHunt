@@ -124,16 +124,20 @@ OIDC) and `infra/gcp` (KMS, retention-locked bucket, canary SA, alerting, keyles
 ## 10. Front end (`dashboard/`)
 
 The presentation runs entirely in the browser: `uv run --group dashboard streamlit run dashboard/app.py`.
-Six pages in the top bar, every action is a button:
+It is the **Cloud Sec** front end for the Cloud Security lab (Part B) only. Seven pages in the top bar:
 
-| Page | What the audience sees | Code |
+| Page | What the audience sees | Source of the content |
 |---|---|---|
-| Overview | scoreboard (scanners vs TriggerHunt), every server vs every system | `app.py` |
-| How it works | pipeline, trigger types with ATT&CK, sweep phases, detector rules, cloud architecture, safety, course mapping | `explain.py` |
-| Live hunt | pick a tool → *Scan like today's scanners* (“looks safe”) → *Hunt with TriggerHunt* (live attempts until it wakes) → what changed, findings, answer key | `live.py` |
-| Evidence | timeline rebuilt from the log, *Verify integrity*, *Tamper* (→ BROKEN), *Generate forensic report* + downloads | `live.py` |
-| Incident response | *Simulate attacker uses the canary key* → 6 containment steps, before/after, evidence delete refused | `app.py` |
-| Threat intel | ATT&CK/ATLAS heat map, *Generate STIX bundle*, downloads | `app.py` |
+| Overview | measured KPIs, Part B checklist with status | `cloud.py` (`MEASURED`, `CHECKLIST`) |
+| Architecture | two-cloud diagram, defence-in-depth table, trust boundaries | `cloud.py` (`DIAGRAM`), `docs/architecture.md` |
+| Controls | IAM, segmentation, encryption, monitoring, each with its Terraform file; resource counts | `cloud.py` (`CONTROLS`), `infra/*/*.tf` |
+| Incident response | measured times on real AWS; *Simulate* replays the real Lambda on simulated AWS | `playbooks/simulate_aws.py` |
+| Recovery | backup scope, restore-drill RTO/RPO and timeline | `docs/runbooks/restore-drill.md` |
+| Threat model | STRIDE table, cloud elements only | `docs/threat-model-stride.md` |
+| Compliance | security tools; ISO 27001/27017, NIST CSF, CIS, GDPR/DPDP, pen-test policy | `docs/compliance.md` |
+
+Tests check that every number on screen also appears in `docs/EXAMINER_BRIEF.md` or the restore-drill
+runbook. The app binds to `localhost` only (`.streamlit/config.toml`).
 
 Styling: `ui.py`, a dark theme in the Gensolve style (Space Grotesk + Archivo, violet/cyan/teal gradients,
 glass cards). Background: `static/bg.js`, a live WebGL "network" shader adapted from the gensolve.in hero

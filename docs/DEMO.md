@@ -2,9 +2,9 @@
 
 **Recommended: present from the front end.** Start it with
 `uv run --group dashboard streamlit run dashboard/app.py`, open it in the browser, and click through the
-top bar left to right: Overview → How it works → Live hunt (suggested tools: forecast/mal-002 time bomb,
-json-validator/mal-006 hidden Unicode, text-formatter/mal-001 rug pull) → Evidence → Incident response →
-Threat intel. Each page ends with a "Next" button.
+top bar left to right: Overview (Part B checklist) → Architecture → Controls → Incident response (press
+*Simulate*) → Recovery → Threat model → Compliance. Each page ends with a "Next" button. The dashboard is
+Cloud Security only; the detector, forensics and threat-intel demos are in `./demo.sh`.
 
 The terminal version below (`./demo.sh`) is the backup.
 
@@ -74,7 +74,7 @@ aws ec2 describe-instances --region ap-southeast-2 --instance-ids $(cd ~/Trigger
 aws s3 ls s3://$(cd ~/TriggerHunt/infra/aws && TF_DATA_DIR=/tmp/tfdata terraform output -raw evidence_bucket)/incidents/
 ```
 
-**GCP:** the Terraform is in `infra/gcp/` and is Checkov-scanned in CI, but it is **not deployed**. Say so if asked.
-**Be ready for:** HTTP not HTTPS (no domain for an ACM certificate); the restore drill (`docs/runbooks/restore-drill.md`) has not been run live.
+**GCP (bonus):** Part B needs one cloud, and AWS is it. GCP is an extra second cloud: `infra/gcp/` is Checkov-scanned in CI and **partly applied** (30 of 39 resources, 2026-12-09; alert policy, function and budget pending). Say so if asked.
+**Be ready for:** HTTP not HTTPS (no domain for an ACM certificate); the EC2 volume restore is not done (the RDS restore drill is: `docs/runbooks/restore-drill.md`).
 
 **After the demo**, stop costs: `terraform apply -var region=ap-southeast-2 -var enable_decoy_app=false -auto-approve`.

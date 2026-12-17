@@ -1,6 +1,14 @@
 # Changelog
 
 ## 2026-12-17
+- docs/AWS_PLAIN_ENGLISH.md: plain-English summary of the AWS system for anyone; linked from README. Reworded two AWS Terraform comments that still promised the GCP backup copy (comments only, nothing to apply).
+- Part B presented as one required cloud (AWS) with GCP as a labelled bonus (partly applied): dashboard checklist, diagram, controls; architecture, examiner brief, DEMO, README, SYLLABUS, CLAUDE/AGENTS updated. Stale "not deployed" / "drill not run" lines fixed.
+- Project check: .gitignore now blocks canary/service-account key files (canary-gcp.json); infra/aws README says deployed; AWS region default and tfvars example set to ap-southeast-2 (SCP blocks Mumbai).
+- Front end is now "Cloud Sec": Cloud Security lab Part B only (Overview checklist, Architecture diagram, Controls,
+  Incident response with measured times, Recovery drill, STRIDE, Compliance). Detector, forensics and threat-intel
+  pages removed from the front end (code and `demo.sh` unchanged). Content read from docs/ and infra/; tests check
+  on-screen numbers against the docs. Dashboard now binds to localhost only (it listened on all interfaces).
+- Docs: GCP status corrected from "not applied" to partly applied (30 of 39 resources, 2026-12-09).
 - scripts/setup.sh: also require a Node.js build with TypeScript support (`process.features.typescript`);
   Ubuntu's own nodejs 22 package lacks it and the TypeScript benchmark server failed with ERR_NO_TYPESCRIPT.
   The script now installs NodeSource Node 22 in that case.

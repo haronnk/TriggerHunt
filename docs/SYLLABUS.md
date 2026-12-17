@@ -56,7 +56,7 @@ Part A — structured labs:
 7. Penetration testing on cloud resources
 
 Part B — open-ended mini project (TriggerHunt must satisfy every line):
-- Choose two or more cloud platforms (AWS + Azure, or AWS + GCP) -> we use AWS + GCP
+- Choose two or more cloud platforms (AWS + Azure, or AWS + GCP) -> the course teacher confirmed on 2026-12-17 that one cloud is enough: we use AWS, with GCP as a bonus
 - Design a basic infrastructure (e.g., website + database + backup) -> decoy production web app + RDS + backup
 - Apply multi-layer security: IAM, network segmentation, encryption, monitoring
 - Set up incident detection and simulate a recovery plan
@@ -180,16 +180,16 @@ Update this table in the same commit as the feature. "built" means code plus tes
 | CS III | GitHub Actions CI, secret scanning (gitleaks), no stored keys | built (OIDC for cloud jobs: planned) | `.github/workflows/ci.yml`, `.pre-commit-config.yaml` |
 | CS III | MCP manifest pinning | partial: per-call definition hashes recorded, no pin/enforce yet | `explorer/runner.py` |
 | CS II, III, IV, V (AWS) | VPC tiers, SGs, flow logs, KMS, Object Lock, CloudTrail, GuardDuty, canary key, EventBridge + Lambda containment, WAF, RDS, Backup, budget, GitHub OIDC role | **deployed** 2026-12-16 (member account, ap-southeast-2; 100 resources). Real canary run: key disabled, sessions revoked, instance quarantined, EBS snapshot, incident record in Object Lock bucket, SNS alert. Measured: EventBridge path alert 5.8 s / contain 8.3 s (run 1); CloudWatch Logs path alert 53.8 s / contain 56.1 s (run 2) | `infra/aws/`, `playbooks/aws_containment/` |
-| CS lab Part B (GCP) | Second cloud: KMS, retention-locked backup bucket, canary SA + audit logs, alert policy, log sink -> Pub/Sub -> Cloud Function containment, keyless cross-cloud copy from AWS, budget | written + validated + Checkov clean; **not applied** (no account yet). Function logic tested | `infra/gcp/`, `playbooks/gcp_containment/` |
+| CS lab Part B (GCP, bonus) | Bonus second cloud (one cloud is enough): KMS, retention-locked backup bucket, canary SA + audit logs, alert policy, log sink -> Pub/Sub -> Cloud Function containment, keyless cross-cloud copy from AWS, budget | written + validated + Checkov clean; **partly applied** 2026-12-09 to project `triggerhunt-517217` (30 of 39 resources; alert policy, function, budget pending a second apply). Function logic tested | `infra/gcp/`, `playbooks/gcp_containment/` |
 | CS IV, V | Restore drill (RTO/RPO) | **done** for RDS 2026-12-16: point-in-time restore to a new private, encrypted instance; RTO 10 min 43 s, RPO 5 min 23 s. EC2 volume + app re-point not done | `docs/runbooks/restore-drill.md` |
 | CS IV, V | Prowler CIS scan, Wazuh | not started | |
-| CS lab Part B | Architecture diagram | AWS diagram done (Mermaid) | `infra/aws/README.md` |
+| CS lab Part B | Architecture diagram | done: AWS system + GCP bonus (Mermaid; Graphviz in the front end) | `infra/aws/README.md` |
 | CS lab Part B | System architecture (both clouds), STRIDE threat model, compliance mapping | written | `docs/architecture.md`, `docs/threat-model-stride.md`, `docs/compliance.md` |
 | CS IV, CFIR III | IR runbook (NIST 800-61), custody log template | written | `docs/runbooks/` |
 | CS V | Restore drill procedure | written; drill 1 run (see above) | `docs/runbooks/restore-drill.md` |
 | CFIR II | Tool-definition versions acquired per call | built | `explorer/runner.py` |
 | CFIR II | Hidden-Unicode (text steganography) detection | built: rule R6 + benchmark server mal-006 (both static baselines miss it) | `detector/rules.py`, `benchmark/malicious/m006_hiddenunicode` |
-| CFIR III | SHA-256 hash chain + tamper demo | built (S3 Object Lock + custody log: not started) | `recorder/chain.py`, dashboard Evidence tab |
+| CFIR III | SHA-256 hash chain + tamper demo | built (S3 Object Lock + custody log: not started) | `recorder/chain.py`, `demo.sh` stage 5 |
 | CFIR III, V | Detection with findings citing evidence records | built | `detector/rules.py` |
 | CFIR II, III, V | Forensic report (NIST 800-86 steps): chain verification, timeline reconstruction, findings, IOCs, hashed evidence inventory, acquisition metadata | built (3 tests) | `recorder/forensic_report.py` |
 | CFIR III | Upload evidence package to S3 Object Lock with S3-verified SHA-256 checksums | built (moto-tested; not run against real AWS) | `recorder/upload.py` |
@@ -197,5 +197,6 @@ Update this table in the same commit as the feature. "built" means code plus tes
 | CFIR II | Memory (AVML), Falco, packet capture (tcpdump/Zeek) | not started | `recorder/` |
 | TI II | ATT&CK / ATLAS IDs per server | built: every ID verified against MITRE data (ATT&CK + ATLAS 5.6.0), one mis-mapping fixed; `ti/techniques.yaml` + test | `benchmark/*/*/manifest.yaml` |
 | TI III | STIX 2.1 IOC export from observed runs (hash pins, injection text, metadata probes), ATT&CK Navigator layer | built (4 tests) | `ti/export.py` |
-| TI IV | Presentation front end: scoreboard, live hunt, evidence, incident response, ATT&CK/ATLAS heat map, STIX download | built | `dashboard/` |
+| CS lab Part B | Presentation front end "Cloud Sec": Part B checklist, architecture diagram, controls, incident response (measured + replay), recovery drill, STRIDE, compliance + tools; local only | built (15 tests) | `dashboard/` |
+| TI IV | TI front end pages (scoreboard, live hunt, evidence, heat map, STIX download) | retired from the front end 2026-12-17 after the TI and CFIR presentations; code kept (`ti/`, `recorder/`, `demo.sh` stages 1-5, 7) | git history before 2026-12-17 |
 | TI IV (stats) | Detection rate, FPR vs baselines | built for the core set: 12 malicious + 4 clean; blind sweep 11/12, 0/4 FP; baselines 0/12, 0/12, 1/12. Still needed: blind-written held-out servers | `explorer/sweep.py`, `eval/results/`, `eval/baselines/` |

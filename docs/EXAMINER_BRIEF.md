@@ -18,7 +18,8 @@ account on 2026-12-16.
 
 | Part B requirement | What we built | Where to show it | Status |
 |---|---|---|---|
-| Two or more clouds | AWS deployed; GCP written in Terraform | AWS console; `infra/gcp/` + green CI | **AWS live. GCP not deployed** (say so) |
+| Cloud platform (one is enough: confirmed with the course teacher 2026-12-17) | AWS, one account in ap-southeast-2 | AWS console | live |
+| *Bonus:* second cloud | GCP project `triggerhunt-517217` (asia-south1) | GCP console; `infra/gcp/` + green CI | **bonus, partly applied**: first `terraform apply` on 2026-12-09 created 30 of 39 resources (KMS key, backup + log buckets, canary SA + key, audit logs, log metric, sink); the alert policy, containment function and budget need a second `terraform apply` |
 | Website + database + backup | Decoy "Acme Billing Portal" on EC2 behind an ALB; Postgres on RDS; AWS Backup daily plan | Browser, RDS, AWS Backup | live |
 | IAM | Least-privilege roles; canary user with explicit deny-all; GitHub OIDC read-only role (no stored keys); IMDSv2 required | IAM console | live |
 | Network segmentation | One VPC with three tiers: public (ALB only), app (private), DB (private); security groups chained ALB → app → DB; admin IP allow-list; quarantine SG with no rules; VPC Flow Logs | VPC console | live |
@@ -27,7 +28,7 @@ account on 2026-12-16.
 | Incident detection | Canary key use → CloudTrail → EventBridge **and** CloudWatch Logs (two independent paths) → Lambda | Live canary fire | live, measured |
 | Incident response / recovery | Lambda: disable key, revoke sessions, quarantine instance, EBS snapshot, write incident record to S3 Object Lock, email alert. Recovery = `terraform apply` back to known-good state | Lambda logs, IAM, EC2, S3, email | live, measured |
 | Recovery drill | RDS point-in-time restore to a new instance (private, encrypted) | RDS → Databases: `triggerhunt-restore-test` next to the original; `docs/runbooks/restore-drill.md` | **done: RTO 10 min 43 s, RPO 5 min 23 s** |
-| Architecture diagram | Mermaid diagram of both clouds | `docs/architecture.md` | done |
+| Architecture diagram | Mermaid diagram: AWS system + GCP bonus | `docs/architecture.md` | done |
 | STRIDE threat model | 10 elements, each threat with mitigation and status | `docs/threat-model-stride.md` | done |
 | Security tools used | Terraform, Checkov (IaC scan), gitleaks + GitGuardian (secrets), GitHub Actions CI with required checks, CloudTrail, GuardDuty, WAF, KMS, AWS Backup | GitHub → Actions | done |
 | Compliance | ISO/IEC 27001:2022 + 27017, NIST CSF 2.0, CIS, GDPR / India DPDP, HIPAA (out of scope), pen-test policy | `docs/compliance.md` | done |
@@ -48,11 +49,11 @@ than a claim that falls apart under one question.
 
 | Planned | Outcome | What to say |
 |---|---|---|
-| AWS + GCP both deployed | AWS deployed. GCP Terraform written, validated, Checkov-clean, never applied | "We ran out of time to get a GCP billing account. The code passes the same CI checks." |
+| AWS + GCP both deployed | AWS deployed (the Part B requirement: one cloud). GCP kept as a bonus, partly applied (30 of 39 resources on 2026-12-09) | "Part B needs one cloud, and AWS is complete and measured. We extended to GCP as a bonus: the first apply built the keys, buckets and canary; the rest needs one more apply. The code passes the same CI checks." |
 | Mumbai region (ap-south-1) | Deployed in Sydney (ap-southeast-2) | "Our AWS Organization's SCP blocks EC2 in Mumbai, so we moved region. That is the SCP doing its job." |
 | Separate VPCs for sandbox, prod and evidence | One VPC with three tiers; evidence in a separate locked bucket; the sandbox runs off-cloud | "Tiers + security groups give the same isolation at lower cost. Untrusted servers never run in the cloud account." |
 | Lambda reserved concurrency 5 | Turned off | "New AWS accounts only allow 10 concurrent Lambdas, and AWS requires 10 to stay unreserved. It is a variable, ready to set." |
-| Cross-cloud backup copy AWS → GCS | Not done (needs GCP) | "Written in Terraform with keyless federation; not applied." |
+| Cross-cloud backup copy AWS → GCS (bonus) | Not applied | "Written in Terraform with keyless federation; not applied." |
 | Restore drill with measured RTO/RPO | Database drill done: RTO 10 min 43 s, RPO 5 min 23 s. EC2 volume restore and app re-pointing not done | "We restored the database from backup into the same private subnets: about 11 minutes, losing at most about 5 minutes of data." |
 | Prowler / ScoutSuite CIS scan, Pacu pen test, Wazuh SIEM | Not done | "We used Checkov in CI for configuration checks instead. Prowler and Pacu are next." |
 | HTTPS on the website | HTTP only | "No domain name, so no ACM certificate. The ALB is restricted to one admin IP." |
@@ -99,7 +100,7 @@ network rules, encryption settings, logging and response. Everything we showed i
 
 **Did you test recovery?** Yes, for the database: point-in-time restore to a new instance, ready in 10 min 43 s, with 5 min 23 s of data at risk. Both inside our targets (30 min, 24 h). Not yet done: restoring the EC2 disk and switching the app to the restored DB.
 
-**Why not Multi-AZ / HTTPS / GCP?** Cost, no domain, and no GCP billing account in time. All are
+**Why not Multi-AZ / HTTPS / full GCP?** Cost, no domain, and a late GCP billing account. GCP is a bonus beyond Part B (one cloud is required) and is partly applied. All are
 one Terraform change away. Say it plainly.
 
 **How does this relate to MCP servers?** A rug-pull MCP server running inside an agent can read

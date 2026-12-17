@@ -2,7 +2,8 @@
 
 Terraform for the AWS half of the Cloud Security lab Part B (GCP half: `infra/gcp`, next).
 Validated with `terraform validate` and Checkov (354 passed, 0 failed, 39 skipped with written
-reasons, see the `#checkov:skip` comments). **Not yet applied**: there is no AWS account yet.
+reasons, see the `#checkov:skip` comments). **Deployed** 2026-12-16 in a member account, ap-southeast-2 (100 resources); measured results in
+`docs/EXAMINER_BRIEF.md`.
 
 ## Architecture
 
@@ -85,7 +86,7 @@ decoy role's sessions, quarantines the instance, snapshots its disk, writes
 `incidents/<id>.json` to the evidence bucket and emails the timeline with time-to-alert and
 time-to-contain. Re-enable the key afterwards with `aws iam update-access-key --status Active`.
 
-## Cost (approximate, ap-south-1, check the AWS pricing pages)
+## Cost (approximate, ap-southeast-2, check the AWS pricing pages)
 
 | Item | Running 24/7 | Notes |
 |---|---|---|

@@ -23,7 +23,7 @@ Status legend: **done** = in code and tested or validated; **planned** = on the 
 | 2 | | **I** | Host exfiltrates data | Egress limited to 80/443 + DB; quarantine cuts all traffic; Squid allow-list | partial (allow-list planned) |
 | 2 | | **R** | Attacker activity on host cannot be reconstructed | VPC flow logs; forensic EBS snapshot on alert; strace/Falco capture | partial (syscall capture planned) |
 | 3 | Canary credentials (AWS user, GCP SA) | **E** | Canary key grants real access | AWS: explicit deny-all; GCP: zero roles | done |
-| 3 | | **R** | Use of the canary is not noticed | CloudTrail → EventBridge + log subscription; Audit Logs → metric alert + sink; both paths independent | done (AWS applied and fired 2026-12-16; GCP not applied) |
+| 3 | | **R** | Use of the canary is not noticed | CloudTrail → EventBridge + log subscription; Audit Logs → metric alert + sink; both paths independent | done (AWS applied and fired 2026-12-16; GCP partly applied 2026-12-09, alert policy and function pending) |
 | 3 | | **I** | Canary secret leaks via Terraform state or git | State local and git-ignored; gitleaks pre-commit and CI | done |
 | 4 | Evidence store (S3 Object Lock, GCS retention) | **T** | Evidence edited or deleted after an incident | Object Lock / retention policy; versioning; hash chain on records; CloudTrail data events on the bucket | done |
 | 4 | | **R** | Insider denies changing evidence | CloudTrail log-file validation (signed digests); S3 data events | done |
