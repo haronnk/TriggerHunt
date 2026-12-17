@@ -1,4 +1,4 @@
-"""Content of the Cloud Sec front end, read from the repo so the screen and the documents agree.
+"""Content of the TriggerHunt front end, read from the repo so the screen and the documents agree.
 
 Measured numbers live in the docs (EXAMINER_BRIEF, restore-drill); tests check that every number
 shown here also appears there. Tables (STRIDE, compliance) and Terraform resource counts are read

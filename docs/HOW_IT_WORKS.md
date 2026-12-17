@@ -124,7 +124,7 @@ OIDC) and `infra/gcp` (KMS, retention-locked bucket, canary SA, alerting, keyles
 ## 10. Front end (`dashboard/`)
 
 The presentation runs entirely in the browser: `uv run --group dashboard streamlit run dashboard/app.py`.
-It is the **Cloud Sec** front end for the Cloud Security lab (Part B) only. Seven pages in the top bar:
+It is the **TriggerHunt** front end for the Cloud Security lab (Part B) only. Seven pages in the top bar:
 
 | Page | What the audience sees | Source of the content |
 |---|---|---|

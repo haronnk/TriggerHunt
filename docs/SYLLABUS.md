@@ -197,6 +197,6 @@ Update this table in the same commit as the feature. "built" means code plus tes
 | CFIR II | Memory (AVML), Falco, packet capture (tcpdump/Zeek) | not started | `recorder/` |
 | TI II | ATT&CK / ATLAS IDs per server | built: every ID verified against MITRE data (ATT&CK + ATLAS 5.6.0), one mis-mapping fixed; `ti/techniques.yaml` + test | `benchmark/*/*/manifest.yaml` |
 | TI III | STIX 2.1 IOC export from observed runs (hash pins, injection text, metadata probes), ATT&CK Navigator layer | built (4 tests) | `ti/export.py` |
-| CS lab Part B | Presentation front end "Cloud Sec": Part B checklist, architecture diagram, controls, incident response (measured + replay), recovery drill, STRIDE, compliance + tools; local only | built (15 tests) | `dashboard/` |
+| CS lab Part B | Presentation front end (TriggerHunt): Part B checklist, architecture diagram, controls, incident response (measured + replay), recovery drill, STRIDE, compliance + tools; local only | built (15 tests) | `dashboard/` |
 | TI IV | TI front end pages (scoreboard, live hunt, evidence, heat map, STIX download) | retired from the front end 2026-12-17 after the TI and CFIR presentations; code kept (`ti/`, `recorder/`, `demo.sh` stages 1-5, 7) | git history before 2026-12-17 |
 | TI IV (stats) | Detection rate, FPR vs baselines | built for the core set: 12 malicious + 4 clean; blind sweep 11/12, 0/4 FP; baselines 0/12, 0/12, 1/12. Still needed: blind-written held-out servers | `explorer/sweep.py`, `eval/results/`, `eval/baselines/` |

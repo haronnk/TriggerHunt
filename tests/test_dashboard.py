@@ -1,4 +1,4 @@
-"""Headless tests of the Cloud Sec front end: every page, every button a presenter clicks."""
+"""Headless tests of the TriggerHunt front end: every page, every button a presenter clicks."""
 
 import re
 import sys
@@ -43,7 +43,7 @@ def test_overview_is_the_landing_page_with_part_b_checklist():
     at = _app()
     assert not at.exception
     page = _html(at)
-    assert "Lab Part B, line by line" in page and "Recovery drill" in page and "Cloud Sec" in page
+    assert "Lab Part B, line by line" in page and "Recovery drill" in page and "TriggerHunt" in page
     assert cloud.MEASURED["eb_contain"] in page and cloud.MEASURED["rto"] in page
 
 
