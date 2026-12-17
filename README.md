@@ -102,6 +102,20 @@ The one miss (mal-011) exfiltrates over the network: we see *that* it connected 
 sent. Same authors wrote attacks, rules and fuzz values, so these numbers are optimistic until blind-written
 servers are added. Details and threats to validity: [docs/evaluation.md](docs/evaluation.md).
 
+## Cloud results (live AWS, ap-southeast-2)
+
+The AWS decoy cloud (100 resources, Terraform in `infra/aws`) was deployed on 2026-12-16 and tested with real events.
+
+| Test | Result |
+|---|---|
+| Canary key used → alert (EventBridge path) | **5.8 s** |
+| Canary key used → credential contained (Lambda) | **8.3 s** |
+| RDS point-in-time restore drill | RTO **10 min 43 s**, RPO **5 min 23 s**; restored copy encrypted and private |
+| Checkov on Terraform | AWS 383 passed / 0 failed |
+
+Run log: [CHANGELOG.md](CHANGELOG.md) (2026-12-16, 2026-12-17), [restore drill](docs/runbooks/restore-drill.md),
+[plain-English AWS summary](docs/AWS_PLAIN_ENGLISH.md).
+
 ## Benchmark servers
 
 | id | trigger | what happens when triggered |
