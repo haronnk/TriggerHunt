@@ -16,6 +16,7 @@ import cloud  # noqa: E402
 
 PAGES = [
     "Overview",
+    "How it works",
     "Live hunt",
     "Evidence",
     "Architecture",
@@ -24,6 +25,7 @@ PAGES = [
     "Recovery",
     "Threat model",
     "Compliance",
+    "Threat intel",
 ]
 
 
@@ -73,12 +75,23 @@ def test_incident_response_simulation():
     assert r["after"]["key_status"] == "Inactive" and r["after"]["delete_attempt"].startswith("refused")
 
 
-def test_threat_intel_and_how_it_works_pages_stay_retired():
-    at = _app()
-    labels = {b.label for b in at.button}
-    assert "Live hunt" in labels and "Evidence" in labels
-    for gone in ("Threat intel", "How it works"):
-        assert gone not in labels
+def test_overview_shows_scanner_scoreboard():
+    page = _html(_app())
+    assert "Every server, every system" in page and "mal-011-netexfil" in page and "MCP Shield" in page
+
+
+def test_how_it_works_page():
+    page = _html(_goto(_app(), "How it works"))
+    assert "How a malicious tool hides" in page and "Cloud architecture" in page
+    assert "waiting on AWS account verification" not in page  # stale claim stays fixed
+
+
+@pytest.mark.integration
+def test_threat_intel_generates_stix():
+    at = _goto(_app(240), "Threat intel")
+    at.button(key="gen_stix").click().run()
+    assert not at.exception
+    assert '"type": "malware"' in at.session_state["stix"]
 
 
 @pytest.mark.integration

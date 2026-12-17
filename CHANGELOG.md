@@ -1,6 +1,7 @@
 # Changelog
 
 ## 2026-12-17
+- All earlier front-end features back (How it works, scanner scoreboard, Threat intel with heat map + STIX), next to the cloud pages; only names and framing are Cloud Security. 11 tabs, brand on its own row. STIX button now skips fake-clock servers (mal-002, mal-009) without libfaketime instead of crashing. 24 dashboard tests.
 - Live hunt and Evidence pages restored to the front end (needed for the demo; removed by mistake in the Cloud Sec change). Top bar fits 9 pages (short labels Design / Response / STRIDE). 20 dashboard tests.
 - Front end name back to "TriggerHunt" (was "Cloud Sec"); content stays Cloud Security lab Part B only.
 - docs/AWS_PLAIN_ENGLISH.md: plain-English summary of the AWS system for anyone; linked from README. Reworded two AWS Terraform comments that still promised the GCP backup copy (comments only, nothing to apply).
