@@ -1,6 +1,7 @@
 # Changelog
 
 ## 2026-12-17
+- docs/AWS_CONSOLE_TOUR.md + .pdf: console tour for the lab exam (link, what to show, what to say per step).
 - All earlier front-end features back (How it works, scanner scoreboard, Threat intel with heat map + STIX), next to the cloud pages; only names and framing are Cloud Security. 11 tabs, brand on its own row. STIX button now skips fake-clock servers (mal-002, mal-009) without libfaketime instead of crashing. 24 dashboard tests.
 - Live hunt and Evidence pages restored to the front end (needed for the demo; removed by mistake in the Cloud Sec change). Top bar fits 9 pages (short labels Design / Response / STRIDE). 20 dashboard tests.
 - Front end name back to "TriggerHunt" (was "Cloud Sec"); content stays Cloud Security lab Part B only.
