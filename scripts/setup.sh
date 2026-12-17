@@ -13,10 +13,22 @@ command -v faketime >/dev/null || NEED="$NEED faketime"
 command -v strace   >/dev/null || NEED="$NEED strace"
 command -v node     >/dev/null || NEED="$NEED nodejs npm"
 if [ -n "$NEED" ]; then sudo apt-get update -qq && sudo apt-get install -y -qq $NEED; fi
-NODE_MAJOR=$(node -p 'process.versions.node.split(".")[0]')
-if [ "$NODE_MAJOR" -lt 22 ]; then
-  echo "Node.js $NODE_MAJOR is too old for the TypeScript servers (need 22+). Installing Node 22 ..."
+# The TypeScript servers run with `node --experimental-strip-types`. That needs Node 22+ AND a build
+# that includes TypeScript support: Ubuntu's own nodejs package is built without it (ERR_NO_TYPESCRIPT).
+node_ts_ok() {
+  local f r
+  f=$(mktemp --suffix=.ts)
+  echo 'const x: number = 1; console.log(x);' > "$f"
+  node --experimental-strip-types --no-warnings "$f" >/dev/null 2>&1 && r=0 || r=1
+  rm -f "$f"
+  return $r
+}
+if ! node_ts_ok; then
+  echo "Node.js $(node --version) cannot run TypeScript (too old, or built without it). Installing NodeSource Node 22 ..."
+  sudo apt-get remove -y -qq nodejs npm || true   # distro build would shadow the NodeSource one
   curl -fsSL https://deb.nodesource.com/setup_22.x | sudo -E bash - && sudo apt-get install -y -qq nodejs
+  hash -r
+  node_ts_ok || { echo "Node.js $(node --version) still has no TypeScript support; install Node 22 from https://nodejs.org"; exit 1; }
 fi
 
 say "uv (Python package manager)"

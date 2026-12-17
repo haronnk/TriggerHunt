@@ -10,13 +10,13 @@ flowchart TB
   subgraph Local["Analyst workstation / CI (no cloud keys)"]
     bench[Benchmark MCP servers<br/>malicious + clean, canary-only payloads]
     runner[Trigger explorer / runner<br/>call sweeps, fake clock, fake IMDS, client identity]
-    det[Detector<br/>7 rules -> verdict]
+    det[Detector<br/>8 rules -> verdict]
     dash[Dashboard<br/>before/after demo]
     chain[(Hash-chained evidence log<br/>SHA-256 JSONL)]
     bench <-->|MCP over stdio| runner --> chain --> det --> dash
   end
 
-  subgraph AWS["AWS account (ap-south-1)"]
+  subgraph AWS["AWS account (ap-southeast-2, deployed)"]
     direction TB
     subgraph VPC["Decoy prod VPC: public / app / db tiers"]
       alb[ALB + WAF] --> host[EC2 decoy app + MCP host<br/>IMDSv2, canary creds in decoy home]

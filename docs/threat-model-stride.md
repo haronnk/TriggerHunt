@@ -23,14 +23,14 @@ Status legend: **done** = in code and tested or validated; **planned** = on the 
 | 2 | | **I** | Host exfiltrates data | Egress limited to 80/443 + DB; quarantine cuts all traffic; Squid allow-list | partial (allow-list planned) |
 | 2 | | **R** | Attacker activity on host cannot be reconstructed | VPC flow logs; forensic EBS snapshot on alert; strace/Falco capture | partial (syscall capture planned) |
 | 3 | Canary credentials (AWS user, GCP SA) | **E** | Canary key grants real access | AWS: explicit deny-all; GCP: zero roles | done |
-| 3 | | **R** | Use of the canary is not noticed | CloudTrail → EventBridge + log subscription; Audit Logs → metric alert + sink; both paths independent | done (validated, not yet applied) |
+| 3 | | **R** | Use of the canary is not noticed | CloudTrail → EventBridge + log subscription; Audit Logs → metric alert + sink; both paths independent | done (AWS applied and fired 2026-12-16; GCP not applied) |
 | 3 | | **I** | Canary secret leaks via Terraform state or git | State local and git-ignored; gitleaks pre-commit and CI | done |
 | 4 | Evidence store (S3 Object Lock, GCS retention) | **T** | Evidence edited or deleted after an incident | Object Lock / retention policy; versioning; hash chain on records; CloudTrail data events on the bucket | done |
 | 4 | | **R** | Insider denies changing evidence | CloudTrail log-file validation (signed digests); S3 data events | done |
 | 4 | | **I** | Evidence read by outsiders | Public access blocked/prevented; TLS-only policy; SSE-KMS / CMEK | done |
 | 4 | | **T** | GOVERNANCE mode lets an admin bypass the lock | COMPLIANCE mode / locked retention available as a switch | accepted (lab must be able to tear down) |
 | 5 | Containment Lambda / Cloud Function | **E** | Function role abused to change unrelated resources | Actions scoped to one user, one role, project-tagged instances, one bucket prefix | done |
-| 5 | | **D** | Flood of events triggers many runs / cost | Reserved concurrency 5; max 2 function instances; budget alerts | done |
+| 5 | | **D** | Flood of events triggers many runs / cost | Reserved concurrency off on AWS (new-account limit of 10; variable ready to set 5); max 2 GCP function instances; budget alerts | partial |
 | 5 | | **T** | Forged event makes the function quarantine a healthy host | Invoke permission limited to our EventBridge rule and log group (source ARN) | done |
 | 6 | Decoy web app + RDS | **T**, **I** | SQL injection / web attacks against the app | WAF managed rules incl. SQLi and known-bad-inputs; DB in isolated subnets; IAM auth; managed password | done |
 | 6 | | **D** | Request flood | WAF rate limit 300/5 min per IP; ALB only from admin CIDR | done |

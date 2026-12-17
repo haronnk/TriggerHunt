@@ -1,5 +1,23 @@
 # Changelog
 
+## 2026-12-17
+- scripts/setup.sh: also require a Node.js build with TypeScript support (`process.features.typescript`);
+  Ubuntu's own nodejs 22 package lacks it and the TypeScript benchmark server failed with ERR_NO_TYPESCRIPT.
+  The script now installs NodeSource Node 22 in that case.
+- Restore drill 1 (RDS point-in-time restore to a new instance): RTO 10 min 43 s, RPO 5 min 23 s, restored copy encrypted and private. Recorded in restore-drill.md, EXAMINER_BRIEF.md, SYLLABUS.md.
+
+## 2026-12-16
+- docs/EXAMINER_BRIEF.md: team brief for the Cloud Security lab exam (Part B checklist, plan vs done, roles, viva Q&A); STRIDE rows updated to deployed state.
+- docs/architecture.md: diagram shows the deployed region (ap-southeast-2) and 8 detector rules.
+- docs/DEMO.md: live AWS cloud demo script (canary fire, checks, reset, teardown); removed stale "waiting on verification" line.
+- AWS deployed to a member account (ap-southeast-2). First real canary run: time-to-alert 5.8 s, time-to-contain 8.3 s; incident record was denied by our own bucket policy (missing SSE header), fixed in handler.py.
+- Run 2 after the fix: all steps ok; both detection paths fired and each wrote an incident record (CloudWatch Logs path: alert 53.8 s, contain 56.1 s).
+- Earlier: containment Lambda reserved concurrency made a variable (-1 default) because new accounts have a 10-execution limit.
+
+## 2026-12-12
+- Paper source for results: docs/RESULTS_FOR_PAPER.md (confusion matrix, Wilson CIs, per-server and
+  per-trigger results, baseline comparison, cost, threats to validity, LaTeX tables).
+
 ## 2026-12-09
 - GCP account verified usable (Owner, no restrictive org policies, test VM created and deleted in
   asia-south1). AWS still blocked by account verification (support case pending).
