@@ -29,12 +29,12 @@ MEASURED = {
 # Lab Part B checklist: (requirement, what we built, where to show it, status, pill colour).
 CHECKLIST = [
     (
-        "Two or more clouds",
-        "AWS deployed in ap-southeast-2. GCP project triggerhunt-517217 (asia-south1): first apply created 30 of "
-        "39 resources on 2026-12-09; finish with terraform apply",
-        "AWS console; GCP console; infra/gcp/",
-        "AWS live · GCP partial",
-        "amber",
+        "Cloud platform",
+        "AWS, one account in ap-southeast-2 (one cloud is enough for Part B: confirmed with the course "
+        "teacher 2026-12-17)",
+        "AWS console",
+        "live",
+        "green",
     ),
     (
         "Website + database + backup",
@@ -98,7 +98,7 @@ CHECKLIST = [
     ),
     (
         "Architecture diagram",
-        "Both clouds, trust boundaries",
+        "AWS account, VPC tiers, trust boundaries",
         "Architecture page; docs/architecture.md",
         "done",
         "green",
@@ -233,13 +233,6 @@ digraph G {
     bak [label="AWS Backup\\ndaily, KMS vault", shape=cylinder];
     kms [label="KMS keys\\n(logs, data)"];
   }
-  subgraph cluster_gcp {
-    label="GCP project · asia-south1"; color="#8B6CFF"; fontcolor="#C4B5FD"; style="rounded";
-    audit [label="Cloud Audit Logs"];
-    fn [label="Cloud Function\\ndisable canary key", fillcolor="#1E1B4B", color="#8B6CFF"];
-    gcs [label="GCS backup\\nretention + CMEK", shape=cylinder];
-    mon [label="Alert policy\\nemail"];
-  }
   ci [label="GitHub Actions\\nCheckov · gitleaks · tests"];
 
   user -> waf -> alb -> app -> rds;
@@ -251,8 +244,6 @@ digraph G {
   app -> quar [style=dotted, arrowhead=none];
   bak -> app; bak -> rds;
   kms -> s3 [style=dotted, arrowhead=none]; kms -> rds [style=dotted, arrowhead=none];
-  audit -> fn -> gcs; audit -> mon;
-  s3 -> gcs [label="nightly copy\\nno keys (federation)", style=dashed];
   ci -> trail [label="OIDC read-only", style=dashed];
 }
 """

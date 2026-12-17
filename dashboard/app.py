@@ -48,7 +48,7 @@ def render_overview() -> None:
     ui.header(
         "Cloud Security · CY372IA lab Part B · RVCE CSE-CY",
         "A small production system, secured in layers",
-        "We built a website, a database and backups on <b>AWS</b>, with a second cloud on <b>GCP</b>, all from "
+        "We built a website, a database and backups on <b>AWS</b>, all from "
         "Terraform. Every layer is locked down: identity, network, encryption, monitoring. A <b>canary key</b> "
         "with zero permissions is planted on the server; when an attacker uses it, the cloud <b>detects and "
         "contains</b> the incident on its own. All numbers below were measured on our real AWS account.",
@@ -79,7 +79,7 @@ def render_overview() -> None:
         ],
     )
     ui.note(
-        "<b>Shared responsibility.</b> AWS and Google secure the hardware and the managed services. Everything on "
+        "<b>Shared responsibility.</b> AWS secures the hardware and the managed services. Everything on "
         "these pages (IAM, network rules, encryption settings, logging, response, backups) is our side of it."
     )
 
@@ -87,7 +87,7 @@ def render_overview() -> None:
 def render_architecture() -> None:
     ui.header(
         "Architecture",
-        "Two clouds, one flow from attack to evidence",
+        "One AWS account, one flow from attack to evidence",
         "Traffic enters through WAF and the load balancer and can only move one tier inward. The canary key "
         "lives on the app server; its use is seen by CloudTrail on two independent paths, and the containment "
         "Lambda locks the server down and stores the incident where nobody can edit it.",
@@ -122,7 +122,8 @@ def render_controls() -> None:
         "Each control below is a Terraform resource in <span class='mono'>infra/aws/</span>, reviewed by "
         "Checkov in CI before it can reach <span class='mono'>main</span>.",
     )
-    aws, gcp = cloud.terraform_counts("aws"), cloud.terraform_counts("gcp")
+    aws = cloud.terraform_counts("aws")
+    n_controls = sum(len(rows) for _, rows in cloud.CONTROLS)
     ui.kpis(
         [
             {
@@ -136,9 +137,9 @@ def render_controls() -> None:
                 "sub": f"in {len(aws)} Terraform files",
             },
             {
-                "num": str(sum(gcp.values())),
-                "label": "GCP resource blocks",
-                "sub": f"in {len(gcp)} Terraform files",
+                "num": str(n_controls),
+                "label": "Controls on this page",
+                "sub": "each one cites its Terraform file",
             },
         ]
     )
@@ -329,12 +330,12 @@ def render_compliance() -> None:
     ui.table(
         ["Tool", "Used for"],
         [
-            ["Terraform", ui.esc("All infrastructure on both clouds, reviewed as code")],
+            ["Terraform", ui.esc("All AWS infrastructure, reviewed as code")],
             ["Checkov", ui.esc("IaC security scan in CI; every skip has a written reason")],
             ["gitleaks + GitGuardian", ui.esc("Block keys and secrets in commits and pull requests")],
-            ["GitHub Actions", ui.esc("Required checks on main: tests, secrets, Terraform AWS + GCP")],
+            ["GitHub Actions", ui.esc("Required checks on main: tests, secrets, Terraform")],
             ["CloudTrail, GuardDuty, WAF", ui.esc("Audit, threat detection, web filtering")],
-            ["KMS / Cloud KMS", ui.esc("Customer-managed encryption keys with rotation")],
+            ["KMS", ui.esc("Customer-managed encryption keys with rotation")],
             ["AWS Backup", ui.esc("Daily backups, restore drill")],
         ],
     )
@@ -377,6 +378,6 @@ if i + 1 < len(PAGES):
     next_button(f"Next: {nxt.lower()} →", nxt, f"next_{i}")
 
 st.markdown(
-    '<div class="foot">Cloud Sec · TriggerHunt team · RVCE CSE-CY · own AWS and GCP accounts only (SAFETY.md)</div>',
+    '<div class="foot">Cloud Sec · TriggerHunt team · RVCE CSE-CY · own AWS account only (SAFETY.md)</div>',
     unsafe_allow_html=True,
 )
