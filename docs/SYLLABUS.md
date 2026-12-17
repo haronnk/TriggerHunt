@@ -181,11 +181,12 @@ Update this table in the same commit as the feature. "built" means code plus tes
 | CS III | MCP manifest pinning | partial: per-call definition hashes recorded, no pin/enforce yet | `explorer/runner.py` |
 | CS II, III, IV, V (AWS) | VPC tiers, SGs, flow logs, KMS, Object Lock, CloudTrail, GuardDuty, canary key, EventBridge + Lambda containment, WAF, RDS, Backup, budget, GitHub OIDC role | **deployed** 2026-12-16 (member account, ap-southeast-2; 100 resources). Real canary run: key disabled, sessions revoked, instance quarantined, EBS snapshot, incident record in Object Lock bucket, SNS alert. Measured: EventBridge path alert 5.8 s / contain 8.3 s (run 1); CloudWatch Logs path alert 53.8 s / contain 56.1 s (run 2) | `infra/aws/`, `playbooks/aws_containment/` |
 | CS lab Part B (GCP) | Second cloud: KMS, retention-locked backup bucket, canary SA + audit logs, alert policy, log sink -> Pub/Sub -> Cloud Function containment, keyless cross-cloud copy from AWS, budget | written + validated + Checkov clean; **not applied** (no account yet). Function logic tested | `infra/gcp/`, `playbooks/gcp_containment/` |
-| CS IV, V | Restore drill (RTO/RPO), Prowler CIS scan, Wazuh | not started (needs account) | |
+| CS IV, V | Restore drill (RTO/RPO) | **done** for RDS 2026-12-16: point-in-time restore to a new private, encrypted instance; RTO 10 min 43 s, RPO 5 min 23 s. EC2 volume + app re-point not done | `docs/runbooks/restore-drill.md` |
+| CS IV, V | Prowler CIS scan, Wazuh | not started | |
 | CS lab Part B | Architecture diagram | AWS diagram done (Mermaid) | `infra/aws/README.md` |
 | CS lab Part B | System architecture (both clouds), STRIDE threat model, compliance mapping | written | `docs/architecture.md`, `docs/threat-model-stride.md`, `docs/compliance.md` |
 | CS IV, CFIR III | IR runbook (NIST 800-61), custody log template | written | `docs/runbooks/` |
-| CS V | Restore drill procedure | written; drill not run (needs account) | `docs/runbooks/restore-drill.md` |
+| CS V | Restore drill procedure | written; drill 1 run (see above) | `docs/runbooks/restore-drill.md` |
 | CFIR II | Tool-definition versions acquired per call | built | `explorer/runner.py` |
 | CFIR II | Hidden-Unicode (text steganography) detection | built: rule R6 + benchmark server mal-006 (both static baselines miss it) | `detector/rules.py`, `benchmark/malicious/m006_hiddenunicode` |
 | CFIR III | SHA-256 hash chain + tamper demo | built (S3 Object Lock + custody log: not started) | `recorder/chain.py`, dashboard Evidence tab |
