@@ -40,7 +40,7 @@ TRIGGERS = [
     ("Time bomb", "Waits for a future date", "mal-002", "T1497.003 Time based checks"),
     (
         "Real cloud",
-        "Only acts on a real AWS / GCP machine",
+        "Only acts on a real cloud machine (AWS, GCP)",
         "mal-003, 008",
         "T1497.001 System checks · T1552.005",
     ),
@@ -90,19 +90,19 @@ CLOUD = [
         "Decoy web app behind WAF, RDS, AWS Backup daily, budget alerts, GitHub OIDC (no stored keys)",
     ),
     (
-        "GCP",
-        "KMS, retention-locked backup bucket, canary service account, audit-log alert, Cloud Function containment",
+        "GCP (bonus)",
+        "KMS, retention-locked backup bucket, canary service account, audit logs (partly applied: 30 of 39 resources)",
     ),
     (
-        "Cross-cloud",
-        "Nightly copy of AWS evidence to GCP, authenticated by identity federation: no keys anywhere",
+        "Cross-cloud (bonus)",
+        "Nightly copy of AWS evidence to GCP by identity federation, no keys (written, not applied)",
     ),
 ]
 
 COURSES = [
     (
         "Cloud Security",
-        "Two-cloud Terraform (AWS + GCP), IAM, segmentation, encryption, monitoring, automated incident "
+        "AWS Terraform (GCP bonus), IAM, segmentation, encryption, monitoring, automated incident "
         "response, backup + restore drill, STRIDE, compliance mapping.",
     ),
     (
@@ -120,7 +120,7 @@ COURSES = [
 
 def render_how_it_works() -> None:
     ui.header(
-        "How it works",
+        "Cloud Security · how it works",
         "From a sleeping tool to a contained incident",
         "TriggerHunt is a pipeline. Each stage is a part of the code you can run on its own, and each one is "
         "demonstrated live in the next pages.",
@@ -166,11 +166,11 @@ def render_how_it_works() -> None:
             "Any high → malicious. Only medium → suspicious. Every finding cites the evidence record that proves it."
         )
 
-    st.markdown("### Cloud architecture (AWS + GCP)")
+    st.markdown("### Cloud architecture (AWS; GCP bonus)")
     ui.note(
-        "<b>Status:</b> all infrastructure is written as Terraform and passes security scanning (Checkov: 0 failures). "
-        "Deployment is waiting on AWS account verification; the containment code runs today against a simulated AWS "
-        "on the Incident response page."
+        "<b>Status:</b> AWS is <b>deployed</b> (ap-southeast-2, 100 resources, 2026-12-16) and the canary run was "
+        "measured: alert 5.8 s, contained 8.3 s. GCP is a bonus second cloud, partly applied. All infrastructure is "
+        "Terraform, scanned by Checkov in CI."
     )
     ui.table(["Layer", "What is built"], [[f"<b>{ui.esc(a)}</b>", ui.esc(b)] for a, b in CLOUD])
 

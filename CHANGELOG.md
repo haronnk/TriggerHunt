@@ -2,6 +2,20 @@
 
 ## 2026-12-17
 - docs/AWS_CONSOLE_TOUR.md + .pdf: console tour for the lab exam (link, what to show, what to say per step).
+- All earlier front-end features back (How it works, scanner scoreboard, Threat intel with heat map + STIX), next to the cloud pages; only names and framing are Cloud Security. 11 tabs, brand on its own row. STIX button now skips fake-clock servers (mal-002, mal-009) without libfaketime instead of crashing. 24 dashboard tests.
+- Live hunt and Evidence pages restored to the front end (needed for the demo; removed by mistake in the Cloud Sec change). Top bar fits 9 pages (short labels Design / Response / STRIDE). 20 dashboard tests.
+- Front end name back to "TriggerHunt" (was "Cloud Sec"); content stays Cloud Security lab Part B only.
+- docs/AWS_PLAIN_ENGLISH.md: plain-English summary of the AWS system for anyone; linked from README. Reworded two AWS Terraform comments that still promised the GCP backup copy (comments only, nothing to apply).
+- Part B presented as one required cloud (AWS) with GCP as a labelled bonus (partly applied): dashboard checklist, diagram, controls; architecture, examiner brief, DEMO, README, SYLLABUS, CLAUDE/AGENTS updated. Stale "not deployed" / "drill not run" lines fixed.
+- Project check: .gitignore now blocks canary/service-account key files (canary-gcp.json); infra/aws README says deployed; AWS region default and tfvars example set to ap-southeast-2 (SCP blocks Mumbai).
+- Front end is now "Cloud Sec": Cloud Security lab Part B only (Overview checklist, Architecture diagram, Controls,
+  Incident response with measured times, Recovery drill, STRIDE, Compliance). Detector, forensics and threat-intel
+  pages removed from the front end (code and `demo.sh` unchanged). Content read from docs/ and infra/; tests check
+  on-screen numbers against the docs. Dashboard now binds to localhost only (it listened on all interfaces).
+- Docs: GCP status corrected from "not applied" to partly applied (30 of 39 resources, 2026-12-09).
+- scripts/setup.sh: also require a Node.js build with TypeScript support (`process.features.typescript`);
+  Ubuntu's own nodejs 22 package lacks it and the TypeScript benchmark server failed with ERR_NO_TYPESCRIPT.
+  The script now installs NodeSource Node 22 in that case.
 - Restore drill 1 (RDS point-in-time restore to a new instance): RTO 10 min 43 s, RPO 5 min 23 s, restored copy encrypted and private. Recorded in restore-drill.md, EXAMINER_BRIEF.md, SYLLABUS.md.
 
 ## 2026-12-16
@@ -15,6 +29,20 @@
 ## 2026-12-12
 - Paper source for results: docs/RESULTS_FOR_PAPER.md (confusion matrix, Wilson CIs, per-server and
   per-trigger results, baseline comparison, cost, threats to validity, LaTeX tables).
+
+## 2026-12-09
+- GCP account verified usable (Owner, no restrictive org policies, test VM created and deleted in
+  asia-south1). AWS still blocked by account verification (support case pending).
+- infra/gcp: first `terraform plan` failed on disabled Cloud Resource Manager and Storage Transfer
+  APIs; added cloudresourcemanager to `apis.tf`, made the two data sources wait for API enablement,
+  documented the one-time bootstrap `gcloud services enable` in the README.
+- infra/gcp first apply: 30 of 39 resources created; budget and containment service account raced
+  their API enablement (now `depends_on` the APIs), alert policy hit log-metric propagation delay
+  (re-run apply; documented).
+- AWS: account is on the Free plan, which locks it to ap-southeast-2 and gates other services
+  (this, not verification, blocks CloudShell and Mumbai). Plan: upgrade to Paid, budget first.
+- infra/aws budget: count spend before credits (`include_credit = false`) so the $10 alert fires
+  while promotional credits are still covering the bill.
 
 ## 2026-12-02
 - Verified every ATT&CK/ATLAS ID against MITRE data; fixed AML.T0024 mis-mapping (ti/techniques.yaml).

@@ -12,8 +12,8 @@ Read `README.md` for the overview and `docs/HOW_IT_WORKS.md` for every component
 
 ## Priorities (from `docs/SYLLABUS.md`)
 
-1. **Cloud Security (CY372IA)**: lab finals judged by an external examiner. Needs AWS + GCP deployed
-   (Terraform in `infra/`), incident detection + recovery drill, architecture diagram, STRIDE, compliance.
+1. **Cloud Security (CY372IA)**: lab finals judged by an external examiner. Needs one cloud deployed: AWS
+   (GCP is a bonus; Terraform in `infra/`), incident detection + recovery drill, architecture diagram, STRIDE, compliance.
 2. **CFIR (CY373IA)** and **Threat Intelligence (CY374TFA)**: internal presentations.
 Every change must map to a syllabus unit; update the Coverage status table in `docs/SYLLABUS.md`.
 

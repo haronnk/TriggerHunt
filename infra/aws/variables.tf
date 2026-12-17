@@ -7,7 +7,7 @@ variable "project" {
 variable "region" {
   description = "AWS region."
   type        = string
-  default     = "ap-south-1" # Mumbai
+  default     = "ap-southeast-2" # Sydney: the org SCP blocks EC2 in Mumbai (ap-south-1)
 }
 
 variable "alert_email" {

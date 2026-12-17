@@ -6,6 +6,12 @@ resource "aws_budgets_budget" "monthly" {
   limit_unit   = "USD"
   time_unit    = "MONTHLY"
 
+  # Count usage before credits: with the default (credits included) net cost stays ~0 while the
+  # account's promotional credits last, so no alert would fire until they are nearly spent.
+  cost_types {
+    include_credit = false
+  }
+
   dynamic "notification" {
     for_each = [50, 80, 100]
     content {

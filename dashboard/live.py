@@ -1,4 +1,7 @@
-"""Live hunt and Evidence pages: everything driven by on-screen buttons (no sidebar controls)."""
+"""Live hunt and Evidence pages: everything driven by on-screen buttons (no sidebar controls).
+
+The app adds the Next button after each page; this module only renders page content.
+"""
 
 from __future__ import annotations
 
@@ -296,7 +299,6 @@ def _show_hunt(hunt: dict, m: Manifest) -> None:
                 else " (This is our known blind spot: network exfiltration is only visible as a connection.)"
             )
         )
-    next_button("Next: check the evidence →", "Evidence", "next_evidence")
 
 
 # ---------------------------------------------------------------- evidence
@@ -425,4 +427,3 @@ def render_evidence() -> None:
         )
         with st.expander("Forensic report", expanded=True):
             st.markdown(rp.read_text(encoding="utf-8"))
-    next_button("Next: cloud incident response →", "Incident response", "next_ir")

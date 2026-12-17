@@ -9,7 +9,7 @@ unit there. When a feature lands, update the **Coverage status** table in that f
 
 Priorities:
 1. **Cloud Security (CY372IA)** — lab finals are judged by an **external examiner** in our lab. Lab
-   Part B must be fully demonstrable: AWS + GCP, website + DB + backup, IAM, segmentation, encryption,
+   Part B must be fully demonstrable: AWS (one cloud is enough, teacher confirmed 2026-12-17; GCP is a bonus), website + DB + backup, IAM, segmentation, encryption,
    monitoring, incident detection + recovery drill, architecture diagram, STRIDE, tools, compliance.
    This outranks everything else.
 2. **CFIR (CY373IA)** and **Threat Intelligence (CY374TFA)** — internal presentations to our teachers.
