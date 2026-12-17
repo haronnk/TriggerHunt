@@ -1,6 +1,7 @@
 # Changelog
 
 ## 2026-12-17
+- docs/AWS_CONSOLE_TOUR.md + .pdf: console tour for the lab exam (link, what to show, what to say per step).
 - Restore drill 1 (RDS point-in-time restore to a new instance): RTO 10 min 43 s, RPO 5 min 23 s, restored copy encrypted and private. Recorded in restore-drill.md, EXAMINER_BRIEF.md, SYLLABUS.md.
 
 ## 2026-12-16
