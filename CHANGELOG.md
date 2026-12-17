@@ -1,6 +1,7 @@
 # Changelog
 
 ## 2026-12-17
+- Live hunt and Evidence pages restored to the front end (needed for the demo; removed by mistake in the Cloud Sec change). Top bar fits 9 pages (short labels Design / Response / STRIDE). 20 dashboard tests.
 - Front end name back to "TriggerHunt" (was "Cloud Sec"); content stays Cloud Security lab Part B only.
 - docs/AWS_PLAIN_ENGLISH.md: plain-English summary of the AWS system for anyone; linked from README. Reworded two AWS Terraform comments that still promised the GCP backup copy (comments only, nothing to apply).
 - Part B presented as one required cloud (AWS) with GCP as a labelled bonus (partly applied): dashboard checklist, diagram, controls; architecture, examiner brief, DEMO, README, SYLLABUS, CLAUDE/AGENTS updated. Stale "not deployed" / "drill not run" lines fixed.

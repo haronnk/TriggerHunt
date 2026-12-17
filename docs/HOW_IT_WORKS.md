@@ -124,16 +124,18 @@ OIDC) and `infra/gcp` (KMS, retention-locked bucket, canary SA, alerting, keyles
 ## 10. Front end (`dashboard/`)
 
 The presentation runs entirely in the browser: `uv run --group dashboard streamlit run dashboard/app.py`.
-It is the **TriggerHunt** front end for the Cloud Security lab (Part B) only. Seven pages in the top bar:
+It is the **TriggerHunt** front end. Nine pages in the top bar (short labels in brackets):
 
 | Page | What the audience sees | Source of the content |
 |---|---|---|
 | Overview | measured KPIs, Part B checklist with status | `cloud.py` (`MEASURED`, `CHECKLIST`) |
-| Architecture | two-cloud diagram, defence-in-depth table, trust boundaries | `cloud.py` (`DIAGRAM`), `docs/architecture.md` |
+| Live hunt | pick a benchmark tool; *Scan* shows what static scanners see; *Hunt* runs the real explorer until the tool wakes, the detector explains why; *Reveal* checks the answer key | `live.py`, `explorer/`, `detector/` |
+| Evidence | sample run, verify the SHA-256 hash chain, tamper with one record and watch it break, forensic report | `live.py`, `recorder/` |
+| Architecture (Design) | AWS diagram with the GCP bonus, defence-in-depth table, trust boundaries | `cloud.py` (`DIAGRAM`), `docs/architecture.md` |
 | Controls | IAM, segmentation, encryption, monitoring, each with its Terraform file; resource counts | `cloud.py` (`CONTROLS`), `infra/*/*.tf` |
-| Incident response | measured times on real AWS; *Simulate* replays the real Lambda on simulated AWS | `playbooks/simulate_aws.py` |
+| Incident response (Response) | measured times on real AWS; *Simulate* replays the real Lambda on simulated AWS | `playbooks/simulate_aws.py` |
 | Recovery | backup scope, restore-drill RTO/RPO and timeline | `docs/runbooks/restore-drill.md` |
-| Threat model | STRIDE table, cloud elements only | `docs/threat-model-stride.md` |
+| Threat model (STRIDE) | STRIDE table, cloud elements only | `docs/threat-model-stride.md` |
 | Compliance | security tools; ISO 27001/27017, NIST CSF, CIS, GDPR/DPDP, pen-test policy | `docs/compliance.md` |
 
 Tests check that every number on screen also appears in `docs/EXAMINER_BRIEF.md` or the restore-drill

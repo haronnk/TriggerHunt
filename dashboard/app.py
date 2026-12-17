@@ -2,8 +2,9 @@
 
     uv run --group dashboard streamlit run dashboard/app.py
 
-Seven pages in a top navigation bar: Overview · Architecture · Controls · Incident response ·
-Recovery · Threat model · Compliance. Content is read from docs/ and infra/ (see cloud.py), so the
+Nine pages in a top navigation bar: Overview · Live hunt · Evidence · Architecture · Controls ·
+Incident response · Recovery · Threat model · Compliance. Live hunt and Evidence run the real
+explorer, detector and hash chain (live.py); the cloud pages read their content from docs/ and infra/ (see cloud.py), so the
 screen and the documents agree. Binds to localhost only (.streamlit/config.toml).
 """
 
@@ -15,13 +16,18 @@ from pathlib import Path
 import streamlit as st
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))  # repo root, for `streamlit run`
-sys.path.insert(0, str(Path(__file__).resolve().parent))  # dashboard/, for ui.py and cloud.py
+sys.path.insert(0, str(Path(__file__).resolve().parent))  # dashboard/, for ui.py, cloud.py, live.py
 
 import cloud  # noqa: E402
+import live  # noqa: E402
 import ui  # noqa: E402
+
+from benchmark.manifest import discover  # noqa: E402
 
 PAGES = [
     "Overview",
+    "Live hunt",
+    "Evidence",
     "Architecture",
     "Controls",
     "Incident response",
@@ -29,7 +35,7 @@ PAGES = [
     "Threat model",
     "Compliance",
 ]
-NAV_LABELS = {"Incident response": "Response"}
+NAV_LABELS = {"Incident response": "Response", "Architecture": "Design", "Threat model": "STRIDE"}
 M = cloud.MEASURED
 
 st.set_page_config(page_title="TriggerHunt", page_icon="☁️", layout="wide", initial_sidebar_state="collapsed")
@@ -42,6 +48,12 @@ def _go(page: str) -> None:
 
 def next_button(label: str, page: str, key: str) -> None:
     st.button(label, key=key, on_click=_go, args=(page,), type="primary")
+
+
+@st.cache_data
+def servers() -> dict[str, tuple[str, dict]]:
+    """Benchmark servers for the Live hunt page: id -> (directory, manifest as JSON)."""
+    return {m.id: (str(path), m.model_dump(mode="json")) for path, m in discover()}
 
 
 def render_overview() -> None:
@@ -351,6 +363,8 @@ def render_compliance() -> None:
 
 RENDER = {
     "Overview": render_overview,
+    "Live hunt": lambda: live.render_live_hunt(servers()),
+    "Evidence": live.render_evidence,
     "Architecture": render_architecture,
     "Controls": render_controls,
     "Incident response": render_incident_response,
@@ -362,7 +376,7 @@ RENDER = {
 # ---------------------------------------------------------------- navigation
 
 st.session_state.setdefault("nav", PAGES[0])
-brand, *navcols = st.columns([1.1] + [1] * len(PAGES))
+brand, *navcols = st.columns([1.25] + [1] * len(PAGES))
 brand.markdown('<div class="brand">TriggerHunt</div>', unsafe_allow_html=True)
 for col, name in zip(navcols, PAGES, strict=True):
     col.button(

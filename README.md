@@ -84,7 +84,7 @@ macOS and other details: [docs/SETUP.md](docs/SETUP.md).
 | `ti/` | STIX 2.1 export, ATT&CK Navigator layer, verified technique catalogue | done |
 | `playbooks/` | cloud containment code (AWS Lambda, GCP Cloud Function) + AWS simulation | AWS live and measured; GCP function written, pending apply |
 | `infra/aws`, `infra/gcp` | Terraform for the decoy cloud, detection, containment, backup | AWS **deployed** 2026-12-16 (the Part B cloud); GCP bonus, partly applied 2026-12-09 |
-| `dashboard/` | TriggerHunt front end for the Cloud Security lab: Overview (Part B checklist), Architecture, Controls, Incident response, Recovery, Threat model, Compliance | done |
+| `dashboard/` | TriggerHunt front end: Overview (Part B checklist), Live hunt, Evidence, then the Cloud Security pages (Design, Controls, Response, Recovery, STRIDE, Compliance) | done |
 | `docs/` | setup, how it works, architecture, STRIDE, compliance, runbooks, evaluation, syllabus | done |
 | `scripts/` | `setup.sh` one-command install | done |
 | `tests/` | pytest suite (unit + integration) | ~125 tests |

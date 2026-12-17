@@ -210,8 +210,10 @@ def note(html_text: str, kind: str = "note") -> None:
 NAV_CSS = """
 <style>
 section[data-testid="stSidebar"], [data-testid="collapsedControl"], [data-testid="stSidebarCollapsedControl"] { display: none !important; }
-.brand { font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 1.45rem; letter-spacing: -0.02em; padding-top: 6px;
+.brand { font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 1.3rem; letter-spacing: -0.02em; padding-top: 8px; white-space: nowrap;
   background: linear-gradient(110deg,#8B6CFF,#22D3EE 55%,#5EEAD4); -webkit-background-clip: text; background-clip: text; color: transparent; }
+[class*="st-key-nav_"] button { padding: 0 6px !important; }
+[class*="st-key-nav_"] button p { font-size: 0.86rem !important; white-space: nowrap; }
 .navline { height: 1px; background: linear-gradient(90deg, transparent, rgba(255,255,255,.14), transparent); margin: 8px 0 22px; }
 .pipe { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; margin: 18px 0 26px; }
 .pstep { background: rgba(17,21,42,.62); border: 1px solid rgba(255,255,255,.09); border-radius: 16px; padding: 16px;
