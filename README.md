@@ -28,7 +28,8 @@ Team: Mohith D, Haron K, Anish Agrawal, Mihir.
 | Change code, add a benchmark server, open a PR | [CONTRIBUTING.md](CONTRIBUTING.md) |
 | Use an AI assistant (Claude, ChatGPT, Codex, Cursor) on this repo | Point it at [AGENTS.md](AGENTS.md) (Claude also reads [CLAUDE.md](CLAUDE.md)) |
 | Know what each course needs and what is done | [docs/SYLLABUS.md](docs/SYLLABUS.md) |
-| Cloud infrastructure (AWS + GCP Terraform) | [infra/aws/README.md](infra/aws/README.md), [infra/gcp/README.md](infra/gcp/README.md) |
+| What AWS does in our project, in plain English (anyone can read it) | [docs/AWS_PLAIN_ENGLISH.md](docs/AWS_PLAIN_ENGLISH.md) |
+| Cloud infrastructure (AWS Terraform; GCP bonus) | [infra/aws/README.md](infra/aws/README.md), [infra/gcp/README.md](infra/gcp/README.md) |
 
 ## Set it up with an AI assistant (no experience needed)
 
