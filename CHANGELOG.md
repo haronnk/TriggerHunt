@@ -1,6 +1,7 @@
 # Changelog
 
 ## 2026-12-17
+- Project check: .gitignore now blocks canary/service-account key files (canary-gcp.json); infra/aws README says deployed; AWS region default and tfvars example set to ap-southeast-2 (SCP blocks Mumbai).
 - Front end is now "Cloud Sec": Cloud Security lab Part B only (Overview checklist, Architecture diagram, Controls,
   Incident response with measured times, Recovery drill, STRIDE, Compliance). Detector, forensics and threat-intel
   pages removed from the front end (code and `demo.sh` unchanged). Content read from docs/ and infra/; tests check
