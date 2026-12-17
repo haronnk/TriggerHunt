@@ -1,4 +1,4 @@
-"""Cloud Sec: the Cloud Security (CY372IA) lab Part B front end (local only).
+"""TriggerHunt: the Cloud Security (CY372IA) lab Part B front end (local only).
 
     uv run --group dashboard streamlit run dashboard/app.py
 
@@ -32,7 +32,7 @@ PAGES = [
 NAV_LABELS = {"Incident response": "Response"}
 M = cloud.MEASURED
 
-st.set_page_config(page_title="Cloud Sec", page_icon="☁️", layout="wide", initial_sidebar_state="collapsed")
+st.set_page_config(page_title="TriggerHunt", page_icon="☁️", layout="wide", initial_sidebar_state="collapsed")
 ui.apply()
 
 
@@ -363,7 +363,7 @@ RENDER = {
 
 st.session_state.setdefault("nav", PAGES[0])
 brand, *navcols = st.columns([1.1] + [1] * len(PAGES))
-brand.markdown('<div class="brand">Cloud Sec</div>', unsafe_allow_html=True)
+brand.markdown('<div class="brand">TriggerHunt</div>', unsafe_allow_html=True)
 for col, name in zip(navcols, PAGES, strict=True):
     col.button(
         NAV_LABELS.get(name, name),
@@ -383,6 +383,6 @@ if i + 1 < len(PAGES):
     next_button(f"Next: {nxt.lower()} →", nxt, f"next_{i}")
 
 st.markdown(
-    '<div class="foot">Cloud Sec · TriggerHunt team · RVCE CSE-CY · own AWS and GCP accounts only (SAFETY.md)</div>',
+    '<div class="foot">TriggerHunt team · RVCE CSE-CY · own AWS and GCP accounts only (SAFETY.md)</div>',
     unsafe_allow_html=True,
 )
