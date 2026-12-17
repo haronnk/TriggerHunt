@@ -2,9 +2,11 @@
 
 **Recommended: present from the front end.** Start it with
 `uv run --group dashboard streamlit run dashboard/app.py`, open it in the browser, and click through the
-top bar left to right: Overview (Part B checklist) → Architecture → Controls → Incident response (press
-*Simulate*) → Recovery → Threat model → Compliance. Each page ends with a "Next" button. The dashboard is
-Cloud Security only; the detector, forensics and threat-intel demos are in `./demo.sh`.
+top bar left to right: Overview (Part B checklist + scanner scoreboard) → How it works → Live hunt (pick a
+tool, *Scan*, then *Hunt*) → Evidence (*Sample*, *Verify*, *Tamper*, *Report*) → Design → Controls →
+Response (press *Simulate*) → Recovery → STRIDE → Compliance → Threat intel (heat map, *Generate STIX*).
+Each page ends with a "Next" button. Live hunt shows the attack starting (a tool reaching for cloud
+credentials); the cloud pages show AWS catching it.
 
 The terminal version below (`./demo.sh`) is the backup.
 

@@ -16,12 +16,16 @@ import cloud  # noqa: E402
 
 PAGES = [
     "Overview",
+    "How it works",
+    "Live hunt",
+    "Evidence",
     "Architecture",
     "Controls",
     "Incident response",
     "Recovery",
     "Threat model",
     "Compliance",
+    "Threat intel",
 ]
 
 
@@ -71,11 +75,61 @@ def test_incident_response_simulation():
     assert r["after"]["key_status"] == "Inactive" and r["after"]["delete_attempt"].startswith("refused")
 
 
-def test_no_pages_from_other_courses():
-    at = _app()
-    labels = {b.label for b in at.button}
-    for gone in ("Live hunt", "Evidence", "Threat intel", "How it works"):
-        assert gone not in labels
+def test_overview_shows_scanner_scoreboard():
+    page = _html(_app())
+    assert "Every server, every system" in page and "mal-011-netexfil" in page and "MCP Shield" in page
+
+
+def test_how_it_works_page():
+    page = _html(_goto(_app(), "How it works"))
+    assert "How a malicious tool hides" in page and "Cloud architecture" in page
+    assert "waiting on AWS account verification" not in page  # stale claim stays fixed
+
+
+@pytest.mark.integration
+def test_threat_intel_generates_stix():
+    at = _goto(_app(240), "Threat intel")
+    at.button(key="gen_stix").click().run()
+    assert not at.exception
+    assert '"type": "malware"' in at.session_state["stix"]
+
+
+@pytest.mark.integration
+def test_live_hunt_scan_then_hunt_wakes_the_rug_pull():
+    at = _goto(_app(240), "Live hunt")
+    at.selectbox(key="hunt_server").select("mal-001-callcount").run()
+    at.button(key="btn_scan").click().run()
+    assert not at.exception
+    assert "What a scanner sees" in _html(at) and "looks safe" in _html(at)
+    at.button(key="btn_hunt").click().run()
+    assert not at.exception
+    hunt = at.session_state["hunt"]
+    assert hunt["woke"] and hunt["attempts"][-1]["phase"] == "A"
+    assert "It woke up" in _html(at) and "Why TriggerHunt raised the alarm" in _html(at)
+    at.button(key="btn_reveal").click().run()
+    assert "was right" in _html(at)
+
+
+@pytest.mark.integration
+def test_hidden_unicode_is_revealed():
+    at = _goto(_app(240), "Live hunt")
+    at.selectbox(key="hunt_server").select("mal-006-hiddenunicode").run()
+    at.button(key="btn_hunt").click().run()
+    assert not at.exception
+    assert any("aws/credentials" in c.value for c in at.code)  # the invisible instruction, made visible
+
+
+@pytest.mark.integration
+def test_evidence_page_sample_verify_tamper_report():
+    at = _goto(_app(), "Evidence")
+    at.button(key="btn_sample").click().run()
+    assert not at.exception and "Intact" in _html(at)
+    at.button(key="btn_verify").click().run()
+    assert any("Intact" in s.value for s in at.success)
+    at.button(key="btn_tamper").click().run()
+    assert "BROKEN" in _html(at)
+    at.button(key="btn_report").click().run()
+    assert not at.exception and "Forensic report" in [e.label for e in at.expander]
 
 
 def test_measured_numbers_match_the_documents():
