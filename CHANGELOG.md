@@ -1,7 +1,7 @@
 # Changelog
 
 ## 2026-12-17
-- One cloud is enough for Part B (course teacher, 2026-12-17): dashboard and docs/architecture.md now present AWS only (work in progress; GCP code and live resources kept).
+- Part B presented as one required cloud (AWS) with GCP as a labelled bonus (partly applied): dashboard checklist, diagram, controls; architecture, examiner brief, DEMO, README, SYLLABUS, CLAUDE/AGENTS updated. Stale "not deployed" / "drill not run" lines fixed.
 - Project check: .gitignore now blocks canary/service-account key files (canary-gcp.json); infra/aws README says deployed; AWS region default and tfvars example set to ap-southeast-2 (SCP blocks Mumbai).
 - Front end is now "Cloud Sec": Cloud Security lab Part B only (Overview checklist, Architecture diagram, Controls,
   Incident response with measured times, Recovery drill, STRIDE, Compliance). Detector, forensics and threat-intel

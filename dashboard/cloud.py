@@ -37,6 +37,14 @@ CHECKLIST = [
         "green",
     ),
     (
+        "Bonus: second cloud",
+        "GCP project triggerhunt-517217 (asia-south1): KMS, retention-locked backup bucket, canary service "
+        "account, audit logs. First apply created 30 of 39 resources on 2026-12-09",
+        "GCP console; infra/gcp/",
+        "bonus · partly applied",
+        "amber",
+    ),
+    (
         "Website + database + backup",
         "Decoy billing portal on EC2 behind an ALB; PostgreSQL on RDS; AWS Backup daily plan",
         "Browser, RDS, AWS Backup",
@@ -98,7 +106,7 @@ CHECKLIST = [
     ),
     (
         "Architecture diagram",
-        "AWS account, VPC tiers, trust boundaries",
+        "AWS account, VPC tiers, trust boundaries; GCP bonus",
         "Architecture page; docs/architecture.md",
         "done",
         "green",
@@ -233,6 +241,13 @@ digraph G {
     bak [label="AWS Backup\\ndaily, KMS vault", shape=cylinder];
     kms [label="KMS keys\\n(logs, data)"];
   }
+  subgraph cluster_gcp {
+    label="Bonus · GCP project · asia-south1"; color="#8B6CFF"; fontcolor="#C4B5FD"; style="rounded,dashed";
+    audit [label="Cloud Audit Logs"];
+    fn [label="Cloud Function\\ndisable canary key\\n(pending apply)", fillcolor="#1E1B4B", color="#8B6CFF"];
+    gcs [label="GCS backup\\nretention + CMEK", shape=cylinder];
+    mon [label="Alert policy\\nemail (pending apply)"];
+  }
   ci [label="GitHub Actions\\nCheckov · gitleaks · tests"];
 
   user -> waf -> alb -> app -> rds;
@@ -244,6 +259,8 @@ digraph G {
   app -> quar [style=dotted, arrowhead=none];
   bak -> app; bak -> rds;
   kms -> s3 [style=dotted, arrowhead=none]; kms -> rds [style=dotted, arrowhead=none];
+  audit -> fn -> gcs; audit -> mon;
+  s3 -> gcs [label="nightly copy, no keys\\n(written, not applied)", style=dashed];
   ci -> trail [label="OIDC read-only", style=dashed];
 }
 """
